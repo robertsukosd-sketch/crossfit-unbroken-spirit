@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import LanguageProvider from '@/components/LanguageProvider';
@@ -17,8 +17,8 @@ import BookFreeSessionModal from '@/components/landing/BookFreeSessionModal';
 import MobileFooterBar from '@/components/landing/MobileFooterBar';
 import AppPromoSection from '@/components/landing/AppPromoSection';
 import FAQSection from '@/components/landing/FAQSection';
-import GoogleReviewsSection from '@/components/landing/GoogleReviewsSection';
-import InstagramFeedSection from '@/components/landing/InstagramFeedSection';
+const GoogleReviewsSection = lazy(() => import('@/components/landing/GoogleReviewsSection'));
+const InstagramFeedSection = lazy(() => import('@/components/landing/InstagramFeedSection'));
 import ArticlesPreview from '@/components/landing/ArticlesPreview';
 import SeoMeta from '@/components/landing/SeoMeta';
 import WhatsAppChatButton from '@/components/landing/WhatsAppChatButton';
@@ -89,20 +89,24 @@ export default function Home() {
   return (
     <LanguageProvider>
       <SeoMeta />
-      <div className="min-h-screen bg-black pb-20 lg:pb-0">
+      <div className="min-h-screen bg-black pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <Navigation onBookSession={handleBookSession} isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
         <HeroSection onOpenFreeClass={handleBookSession} />
         <AboutSection />
         <StartHereSection />
         <ProgramsSection onBookSession={handleBookSession} />
         <FAQSection onBookSession={handleBookSession} />
-        <GoogleReviewsSection />
+        <Suspense fallback={<div className="min-h-[320px] bg-black" />}>
+          <GoogleReviewsSection />
+        </Suspense>
 
         {/* Articles preview */}
         <ArticlesPreview />
 
         {/* Instagram Feed */}
-        <InstagramFeedSection />
+        <Suspense fallback={<div className="min-h-[320px] bg-black" />}>
+          <InstagramFeedSection />
+        </Suspense>
 
         <PricingSection onOpenFreeClass={handleBookSession} />
         <ScheduleSection />
@@ -135,7 +139,7 @@ export default function Home() {
             {/* Mobile: right side above footer */}
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="lg:hidden fixed bottom-[72px] right-4 z-50 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg transition-[background-color] duration-200 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 focus:ring-offset-black"
+              className="lg:hidden fixed bottom-[calc(72px+env(safe-area-inset-bottom))] right-4 z-50 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg transition-[background-color] duration-200 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 focus:ring-offset-black"
               aria-label="Back to top"
             >
               <ChevronUp className="w-5 h-5" />

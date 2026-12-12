@@ -578,8 +578,8 @@ const SPEAKABLE_SCHEMA_RO = {
 const SECTION_META = {
   ro: {
     hero: {
-      title: 'CrossFit București | Sală de Fitness Dotată - CrossFit Unbroken Spirit',
-      description: 'CrossFit Unbroken Spirit — cea mai nouă sală CrossFit din București. Antrenamente de grup, clase de fitness, rower, bike, ski erg, echipamente Rogue. Prima clasă gratuită!',
+      title: 'CrossFit București | Antrenament de grup și sală CrossFit',
+      description: 'Sală de CrossFit în București: antrenament de grup ghidat de antrenori certificați, Personal Training și Open Gym pe Splaiul Unirii 257-259. Prima clasă gratuită.',
     },
     about: {
       title: 'Sală CrossFit & Fitness București | Antrenori Certificați - Unbroken Spirit',
@@ -654,9 +654,6 @@ const SECTION_META = {
   },
 };
 
-// Ordered list of section IDs as they appear on the page
-const SECTION_ORDER = ['hero', 'about', 'gallery', 'starthere', 'programs', 'faq', 'pricing', 'schedule', 'contact'];
-
 function setMeta(name, content) {
   let el = document.querySelector(`meta[name="${name}"]`);
   if (!el) {
@@ -714,14 +711,10 @@ function applyMeta(lang, sectionId) {
     "isPartOf": { "@type": "WebSite", "name": "CrossFit Unbroken Spirit", "url": "https://www.unbrokenspirit.ro" }
   });
 
-  // FAQ Schema — always present for RO (primary language); for EN only when FAQ section visible
+  // FAQ Schema — RO is served as static JSON-LD in index.html; EN is injected here
   if (lang === 'en') {
-    if (sectionId === 'faq' || sectionId === 'pricing') {
-      const mergedFaqEn = { ...FAQ_SCHEMA_EN, mainEntity: [...FAQ_SCHEMA_EN.mainEntity, ...PARTNERS_FAQ_EN, ...PERSONAL_TRAINING_FAQ_EN, ...LOCAL_SEO_FAQ_EN] };
-      injectSchema('schema-faq', mergedFaqEn);
-    } else {
-      removeSchema('schema-faq');
-    }
+    const mergedFaqEn = { ...FAQ_SCHEMA_EN, mainEntity: [...FAQ_SCHEMA_EN.mainEntity, ...PARTNERS_FAQ_EN, ...PERSONAL_TRAINING_FAQ_EN, ...LOCAL_SEO_FAQ_EN] };
+    injectSchema('schema-faq', mergedFaqEn);
   }
   // RO FAQ is served as static JSON-LD in index.html — no JS injection needed per section
   }
@@ -740,30 +733,11 @@ export default function SeoMeta() {
       injectSchema('schema-howto', HOWTO_SCHEMA_EN);
     }
 
-    // Apply default (hero) meta on mount
+    // Fixed metadata per language. Section scrolling no longer rewrites the
+    // title or description, so crawlers always see one stable page.
     applyMeta(language, 'hero');
 
-    const observers = [];
-
-    SECTION_ORDER.forEach((sectionId) => {
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            applyMeta(language, sectionId);
-          }
-        },
-        { threshold: 0.2, rootMargin: '-80px 0px -40% 0px' }
-      );
-
-      observer.observe(el);
-      observers.push(observer);
-    });
-
     return () => {
-      observers.forEach((o) => o.disconnect());
       removeSchema('schema-faq');
       removeSchema('schema-events');
       removeSchema('schema-webpage');

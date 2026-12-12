@@ -10,14 +10,16 @@ export default function HeroSection({ onOpenFreeClass }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
       {/* Background with overlay */}
       <img
         src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/b2dc11465_CrossFit_US-058.jpg"
         alt=""
         aria-hidden="true"
         fetchpriority="high"
-        className="absolute inset-0 w-full h-full object-cover object-center blur-sm scale-105"
+        loading="eager"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-center"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
       
@@ -36,7 +38,7 @@ export default function HeroSection({ onOpenFreeClass }) {
       <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-600/20 to-transparent transform skew-x-12 origin-top-right" />
       
       {/* Content */}
-      <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center py-24 px-6">
+      <div className="relative z-10 w-full min-h-[100svh] flex flex-col items-center justify-center py-24 px-6">
         <motion.div
           className="text-center max-w-5xl mx-auto flex flex-col items-center gap-6"
           initial={{ opacity: 0, y: 30 }}
@@ -51,10 +53,10 @@ export default function HeroSection({ onOpenFreeClass }) {
             )}
           </span>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-tight [text-wrap:balance]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight [text-wrap:balance]">
             {language === 'ro'
-              ? <>FORȚĂ. <span className="text-blue-500">COMUNITATE</span>. TRANSFORMĂRI REALE.</>
-              : <>STRONG. <span className="text-blue-500">SUPPORTED</span>. STRONGER.</>
+              ? <>CROSSFIT BUCUREȘTI. FORȚĂ. <span className="text-blue-500">COMUNITATE</span>.</>
+              : <>CROSSFIT BUCHAREST. STRENGTH. <span className="text-blue-500">COMMUNITY</span>.</>
             }
           </h1>
 

@@ -21,9 +21,20 @@ export default function BookFreeSessionModal({ isOpen, onClose, gclid = '' }) {
   const [userMessage, setUserMessage] = useState('');
   const [emailBlurred, setEmailBlurred] = useState(false);
   const [isDropin, setIsDropin] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
 
   const nameRef = useRef(null);
   const messageRef = useRef(null);
+
+  // Lock the page behind the modal so mobile scrolling does not bleed through
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
 
   const isRo = language === 'ro';
 
@@ -113,6 +124,7 @@ export default function BookFreeSessionModal({ isOpen, onClose, gclid = '' }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!canSend) return;
+    if (honeypot) return; // silently drop bot submissions
     setSending(true);
     const fullMessage = messagePrefix + userMessage;
     try {
@@ -169,7 +181,7 @@ export default function BookFreeSessionModal({ isOpen, onClose, gclid = '' }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 24 }}
             transition={{ type: 'spring', damping: 22, stiffness: 280 }}
-            className="relative w-full sm:max-w-md bg-zinc-900 border border-zinc-700 rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto overflow-x-hidden min-w-0"
+            className="relative w-full sm:max-w-md bg-zinc-900 border border-zinc-700 rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[90svh] overflow-y-auto overflow-x-hidden min-w-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-3 sm:p-5">
@@ -292,6 +304,16 @@ export default function BookFreeSessionModal({ isOpen, onClose, gclid = '' }) {
                   </AnimatePresence>
 
                   <form onSubmit={handleSubmit} className="space-y-2">
+                    <input
+                      type="text"
+                      name="company"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                    />
                     <div>
                       <label className="block text-xs font-semibold text-gray-300 mb-1">
                         {t('fullName')} <span className="text-blue-400">*</span>

@@ -11,6 +11,7 @@ import Contact from './pages/Contact';
 import Articles from './pages/Articles';
 import ArticleDetail from './pages/ArticleDetail';
 import ArticlesAdmin from './pages/ArticlesAdmin';
+import AntrenamentDeGrup from './pages/AntrenamentDeGrup';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -86,6 +87,7 @@ const AuthenticatedApp = () => {
       <Route path="/articole" element={<Articles />} />
       <Route path="/articole/:slug" element={<ArticleDetail />} />
       <Route path="/articles-admin-x7k2-art" element={<ArticlesAdmin />} />
+      <Route path="/antrenament-de-grup-bucuresti" element={<AntrenamentDeGrup />} />
       {CLEAN_LINK_PATHS.map((path) => (
         <Route
           key={`clean-${path}`}

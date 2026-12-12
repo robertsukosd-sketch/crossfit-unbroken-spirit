@@ -1,33 +1,61 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { secrets } from "base44:runtime";
 
 const PLACE_ID = 'ChIJmV_f1yr_sUARNEf83Ig3aYM';
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX = 60;
 
-Deno.serve(async (req) => {
+let cache = { data: null, ts: 0 };
+const hits = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const stamps = (hits.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  stamps.push(now);
+  hits.set(ip, stamps);
+  if (hits.size > 5000) hits.clear();
+  return stamps.length > RATE_LIMIT_MAX;
+}
+
+export default async function (req) {
   try {
-    const apiKey = Deno.env.get('GOOGLE_MAPS_API_KEY');
-    if (!apiKey) {
-      return Response.json({ error: 'Missing API key' }, { status: 500 });
+    if (cache.data && Date.now() - cache.ts < CACHE_TTL_MS) {
+      return Response.json(cache.data, {
+        headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' },
+      });
     }
 
-    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=name,rating,user_ratings_total,reviews&reviews_sort=newest&key=${apiKey}&language=ro&cacheBust=${Date.now()}`;
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+    if (isRateLimited(ip)) {
+      return Response.json({ error: 'Too many requests' }, { status: 429 });
+    }
 
-    const res = await fetch(url);
+    const apiKey = secrets.get('GOOGLE_MAPS_API_KEY');
+    if (!apiKey) {
+      return Response.json({ error: 'Reviews are temporarily unavailable' }, { status: 503 });
+    }
+
+    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=name,rating,user_ratings_total,reviews&reviews_sort=newest&key=${apiKey}&language=ro`;
+
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
     const data = await res.json();
 
     if (data.status !== 'OK') {
-      return Response.json({ error: data.status, message: data.error_message }, { status: 400 });
+      console.error('Google Places status:', data.status);
+      return Response.json({ error: 'Reviews are temporarily unavailable' }, { status: 502 });
     }
 
     const { name, rating, user_ratings_total, reviews } = data.result;
+    const filteredReviews = (reviews || []).filter((r) => r.text && r.text.trim().length > 0);
 
-    // Keep only reviews that have actual text content
-    const filteredReviews = (reviews || []).filter(r => r.text && r.text.trim().length > 0);
+    const payload = { name, rating, user_ratings_total, reviews: filteredReviews };
+    cache = { data: payload, ts: Date.now() };
 
-    return Response.json(
-      { name, rating, user_ratings_total, reviews: filteredReviews },
-      { headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0' } }
-    );
+    return Response.json(payload, {
+      headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' },
+    });
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    console.error('getGoogleReviews failed:', error.message);
+    return Response.json({ error: 'Reviews are temporarily unavailable' }, { status: 500 });
   }
-});
+}

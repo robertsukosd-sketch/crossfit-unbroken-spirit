@@ -99,6 +99,7 @@ export default function StartHereSection() {
                  height="100%"
                  src="https://www.youtube.com/embed/mlVrkiCoKkg"
                  title="YouTube video player"
+                 loading="lazy"
                  frameBorder="0"
                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                  allowFullScreen
@@ -134,6 +135,7 @@ export default function StartHereSection() {
                       height="100%"
                       src="https://www.youtube.com/embed/1Q18EOZfTJQ"
                       title="YouTube video player"
+                      loading="lazy"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -153,6 +155,8 @@ export default function StartHereSection() {
                         <img 
                           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/0c659a90e_image.png" 
                           alt="Traditional gym vs CrossFit methodology comparison" 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -160,6 +164,8 @@ export default function StartHereSection() {
                         <img 
                           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/9238a1398_image.png" 
                           alt="Running vs CrossFit training comparison" 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -179,6 +185,8 @@ export default function StartHereSection() {
                         <img 
                           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/268d0195a_image.png" 
                           alt="CrossFit workout movements comparison"
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -186,6 +194,8 @@ export default function StartHereSection() {
                         <img 
                           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/9966cf2d9_image.png" 
                           alt="Running vs CrossFit training comparison" 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>

@@ -58,6 +58,7 @@ export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
+  const [honeypot, setHoneypot] = useState('');
 
   const validateForm = () => {
     const newErrors = {};
@@ -72,7 +73,8 @@ export default function ContactSection() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    
+    if (honeypot) return; // silently drop bot submissions
+
     setIsSubmitting(true);
     const isRo = language === 'ro';
     
@@ -196,6 +198,16 @@ export default function ContactSection() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  <input
+                    type="text"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                  />
                   <div>
                     <label htmlFor="contact-name" className="block text-sm font-medium text-gray-300 mb-2 focus-within:text-blue-400">
                       {t("fullName")} *

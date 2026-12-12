@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
 import Logo from './Logo';
 import { useLanguage } from '../LanguageProvider';
@@ -385,6 +386,12 @@ export default function Footer() {
                   {t(link.label)}
                 </button>
               ))}
+              <Link
+                to="/antrenament-de-grup-bucuresti"
+                className="text-gray-400 hover:text-blue-400 transition-colors text-left text-xs px-1 py-px leading-5"
+              >
+                {t('groupTraining')}
+              </Link>
             </div>
           </div>
           
@@ -447,10 +454,10 @@ export default function Footer() {
       {/* ANPC Badges */}
       <div className="flex flex-row flex-wrap items-center justify-center gap-4 pb-8 px-4">
         <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow">
-          <img width="250" height="50" style={{width:'min(250px, 100%)', height:'auto'}} src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/fdece7d95_anpc-sal.png" alt="Solutionarea Alternativa a Litigiilor" className="max-w-full" />
+          <img width="250" height="50" loading="lazy" decoding="async" style={{width:'min(250px, 100%)', height:'auto'}} src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/fdece7d95_anpc-sal.png" alt="Solutionarea Alternativa a Litigiilor" className="max-w-full" />
         </a>
         <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="nofollow">
-          <img width="250" height="50" style={{width:'min(250px, 100%)', height:'auto'}} src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/af3f98021_anpc-sol.png" alt="Solutionarea Online a Litigiilor" className="max-w-full" />
+          <img width="250" height="50" loading="lazy" decoding="async" style={{width:'min(250px, 100%)', height:'auto'}} src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/af3f98021_anpc-sol.png" alt="Solutionarea Online a Litigiilor" className="max-w-full" />
         </a>
       </div>
 

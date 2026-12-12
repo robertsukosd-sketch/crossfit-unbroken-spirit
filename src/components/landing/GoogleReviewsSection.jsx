@@ -46,6 +46,8 @@ function ReviewCard({ review, index, language }) {
         <img
           src={review.profile_photo_url}
           alt={review.author_name}
+          loading="lazy"
+          decoding="async"
           className="w-10 h-10 rounded-full object-cover border border-zinc-700"
         />
         <div>

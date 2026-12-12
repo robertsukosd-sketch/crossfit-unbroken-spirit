@@ -66,6 +66,14 @@ export default function CookieConsent() {
 
     if (!consentGiven) {
       setShowBanner(true);
+    } else if (savedPreferences) {
+      try {
+        const saved = JSON.parse(savedPreferences);
+        sendConsentUpdate(saved);
+        if (saved.analytics) loadAnalytics(saved);
+      } catch {
+        setShowBanner(true);
+      }
     }
   }, []);
 
@@ -98,24 +106,46 @@ export default function CookieConsent() {
     setShowBanner(false);
     setShowSettings(false);
 
-    // Load analytics if consented
+    // Report the choice through Consent Mode and start tags only when allowed
+    sendConsentUpdate(prefs);
     if (prefs.analytics) {
-      loadGoogleAnalytics();
+      loadAnalytics(prefs);
     }
   };
 
-  const loadGoogleAnalytics = () => {
-    if (window.gtag) return;
+  const GTM_ID = 'GTM-KHWQCCNL';
+
+  const gtagPush = (...args) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(args);
+  };
+
+  const consentState = (prefs) => ({
+    analytics_storage: prefs.analytics ? 'granted' : 'denied',
+    ad_storage: prefs.marketing ? 'granted' : 'denied',
+    ad_user_data: prefs.marketing ? 'granted' : 'denied',
+    ad_personalization: prefs.marketing ? 'granted' : 'denied',
+  });
+
+  const sendConsentUpdate = (prefs) => {
+    gtagPush('consent', 'update', consentState(prefs));
+  };
+
+  const loadAnalytics = (prefs) => {
+    if (document.querySelector(`script[data-gtm="${GTM_ID}"]`)) return;
+    gtagPush('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+    gtagPush('consent', 'update', consentState(prefs));
+    gtagPush('js', new Date());
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX`;
+    script.dataset.gtm = GTM_ID;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
     document.head.appendChild(script);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function() {
-      window.dataLayer.push(arguments);
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-XXXXXXXXXX');
   };
 
   const togglePreference = (key) => {
@@ -131,7 +161,7 @@ export default function CookieConsent() {
   return (
     <>
       {/* Cookie Banner */}
-      <div className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-40 bg-zinc-900 border-t border-zinc-800 p-4 md:p-6">
+      <div className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-[9999] bg-zinc-900 border-t border-zinc-800 p-4 md:p-6">
         <div className="max-w-7xl mx-auto">
           {!showSettings ? (
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -152,7 +182,7 @@ export default function CookieConsent() {
                   variant="outline"
                   size="sm"
                   onClick={handleRejectAll}
-                  className="text-gray-400 border-gray-600 hover:bg-gray-800"
+                  className="bg-zinc-700 hover:bg-zinc-600 text-white border-zinc-700"
                 >
                   {t.rejectAll}
                 </Button>
@@ -237,8 +267,8 @@ export default function CookieConsent() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => setShowSettings(false)}
-                  className="text-gray-400 border-gray-600 hover:bg-gray-800"
+                  onClick={handleRejectAll}
+                  className="bg-zinc-700 hover:bg-zinc-600 text-white border-zinc-700"
                 >
                   {t.rejectAll}
                 </Button>
@@ -256,7 +286,7 @@ export default function CookieConsent() {
       </div>
 
       {/* Overlay */}
-      <div className="fixed bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-35" />
+      <div className="fixed bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-30" />
 
       {/* Cookie Details Modal */}
       {selectedCookie && (

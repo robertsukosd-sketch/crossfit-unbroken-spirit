@@ -22,7 +22,10 @@ export default function MobileFooterBar({ onBookSession }) {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-black/90 backdrop-blur-lg border-t border-zinc-800 px-4 py-3 flex items-center gap-3">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-black/90 backdrop-blur-lg border-t border-zinc-800 px-4 py-3 flex items-center gap-3"
+      style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
+    >
       {/* Schedule */}
       <button
         type="button"
