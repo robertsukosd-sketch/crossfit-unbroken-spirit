@@ -1,34 +1,42 @@
 import { secrets } from "base44:runtime";
 
 const PLACE_ID = 'ChIJmV_f1yr_sUARNEf83Ig3aYM';
-const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
-const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const RATE_LIMIT_MAX = 60;
+const CACHE_TTL_MS = 60 * 60 * 1000; // serve cached reviews for 1 hour
+const STALE_FALLBACK_MS = 24 * 60 * 60 * 1000; // keep serving old data for a day
+const MIN_FETCH_INTERVAL_MS = 60 * 1000; // at most one upstream call per minute
 
 let cache = { data: null, ts: 0 };
-const hits = new Map();
+let lastFetchAt = 0;
 
-function isRateLimited(ip) {
-  const now = Date.now();
-  const stamps = (hits.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-  stamps.push(now);
-  hits.set(ip, stamps);
-  if (hits.size > 5000) hits.clear();
-  return stamps.length > RATE_LIMIT_MAX;
+const JSON_HEADERS = { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' };
+
+function isFresh() {
+  return Boolean(cache.data) && Date.now() - cache.ts < CACHE_TTL_MS;
+}
+
+function isStale() {
+  return Boolean(cache.data) && Date.now() - cache.ts < STALE_FALLBACK_MS;
 }
 
 export default async function (req) {
   try {
-    if (cache.data && Date.now() - cache.ts < CACHE_TTL_MS) {
-      return Response.json(cache.data, {
-        headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' },
-      });
+    if (isFresh()) {
+      return Response.json(cache.data, { headers: JSON_HEADERS });
     }
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-    if (isRateLimited(ip)) {
-      return Response.json({ error: 'Too many requests' }, { status: 429 });
+    // The upstream call is bounded globally instead of per caller: no
+    // client-supplied header can raise the number of Google API calls.
+    const now = Date.now();
+    if (now - lastFetchAt < MIN_FETCH_INTERVAL_MS) {
+      if (isStale()) {
+        return Response.json(cache.data, { headers: { 'Cache-Control': 'public, max-age=60' } });
+      }
+      return Response.json(
+        { error: 'Reviews are temporarily unavailable' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
     }
+    lastFetchAt = now;
 
     const apiKey = secrets.get('GOOGLE_MAPS_API_KEY');
     if (!apiKey) {
@@ -42,6 +50,9 @@ export default async function (req) {
 
     if (data.status !== 'OK') {
       console.error('Google Places status:', data.status);
+      if (isStale()) {
+        return Response.json(cache.data, { headers: { 'Cache-Control': 'public, max-age=60' } });
+      }
       return Response.json({ error: 'Reviews are temporarily unavailable' }, { status: 502 });
     }
 
@@ -51,11 +62,12 @@ export default async function (req) {
     const payload = { name, rating, user_ratings_total, reviews: filteredReviews };
     cache = { data: payload, ts: Date.now() };
 
-    return Response.json(payload, {
-      headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' },
-    });
+    return Response.json(payload, { headers: JSON_HEADERS });
   } catch (error) {
     console.error('getGoogleReviews failed:', error.message);
+    if (isStale()) {
+      return Response.json(cache.data, { headers: { 'Cache-Control': 'public, max-age=60' } });
+    }
     return Response.json({ error: 'Reviews are temporarily unavailable' }, { status: 500 });
   }
 }

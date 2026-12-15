@@ -12,6 +12,7 @@ import Articles from './pages/Articles';
 import ArticleDetail from './pages/ArticleDetail';
 import ArticlesAdmin from './pages/ArticlesAdmin';
 import AntrenamentDeGrup from './pages/AntrenamentDeGrup';
+import AdminRoute from '@/components/AdminRoute';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -86,7 +87,7 @@ const AuthenticatedApp = () => {
       <Route path="/contact" element={<Contact />} />
       <Route path="/articole" element={<Articles />} />
       <Route path="/articole/:slug" element={<ArticleDetail />} />
-      <Route path="/articles-admin-x7k2-art" element={<ArticlesAdmin />} />
+      <Route path="/articles-admin-x7k2-art" element={<AdminRoute><ArticlesAdmin /></AdminRoute>} />
       <Route path="/antrenament-de-grup-bucuresti" element={<AntrenamentDeGrup />} />
       {CLEAN_LINK_PATHS.map((path) => (
         <Route
@@ -99,7 +100,7 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
-      <Route path="/events-admin-x7k2-9pqr" element={<EventsAdminPage />} />
+      <Route path="/events-admin-x7k2-9pqr" element={<AdminRoute><EventsAdminPage /></AdminRoute>} />
       {Object.entries(Pages).map(([path, Page]) => (
         <Route
           key={path}
