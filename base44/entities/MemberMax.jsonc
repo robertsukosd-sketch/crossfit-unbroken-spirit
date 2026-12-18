@@ -1,0 +1,88 @@
+{
+  "name": "MemberMax",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Member user id"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Member name"
+    },
+    "movement": {
+      "type": "string",
+      "enum": [
+        "back_squat",
+        "front_squat",
+        "deadlift",
+        "clean_jerk",
+        "snatch",
+        "clean",
+        "strict_press",
+        "push_press",
+        "push_jerk",
+        "row_2k",
+        "row_5k",
+        "run_5k",
+        "ttb",
+        "c2b",
+        "pull_ups",
+        "bar_muscle_ups",
+        "ring_muscle_ups",
+        "hspu"
+      ],
+      "description": "Movement or benchmark"
+    },
+    "value": {
+      "type": "number",
+      "description": "Value: kg for lifts, seconds for timed pieces, reps for unbroken sets"
+    }
+  },
+  "required": [
+    "user_id",
+    "movement",
+    "value"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
