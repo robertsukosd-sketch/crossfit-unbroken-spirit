@@ -228,9 +228,11 @@ export default function Program() {
                         <span className="block text-xs font-bold uppercase tracking-wide text-sky-300">
                           {formatShortDate(day.date)}
                         </span>
-                        <span className="block max-w-[180px] truncate text-sm font-bold">
-                          {day.title}
-                        </span>
+                        {day.title && (
+                          <span className="block max-w-[180px] truncate text-sm font-bold">
+                            {day.title}
+                          </span>
+                        )}
                       </button>
                     );
                   })}

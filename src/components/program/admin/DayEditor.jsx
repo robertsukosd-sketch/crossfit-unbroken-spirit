@@ -27,7 +27,6 @@ const inputClass =
 
 export default function DayEditor({ initial, saving, onSave, onCancel }) {
   const [date, setDate] = useState(initial?.date || '');
-  const [title, setTitle] = useState(initial?.title || '');
   const [notes, setNotes] = useState(initial?.notes || '');
   const [sections, setSections] = useState(() => normalizeSections(initial?.sections));
   const [error, setError] = useState('');
@@ -82,10 +81,6 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
       setError('Alege data zilei.');
       return;
     }
-    if (!title.trim()) {
-      setError('Introdu titlul zilei.');
-      return;
-    }
     for (const section of sections) {
       for (const link of section.youtube_links) {
         const url = link.url.trim();
@@ -96,7 +91,7 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
       }
     }
     setError('');
-    onSave({ id: initial?.id, date, title, notes, sections });
+    onSave({ id: initial?.id, date, notes, sections });
   };
 
   return (
@@ -113,20 +108,9 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
         </button>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div>
-          <label className="mb-1 block text-xs font-bold text-gray-400">Data</label>
-          <DatePickerField value={date} onChange={setDate} />
-        </div>
-        <div className="sm:col-span-2">
-          <label className="mb-1 block text-xs font-bold text-gray-400">Titlul zilei</label>
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ex. Luni, 22 decembrie"
-            className={inputClass}
-          />
-        </div>
+      <div className="mt-4 max-w-xs">
+        <label className="mb-1 block text-xs font-bold text-gray-400">Data</label>
+        <DatePickerField value={date} onChange={setDate} />
       </div>
 
       <div className="mt-3">

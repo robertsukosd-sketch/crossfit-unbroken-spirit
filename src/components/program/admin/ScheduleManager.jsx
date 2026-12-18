@@ -48,7 +48,6 @@ export default function ScheduleManager({ programs }) {
       const payload = {
         program_id: programId,
         date: draft.date,
-        title: draft.title.trim(),
         notes: (draft.notes || '').trim(),
         sections: draft.sections
           .map((section) => ({
@@ -74,7 +73,7 @@ export default function ScheduleManager({ programs }) {
   };
 
   const removeDay = async (day) => {
-    if (!window.confirm(`Ștergi ziua „${day.title}” (${day.date})?`)) return;
+    if (!window.confirm(`Ștergi ziua din ${day.date}?`)) return;
     setError('');
     try {
       await base44.entities.ProgramDay.delete(day.id);
@@ -111,7 +110,7 @@ export default function ScheduleManager({ programs }) {
         <button
           type="button"
           onClick={() =>
-            setEditing({ program_id: programId, date: todayISO(), title: '', notes: '', sections: [] })
+            setEditing({ program_id: programId, date: todayISO(), notes: '', sections: [] })
           }
           className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500"
         >
@@ -149,8 +148,8 @@ export default function ScheduleManager({ programs }) {
             className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4"
           >
             <div>
-              <p className="font-bold text-white">{day.title}</p>
-              <p className="text-sm text-gray-400">{formatProgramDate(day.date)}</p>
+              <p className="font-bold text-white">{formatProgramDate(day.date)}</p>
+              {day.title && <p className="text-sm text-gray-400">{day.title}</p>}
               <p className="mt-1 text-xs text-gray-500">
                 {(day.sections || []).length} secțiuni ·{' '}
                 {(day.sections || []).reduce(

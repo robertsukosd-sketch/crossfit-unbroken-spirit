@@ -10,7 +10,7 @@ export default function ProgramDayCard({ day }) {
       <span className="inline-flex rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-bold text-sky-300">
         {formatProgramDate(day.date)}
       </span>
-      <h2 className="mt-3 text-2xl font-black sm:text-3xl">{day.title}</h2>
+      {day.title && <h2 className="mt-3 text-2xl font-black sm:text-3xl">{day.title}</h2>}
       {day.notes && (
         <p className="mt-3 whitespace-pre-line text-sm leading-6 text-gray-400">{day.notes}</p>
       )}

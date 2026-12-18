@@ -27,7 +27,6 @@ export default function WordImport({ programId, onImported }) {
           key: `${file.name}-${Date.now()}-${Math.random()}`,
           filename: file.name,
           date: dateFromFilename(file.name) || '',
-          title: data.title || '',
           sections: data.sections || [],
         });
       }
@@ -49,7 +48,6 @@ export default function WordImport({ programId, onImported }) {
           ? {
               ...d,
               date: draft.date,
-              title: draft.title,
               sections: draft.sections
                 .map((section) => ({
                   title: (section.title || '').trim(),
@@ -68,9 +66,9 @@ export default function WordImport({ programId, onImported }) {
 
   const saveAll = async () => {
     if (!parsedDays.length) return;
-    const incomplete = parsedDays.find((d) => !d.date || !d.title.trim());
+    const incomplete = parsedDays.find((d) => !d.date);
     if (incomplete) {
-      setError(`Apasă Editează și completează data și titlul pentru „${incomplete.filename}”.`);
+      setError(`Apasă Editează și alege data pentru „${incomplete.filename}”.`);
       return;
     }
     setSaving(true);
@@ -80,7 +78,6 @@ export default function WordImport({ programId, onImported }) {
         parsedDays.map((d) => ({
           program_id: programId,
           date: d.date,
-          title: d.title.trim(),
           notes: '',
           sections: d.sections.map((s) => ({
             title: s.title || '',
@@ -162,9 +159,6 @@ export default function WordImport({ programId, onImported }) {
                 <>
                   <div className="mt-3">
                     <p className="text-sm font-bold text-white">
-                      {day.title || <span className="text-amber-300">Fără titlu — apasă Editează</span>}
-                    </p>
-                    <p className="mt-1 text-xs text-sky-300">
                       {day.date ? formatProgramDate(day.date) : <span className="text-amber-300">Fără dată — apasă Editează</span>}
                     </p>
                   </div>

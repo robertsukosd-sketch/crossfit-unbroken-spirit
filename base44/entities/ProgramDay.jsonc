@@ -13,7 +13,7 @@
     },
     "title": {
       "type": "string",
-      "description": "Day title"
+      "description": "Optional day title"
     },
     "notes": {
       "type": "string",
@@ -51,8 +51,7 @@
   },
   "required": [
     "program_id",
-    "date",
-    "title"
+    "date"
   ],
   "rls": {
     "read": {
