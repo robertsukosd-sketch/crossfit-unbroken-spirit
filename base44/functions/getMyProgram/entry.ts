@@ -11,6 +11,22 @@ export default async function (req) {
       { sort: '-created_date', limit: 1 }
     );
     const access = requestsPage.items?.[0];
+
+    // Admins can preview the active program without an access request.
+    if (user.role === 'admin' && (!access || access.status !== 'approved')) {
+      const programsPage = await base44.asServiceRole.entities.TrainingProgram.list({
+        sort: '-created_date',
+        limit: 1,
+      });
+      const program = programsPage.items?.[0] || null;
+      if (!program) return Response.json({ status: 'approved', program: null, days: [] });
+      const previewDays = await base44.asServiceRole.entities.ProgramDay.filter(
+        { program_id: program.id },
+        { sort: 'date', limit: 400 }
+      );
+      return Response.json({ status: 'approved', program, days: previewDays.items || [] });
+    }
+
     if (!access) return Response.json({ status: 'none' });
     if (access.status !== 'approved') return Response.json({ status: access.status });
 
