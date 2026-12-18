@@ -127,7 +127,7 @@ export default function ScheduleManager({ programs }) {
 
       {editing && (
         <DayEditor
-          key={editing.id || 'new'}
+          key={editing.id || `new-${editing.date}`}
           initial={editing}
           saving={saving}
           onSave={saveDay}
@@ -138,7 +138,13 @@ export default function ScheduleManager({ programs }) {
       <WordImport programId={programId} onImported={() => loadDays(programId)} />
 
       <WeekCalendar days={days} selectedDate={selectedDate} onSelect={setSelectedDate} />
-      <SelectedDayProgram date={selectedDate} day={selectedDay} />
+      <SelectedDayProgram
+        date={selectedDate}
+        day={selectedDay}
+        onAdd={() =>
+          setEditing({ program_id: programId, date: selectedDate, notes: '', sections: [] })
+        }
+      />
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 
