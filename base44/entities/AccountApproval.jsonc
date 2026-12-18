@@ -1,0 +1,59 @@
+{
+  "name": "AccountApproval",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Normalized email of the person who created an account"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Name provided at signup"
+    },
+    "auth_method": {
+      "type": "string",
+      "description": "Signup method (e.g. email, google)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "description": "Admin approval status of the account"
+    }
+  },
+  "required": [
+    "email",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

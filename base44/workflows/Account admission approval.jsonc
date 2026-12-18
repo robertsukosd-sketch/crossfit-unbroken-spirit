@@ -1,0 +1,56 @@
+{
+  "description": "New accounts need an administrator's approval before first admission to the app.",
+  "trigger": {
+    "condition": "${ true }",
+    "config": {
+      "trigger_type": "hook",
+      "events": [],
+      "hook_type": "auth_before_admission"
+    }
+  },
+  "name": "Account admission approval",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "account_admission_approval",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "check_admission": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "checkAccountAdmission",
+            "args": {
+              "email": "${ .trigger.data.email }",
+              "full_name": "${ .trigger.data.full_name }",
+              "auth_method": "${ .trigger.data.auth_method }"
+            }
+          },
+          "then": "set_response",
+          "x-base44": {
+            "title": "Verific\u0103 aprobarea contului",
+            "description": "Caut\u0103 emailul \u00een lista de conturi aprobate"
+          }
+        }
+      },
+      {
+        "set_response": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": "${ .check_admission.allow // false }",
+              "reason": "${ if .check_admission.allow then null else (.check_admission.reason // \"Contul t\u0103u a\u0219teapt\u0103 aprobarea unui administrator.\") end }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Returneaz\u0103 decizia"
+          }
+        }
+      }
+    ]
+  }
+}

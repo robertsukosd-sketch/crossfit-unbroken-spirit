@@ -1,5 +1,6 @@
 import React from 'react';
 import AccessRequestRow from './AccessRequestRow';
+import AccountApprovals from './AccountApprovals';
 
 export default function AccessManager({ requests, programs, onChanged }) {
   const pending = requests.filter((r) => r.status === 'pending');
@@ -8,6 +9,8 @@ export default function AccessManager({ requests, programs, onChanged }) {
 
   return (
     <div className="space-y-8">
+      <AccountApprovals />
+
       {programs.length === 0 && (
         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
           Nu există niciun program. Creează un program în tabul „Programe” înainte de a aproba cereri.
