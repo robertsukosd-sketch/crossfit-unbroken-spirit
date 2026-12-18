@@ -81,7 +81,7 @@ export default function ProgramAdmin() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 sm:pb-32">
+      <div className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
         <div className="flex items-center gap-3">
           <ShieldCheck className="h-7 w-7 flex-shrink-0 text-sky-400" />
           <div>
@@ -90,6 +90,23 @@ export default function ProgramAdmin() {
               Aprobă membri, generează invitațiile și publică programarea pe zile.
             </p>
           </div>
+        </div>
+
+        <div className="mt-6 hidden flex-wrap gap-2 lg:flex">
+          {TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                tab === item.id
+                  ? 'bg-blue-600 text-white'
+                  : 'border border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
         <div className="mt-6">
@@ -106,7 +123,7 @@ export default function ProgramAdmin() {
         </div>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-4">
           {TABS.map((item) => {
             const Icon = item.icon;
