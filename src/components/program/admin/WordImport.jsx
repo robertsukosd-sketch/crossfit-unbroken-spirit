@@ -3,6 +3,7 @@ import { Upload, Trash2, Pencil } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { dateFromFilename } from '@/lib/programUtils';
 import DayEditor from './DayEditor';
+import DatePickerField from './DatePickerField';
 
 const inputClass =
   'rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
@@ -30,7 +31,7 @@ export default function WordImport({ programId, onImported }) {
           key: `${file.name}-${Date.now()}-${Math.random()}`,
           filename: file.name,
           date: dateFromFilename(file.name) || '',
-          title: data.title || file.name.replace(/\.docx$/i, ''),
+          title: data.title || '',
           sections: data.sections || [],
         });
       }
@@ -166,11 +167,9 @@ export default function WordImport({ programId, onImported }) {
               ) : (
                 <>
                   <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                    <input
-                      type="date"
+                    <DatePickerField
                       value={day.date}
-                      onChange={(e) => updateDay(day.key, { date: e.target.value })}
-                      className={inputClass}
+                      onChange={(value) => updateDay(day.key, { date: value })}
                     />
                     <input
                       value={day.title}

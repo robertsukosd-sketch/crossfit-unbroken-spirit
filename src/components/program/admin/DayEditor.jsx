@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Trash2, X, Link2 } from 'lucide-react';
 import { isYouTubeUrl } from '@/lib/youtube';
+import DatePickerField from './DatePickerField';
 
 let keySeed = 0;
 const nextKey = () => `k${Date.now()}-${keySeed++}`;
@@ -115,7 +116,7 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <div>
           <label className="mb-1 block text-xs font-bold text-gray-400">Data</label>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
+          <DatePickerField value={date} onChange={setDate} />
         </div>
         <div className="sm:col-span-2">
           <label className="mb-1 block text-xs font-bold text-gray-400">Titlul zilei</label>

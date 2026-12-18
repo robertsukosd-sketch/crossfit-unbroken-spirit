@@ -15,6 +15,10 @@ function decodeXml(value) {
     .replace(/&amp;/g, '&');
 }
 
+function isGenericDayLabel(text) {
+  return /^(?:day|ziua)\s*\d+\s*[:.\-–—]?$/i.test(text.trim());
+}
+
 function isCapsHeading(item) {
   const text = item.text.trim();
   if (text.length < 2 || text.length > 80) return false;
@@ -42,6 +46,7 @@ function parseDocumentXml(xml) {
     }
     text = text.replace(/\u00a0/g, ' ').trim();
     if (!text) continue;
+    if (isGenericDayLabel(text)) continue;
 
     const isTitle = /^title$/i.test(style);
     items.push({
