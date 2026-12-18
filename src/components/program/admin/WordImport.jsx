@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Upload, Trash2 } from 'lucide-react';
+import { Upload, Trash2, Pencil } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { dateFromFilename } from '@/lib/programUtils';
+import DayEditor from './DayEditor';
 
 const inputClass =
   'rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
@@ -11,6 +12,7 @@ export default function WordImport({ programId, onImported }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [parsedDays, setParsedDays] = useState([]);
+  const [editingKey, setEditingKey] = useState(null);
 
   const handleFiles = async (event) => {
     const files = Array.from(event.target.files || []);
@@ -45,6 +47,30 @@ export default function WordImport({ programId, onImported }) {
 
   const removeDay = (key) => {
     setParsedDays((prev) => prev.filter((d) => d.key !== key));
+  };
+
+  const saveEditedDay = (key, draft) => {
+    setParsedDays((prev) =>
+      prev.map((d) =>
+        d.key === key
+          ? {
+              ...d,
+              date: draft.date,
+              title: draft.title,
+              sections: draft.sections
+                .map((section) => ({
+                  title: (section.title || '').trim(),
+                  content: section.content || '',
+                  youtube_links: (section.youtube_links || [])
+                    .filter((link) => link.url && link.url.trim())
+                    .map((link) => ({ label: (link.label || '').trim(), url: link.url.trim() })),
+                }))
+                .filter((section) => section.title || section.content || section.youtube_links.length),
+            }
+          : d
+      )
+    );
+    setEditingKey(null);
   };
 
   const saveAll = async () => {
@@ -83,7 +109,8 @@ export default function WordImport({ programId, onImported }) {
       <h3 className="text-lg font-black">Import din Word</h3>
       <p className="mt-1 text-sm text-gray-400">
         Încarcă unul sau mai multe fișiere .docx, câte unul pentru fiecare zi. Titlurile din document devin secțiuni,
-        iar linkurile YouTube sunt extrase automat.
+        iar linkurile YouTube sunt extrase automat. Poți corecta data, titlul și orice secțiune apăsând „Editează”,
+        înainte sau după import.
       </p>
 
       <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
@@ -107,50 +134,74 @@ export default function WordImport({ programId, onImported }) {
             <div key={day.key} className="rounded-2xl border border-zinc-800 bg-black/40 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold text-white">{day.filename}</p>
-                <button
-                  type="button"
-                  onClick={() => removeDay(day.key)}
-                  className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
-                  aria-label="Elimină fișierul"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingKey(editingKey === day.key ? null : day.key)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    {editingKey === day.key ? 'Închide' : 'Editează'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeDay(day.key)}
+                    className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
+                    aria-label="Elimină fișierul"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                <input
-                  type="date"
-                  value={day.date}
-                  onChange={(e) => updateDay(day.key, { date: e.target.value })}
-                  className={inputClass}
-                />
-                <input
-                  value={day.title}
-                  onChange={(e) => updateDay(day.key, { title: e.target.value })}
-                  placeholder="Titlul zilei"
-                  className={`${inputClass} sm:col-span-2`}
-                />
-              </div>
-              <div className="mt-3 space-y-2">
-                {day.sections.length === 0 && (
-                  <p className="text-xs text-amber-300">Nu am găsit secțiuni în acest document.</p>
-                )}
-                {day.sections.map((section, index) => (
-                  <div key={`${day.key}-${index}`} className="rounded-xl border border-zinc-800 p-3">
-                    <p className="text-sm font-bold text-sky-300">{section.title || 'Fără titlu'}</p>
-                    {section.content && (
-                      <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
-                        {section.content.slice(0, 280)}
-                        {section.content.length > 280 ? '...' : ''}
-                      </p>
-                    )}
-                    {(section.youtube_links || []).length > 0 && (
-                      <p className="mt-1 text-xs text-emerald-300">
-                        {section.youtube_links.length} link(uri) YouTube
-                      </p>
-                    )}
+
+              {editingKey === day.key ? (
+                <div className="mt-3">
+                  <DayEditor
+                    initial={day}
+                    saving={false}
+                    onSave={(draft) => saveEditedDay(day.key, draft)}
+                    onCancel={() => setEditingKey(null)}
+                  />
+                </div>
+              ) : (
+                <>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    <input
+                      type="date"
+                      value={day.date}
+                      onChange={(e) => updateDay(day.key, { date: e.target.value })}
+                      className={inputClass}
+                    />
+                    <input
+                      value={day.title}
+                      onChange={(e) => updateDay(day.key, { title: e.target.value })}
+                      placeholder="Titlul zilei"
+                      className={`${inputClass} sm:col-span-2`}
+                    />
                   </div>
-                ))}
-              </div>
+                  <div className="mt-3 space-y-2">
+                    {day.sections.length === 0 && (
+                      <p className="text-xs text-amber-300">Nu am găsit secțiuni în acest document.</p>
+                    )}
+                    {day.sections.map((section, index) => (
+                      <div key={`${day.key}-${index}`} className="rounded-xl border border-zinc-800 p-3">
+                        <p className="text-sm font-bold text-sky-300">{section.title || 'Fără titlu'}</p>
+                        {section.content && (
+                          <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
+                            {section.content.slice(0, 280)}
+                            {section.content.length > 280 ? '...' : ''}
+                          </p>
+                        )}
+                        {(section.youtube_links || []).length > 0 && (
+                          <p className="mt-1 text-xs text-emerald-300">
+                            {section.youtube_links.length} link(uri) YouTube
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           ))}
 
