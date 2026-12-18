@@ -3,7 +3,9 @@ import { Calendar, Plus, Pencil, Trash2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import DayEditor from './DayEditor';
 import WordImport from './WordImport';
-import YouTubePreview from '@/components/program/YouTubePreview';
+import WeekCalendar from './WeekCalendar';
+import SelectedDayProgram from './SelectedDayProgram';
+import DaySections from '@/components/program/DaySections';
 import { formatProgramDate, todayISO } from '@/lib/programUtils';
 
 export default function ScheduleManager({ programs }) {
@@ -13,6 +15,9 @@ export default function ScheduleManager({ programs }) {
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [selectedDate, setSelectedDate] = useState(todayISO());
+
+  const selectedDay = days.find((day) => day.date === selectedDate) || null;
 
   useEffect(() => {
     if (!programId && programs.length > 0) setProgramId(programs[0].id);
@@ -132,6 +137,9 @@ export default function ScheduleManager({ programs }) {
 
       <WordImport programId={programId} onImported={() => loadDays(programId)} />
 
+      <WeekCalendar days={days} selectedDate={selectedDate} onSelect={setSelectedDate} />
+      <SelectedDayProgram date={selectedDate} day={selectedDay} />
+
       {error && <p className="text-sm text-red-400">{error}</p>}
 
       <div className="space-y-3">
@@ -159,39 +167,7 @@ export default function ScheduleManager({ programs }) {
                 )}{' '}
                 linkuri YouTube
               </p>
-              {day.notes && (
-                <p className="mt-2 whitespace-pre-line text-xs leading-5 text-gray-400">{day.notes}</p>
-              )}
-              {(day.sections || []).length > 0 && (
-                <div className="mt-3 space-y-2">
-                  {day.sections.map((section, index) => (
-                    <div
-                      key={`${day.id}-${index}`}
-                      className="rounded-xl border border-zinc-800 bg-black/40 p-3"
-                    >
-                      {section.title && (
-                        <p className="text-sm font-bold text-sky-300">{section.title}</p>
-                      )}
-                      {section.content && (
-                        <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
-                          {section.content}
-                        </p>
-                      )}
-                      {(section.youtube_links || []).length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {section.youtube_links.map((link, linkIndex) => (
-                            <YouTubePreview
-                              key={`${day.id}-${index}-${linkIndex}`}
-                              url={link.url}
-                              label={link.label}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+              <DaySections day={day} />
             </div>
             <div className="flex items-center gap-2">
               <button
