@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Upload, Trash2, Pencil } from 'lucide-react';
+import { Upload, Trash2, Pencil, Info } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { dateFromFilename, formatProgramDate } from '@/lib/programUtils';
 import DayEditor from './DayEditor';
@@ -96,12 +96,27 @@ export default function WordImport({ programId, onImported }) {
 
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-      <h3 className="text-lg font-black">Import din Word</h3>
-      <p className="mt-1 text-sm text-gray-400">
-        Încarcă unul sau mai multe fișiere .docx, câte unul pentru fiecare zi. Fiecare titlu scris cu litere mari
-        (CAPS) începe o secțiune nouă, până la următorul titlu CAPS, iar linkurile YouTube sunt extrase automat.
-        Poți corecta data, titlul și orice secțiune apăsând „Editează”, înainte sau după import.
-      </p>
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-lg font-black">Import din Word</h3>
+        <span className="group relative inline-flex">
+          <button
+            type="button"
+            aria-label="Informații despre importul din Word"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-zinc-600 text-gray-300 transition hover:border-sky-400 hover:text-sky-300"
+          >
+            <Info className="h-3.5 w-3.5" />
+          </button>
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute right-0 top-full z-20 mt-2 w-72 max-w-[80vw] rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-xs leading-5 text-gray-300 opacity-0 shadow-xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+          >
+            Încarcă unul sau mai multe fișiere .docx, câte unul pentru fiecare zi. Fiecare titlu scris cu
+            litere mari (CAPS) începe o secțiune nouă, până la următorul titlu CAPS, iar linkurile YouTube
+            sunt extrase automat. Poți corecta data, titlul și orice secțiune apăsând „Editează”, înainte
+            sau după import.
+          </span>
+        </span>
+      </div>
 
       <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
         <Upload className="h-4 w-4" />
