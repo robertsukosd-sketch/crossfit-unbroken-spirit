@@ -8,7 +8,7 @@ const WEEKDAYS = ['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du'];
 const toISO = (date) => format(date, 'yyyy-MM-dd');
 
 /**
- * Two-week day picker: current week (Mon–Sun) and next week.
+ * Compact two-week day picker: current week (Mon–Sun) and next week.
  * Days that have a published program are marked with a dot.
  */
 export default function WeekCalendar({ days, selectedDate, onSelect }) {
@@ -21,18 +21,18 @@ export default function WeekCalendar({ days, selectedDate, onSelect }) {
   const dayDates = new Set((days || []).map((day) => day.date));
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
-      <h3 className="flex items-center gap-2 text-lg font-black">
-        <CalendarDays className="h-5 w-5 text-sky-400" />
+    <div className="max-w-sm rounded-2xl border border-zinc-700 bg-zinc-800/80 p-3">
+      <h3 className="flex items-center gap-2 text-sm font-black text-white">
+        <CalendarDays className="h-4 w-4 text-sky-300" />
         Calendar zile
       </h3>
-      <div className="mt-3 space-y-3">
+      <div className="mt-2 space-y-2">
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex}>
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-500">
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-gray-300">
               {weekIndex === 0 ? 'Săptămâna curentă' : 'Săptămâna viitoare'}
             </p>
-            <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-7 gap-1">
               {week.map((date, dayIndex) => {
                 const key = toISO(date);
                 const hasDay = dayDates.has(key);
@@ -43,32 +43,32 @@ export default function WeekCalendar({ days, selectedDate, onSelect }) {
                     key={key}
                     type="button"
                     onClick={() => onSelect(key)}
-                    className={`relative rounded-xl border px-1 py-2 text-center transition ${
+                    className={`relative rounded-lg border px-0.5 py-1 text-center transition ${
                       selected
-                        ? 'border-blue-500 bg-blue-600 text-white'
+                        ? 'border-sky-300 bg-sky-500 text-white'
                         : hasDay
-                          ? 'border-blue-500/40 bg-blue-500/10 text-sky-200 hover:border-blue-500'
-                          : 'border-zinc-800 bg-black/40 text-gray-400 hover:border-zinc-600'
+                          ? 'border-sky-400 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40'
+                          : 'border-zinc-600 bg-zinc-700/60 text-gray-100 hover:border-zinc-400 hover:bg-zinc-700'
                     }`}
                   >
-                    <span className="block text-[10px] font-bold uppercase tracking-wide opacity-70">
+                    <span className="block text-[9px] font-bold uppercase tracking-wide opacity-80">
                       {WEEKDAYS[dayIndex]}
                     </span>
-                    <span className="block text-base font-black leading-tight">
+                    <span className="block text-xs font-black leading-tight">
                       {format(date, 'd')}
                     </span>
-                    <span className="block text-[10px] opacity-60">
+                    <span className="block text-[9px] opacity-70">
                       {format(date, 'MMM', { locale: ro })}
                     </span>
                     {hasDay && (
                       <span
-                        className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${
-                          selected ? 'bg-white' : 'bg-sky-400'
+                        className={`absolute right-1 top-1 h-1 w-1 rounded-full ${
+                          selected ? 'bg-white' : 'bg-sky-300'
                         }`}
                       />
                     )}
                     {isToday && !selected && (
-                      <span className="absolute inset-x-2 bottom-1 h-0.5 rounded-full bg-sky-400" />
+                      <span className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-sky-300" />
                     )}
                   </button>
                 );
