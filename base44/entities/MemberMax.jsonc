@@ -30,7 +30,8 @@
         "pull_ups",
         "bar_muscle_ups",
         "ring_muscle_ups",
-        "hspu"
+        "hspu",
+        "strict_hspu"
       ],
       "description": "Movement or benchmark"
     },

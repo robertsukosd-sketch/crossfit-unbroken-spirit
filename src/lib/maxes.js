@@ -30,12 +30,13 @@ export const MAX_GROUPS = [
     title: 'Repetări (max unbroken)',
     unit: 'reps',
     items: [
-      { key: 'ttb', label: 'TTB' },
-      { key: 'c2b', label: 'C2B' },
+      { key: 'ttb', label: 'Toes To Bar' },
+      { key: 'c2b', label: 'Chest To Bar' },
       { key: 'pull_ups', label: 'Pull Ups' },
       { key: 'bar_muscle_ups', label: 'Bar Muscle Ups' },
       { key: 'ring_muscle_ups', label: 'Ring Muscle Ups' },
-      { key: 'hspu', label: 'HSPU' },
+      { key: 'hspu', label: 'Kipping Hand Stand Push Up' },
+      { key: 'strict_hspu', label: 'Strict Hand Stand Push Up' },
     ],
   },
 ];
