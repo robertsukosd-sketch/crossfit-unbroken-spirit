@@ -10,6 +10,20 @@ export default function WordImport({ programId, onImported }) {
   const [error, setError] = useState('');
   const [parsedDays, setParsedDays] = useState([]);
   const [editingKey, setEditingKey] = useState(null);
+  const [authExpired, setAuthExpired] = useState(false);
+
+  const isUnauthorized = (e) =>
+    e?.response?.status === 401 || e?.status === 401 || e?.response?.data?.error === 'Unauthorized';
+
+  const showError = (e, fallback) => {
+    if (isUnauthorized(e)) {
+      setAuthExpired(true);
+      setError('Sesiunea ta a expirat. Autentifică-te din nou și reîncearcă.');
+      return;
+    }
+    setAuthExpired(false);
+    setError(e?.response?.data?.error || e.message || fallback);
+  };
 
   const handleFiles = async (event) => {
     const files = Array.from(event.target.files || []);
@@ -17,6 +31,7 @@ export default function WordImport({ programId, onImported }) {
     if (!files.length) return;
     setParsing(true);
     setError('');
+    setAuthExpired(false);
     try {
       const results = [];
       for (const file of files) {
@@ -32,7 +47,7 @@ export default function WordImport({ programId, onImported }) {
       }
       setParsedDays((prev) => [...prev, ...results]);
     } catch (e) {
-      setError(e?.response?.data?.error || e.message || 'Nu am putut citi fișierele Word.');
+      showError(e, 'Nu am putut citi fișierele Word.');
     }
     setParsing(false);
   };
@@ -73,6 +88,7 @@ export default function WordImport({ programId, onImported }) {
     }
     setSaving(true);
     setError('');
+    setAuthExpired(false);
     try {
       await base44.entities.ProgramDay.bulkCreate(
         parsedDays.map((d) => ({
@@ -89,7 +105,7 @@ export default function WordImport({ programId, onImported }) {
       setParsedDays([]);
       await onImported();
     } catch (e) {
-      setError(e.message || 'Nu am putut salva zilele.');
+      showError(e, 'Nu am putut salva zilele.');
     }
     setSaving(false);
   };
@@ -131,7 +147,20 @@ export default function WordImport({ programId, onImported }) {
         />
       </label>
 
-      {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+      {error && (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <p className="text-sm text-red-400">{error}</p>
+          {authExpired && (
+            <button
+              type="button"
+              onClick={() => base44.auth.redirectToLogin(window.location.href)}
+              className="rounded-full bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500"
+            >
+              Autentifică-te din nou
+            </button>
+          )}
+        </div>
+      )}
 
       {parsedDays.length > 0 && (
         <div className="mt-5 space-y-4">
