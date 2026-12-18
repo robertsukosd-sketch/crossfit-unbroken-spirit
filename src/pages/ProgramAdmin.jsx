@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import Logo from '@/components/landing/Logo';
 import ProgramsManager from '@/components/program/admin/ProgramsManager';
@@ -9,10 +9,10 @@ import AccessManager from '@/components/program/admin/AccessManager';
 import ScheduleManager from '@/components/program/admin/ScheduleManager';
 
 const TABS = [
-  { id: 'schedule', label: 'Programare' },
-  { id: 'access', label: 'Cereri & membri' },
-  { id: 'invites', label: 'Invitații' },
-  { id: 'programs', label: 'Programe' },
+  { id: 'schedule', label: 'Programare', icon: CalendarDays },
+  { id: 'access', label: 'Membri', icon: Users },
+  { id: 'invites', label: 'Invitații', icon: Ticket },
+  { id: 'programs', label: 'Programe', icon: Layers },
 ];
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -68,43 +68,31 @@ export default function ProgramAdmin() {
 
   return (
     <main className="min-h-screen bg-black text-white">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300">
+      <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-black/85 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+          >
             <ArrowLeft className="h-4 w-4" />
             Înapoi la site
           </Link>
-          <Logo size={32} />
+          <Logo size={28} />
         </div>
+      </header>
 
-        <div className="mt-8 flex items-center gap-3">
-          <ShieldCheck className="h-8 w-8 text-sky-400" />
+      <div className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 sm:pb-32">
+        <div className="flex items-center gap-3">
+          <ShieldCheck className="h-7 w-7 flex-shrink-0 text-sky-400" />
           <div>
-            <h1 className="text-3xl font-black sm:text-4xl">Administrare program</h1>
+            <h1 className="text-2xl font-black sm:text-4xl">Administrare program</h1>
             <p className="mt-1 text-sm text-gray-400">
-              Aprobă membri, generează invitații și publică programarea pe zile.
+              Aprobă membri, generează invitațiile și publică programarea pe zile.
             </p>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {TABS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-                tab === item.id
-                  ? 'bg-blue-600 text-white'
-                  : 'border border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8">
+        <div className="mt-6">
           {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
           {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
           {!loading && tab === 'schedule' && <ScheduleManager programs={programs} />}
@@ -117,6 +105,31 @@ export default function ProgramAdmin() {
           )}
         </div>
       </div>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <div className="mx-auto grid max-w-md grid-cols-4">
+          {TABS.map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`flex flex-col items-center gap-0.5 px-1 pb-2 pt-2.5 text-[10px] font-bold transition ${
+                  active ? 'text-sky-400' : 'text-gray-400 hover:text-gray-200'
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                {item.label}
+                <span
+                  className={`h-0.5 w-6 rounded-full ${active ? 'bg-sky-400' : 'bg-transparent'}`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </main>
   );
 }
