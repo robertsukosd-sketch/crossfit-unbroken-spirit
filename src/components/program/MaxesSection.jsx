@@ -3,7 +3,7 @@ import { Trophy, Pencil, Check, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { MAX_GROUPS, formatMax, parseMax } from '@/lib/maxes';
 
-export default function MaxesSection({ user }) {
+export default function MaxesSection({ user, onSaved }) {
   const [records, setRecords] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -74,6 +74,7 @@ export default function MaxesSection({ user }) {
         });
       }
       await load();
+      if (onSaved) await onSaved();
       setEditingKey(null);
     } catch (e) {
       setFormError(e.message || 'Nu am putut salva.');

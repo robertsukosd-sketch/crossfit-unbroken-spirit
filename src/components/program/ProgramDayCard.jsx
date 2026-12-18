@@ -1,8 +1,9 @@
 import React from 'react';
 import YouTubeEmbed from './YouTubeEmbed';
 import { formatProgramDate } from '@/lib/programUtils';
+import { annotatePercentages } from '@/lib/maxSuggestions';
 
-export default function ProgramDayCard({ day }) {
+export default function ProgramDayCard({ day, maxes }) {
   const sections = day?.sections || [];
 
   return (
@@ -26,7 +27,15 @@ export default function ProgramDayCard({ day }) {
             )}
             {section.content && (
               <p className="mt-2 whitespace-pre-line text-sm leading-7 text-gray-200 sm:text-base">
-                {section.content}
+                {annotatePercentages(section.content, section.title, maxes).map((segment, segIndex) =>
+                  segment.suggestion ? (
+                    <span key={segIndex} className="font-bold text-orange-400">
+                      {segment.text}
+                    </span>
+                  ) : (
+                    <React.Fragment key={segIndex}>{segment.text}</React.Fragment>
+                  )
+                )}
               </p>
             )}
             {(section.youtube_links || []).length > 0 && (

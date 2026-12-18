@@ -25,6 +25,7 @@ export default function Program() {
   const { user, isAuthenticated, isLoadingAuth } = useAuth();
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
   const [selectedId, setSelectedId] = useState(null);
+  const [maxes, setMaxes] = useState({});
   const inviteToken = useMemo(
     () => new URLSearchParams(window.location.search).get('invite'),
     []
@@ -40,6 +41,17 @@ export default function Program() {
       document.head.removeChild(meta);
     };
   }, []);
+
+  const loadMaxes = async () => {
+    if (!user?.id) return;
+    const page = await base44.entities.MemberMax.filter(
+      { created_by_id: user.id },
+      { limit: 100 }
+    );
+    const map = {};
+    for (const record of page.items || []) map[record.movement] = record.value;
+    setMaxes(map);
+  };
 
   useEffect(() => {
     if (isLoadingAuth) return;
@@ -61,6 +73,7 @@ export default function Program() {
         }
         const res = await base44.functions.invoke('getMyProgram', {});
         if (active) setState({ loading: false, access: res.data, notice });
+        if (active) loadMaxes().catch(() => {});
       } catch (err) {
         if (active) {
           setState({
@@ -240,12 +253,12 @@ export default function Program() {
                 </div>
 
                 <div className="mt-4">
-                  <ProgramDayCard day={selectedDay} />
+                  <ProgramDayCard day={selectedDay} maxes={maxes} />
                 </div>
               </>
             )}
 
-            <MaxesSection user={user} />
+            <MaxesSection user={user} onSaved={loadMaxes} />
           </>
         )}
       </div>
