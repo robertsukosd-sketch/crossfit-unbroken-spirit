@@ -145,9 +145,9 @@ export default function ScheduleManager({ programs }) {
         {days.map((day) => (
           <div
             key={day.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4"
+            className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4"
           >
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="font-bold text-white">{formatProgramDate(day.date)}</p>
               {day.title && <p className="text-sm text-gray-400">{day.title}</p>}
               <p className="mt-1 text-xs text-gray-500">
@@ -158,6 +158,43 @@ export default function ScheduleManager({ programs }) {
                 )}{' '}
                 linkuri YouTube
               </p>
+              {day.notes && (
+                <p className="mt-2 whitespace-pre-line text-xs leading-5 text-gray-400">{day.notes}</p>
+              )}
+              {(day.sections || []).length > 0 && (
+                <div className="mt-3 space-y-2">
+                  {day.sections.map((section, index) => (
+                    <div
+                      key={`${day.id}-${index}`}
+                      className="rounded-xl border border-zinc-800 bg-black/40 p-3"
+                    >
+                      {section.title && (
+                        <p className="text-sm font-bold text-sky-300">{section.title}</p>
+                      )}
+                      {section.content && (
+                        <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
+                          {section.content}
+                        </p>
+                      )}
+                      {(section.youtube_links || []).length > 0 && (
+                        <div className="mt-2 space-y-1">
+                          {section.youtube_links.map((link, linkIndex) => (
+                            <a
+                              key={`${day.id}-${index}-${linkIndex}`}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block break-all text-xs text-emerald-300 hover:underline"
+                            >
+                              {link.label ? `${link.label} — ${link.url}` : link.url}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="flex items-center gap-2">
               <button
