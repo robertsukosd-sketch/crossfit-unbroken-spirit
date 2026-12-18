@@ -15,13 +15,13 @@ function decodeXml(value) {
     .replace(/&amp;/g, '&');
 }
 
-function looksLikeHeading(text) {
-  const t = text.trim();
-  if (t.length < 2 || t.length > 60) return false;
-  if (/[.!?]$/.test(t)) return false;
-  if (!/[A-Za-zĂÂÎȘȚăâîșț]/.test(t)) return false;
-  const upper = t === t.toUpperCase();
-  return upper || /:$/.test(t);
+function isCapsHeading(item) {
+  const text = item.text.trim();
+  if (text.length < 2 || text.length > 80) return false;
+  if (item.isList) return false;
+  const letters = text.replace(/[^A-Za-zĂÂÎȘȚăâîșț]/g, '');
+  if (!letters) return false;
+  return letters === letters.toUpperCase();
 }
 
 function parseDocumentXml(xml) {
@@ -43,11 +43,9 @@ function parseDocumentXml(xml) {
     text = text.replace(/\u00a0/g, ' ').trim();
     if (!text) continue;
 
-    const headingMatch = style.match(/^(?:heading|titlu)\s*(\d*)$/i);
     const isTitle = /^title$/i.test(style);
     items.push({
       text,
-      isHeading: Boolean(headingMatch) || isTitle,
       isTitle,
       isList,
     });
@@ -57,21 +55,11 @@ function parseDocumentXml(xml) {
 }
 
 function buildSections(items) {
-  const hasStyledHeadings = items.some((item) => item.isHeading);
-  if (!hasStyledHeadings) {
-    for (const item of items) {
-      if (looksLikeHeading(item.text)) item.isHeading = true;
-    }
-  }
-
   let title = '';
   let start = 0;
-  if (items.length > 0 && items[0].isHeading) {
-    const laterHeadings = items.slice(1).some((item) => item.isHeading);
-    if (items[0].isTitle || laterHeadings) {
-      title = items[0].text;
-      start = 1;
-    }
+  if (items.length > 0 && items[0].isTitle) {
+    title = items[0].text;
+    start = 1;
   }
 
   const sections = [];
@@ -79,7 +67,7 @@ function buildSections(items) {
   const introLines = [];
 
   for (const item of items.slice(start)) {
-    if (item.isHeading) {
+    if (isCapsHeading(item)) {
       current = { title: item.text.replace(/:\s*$/, ''), lines: [] };
       sections.push(current);
     } else if (current) {
@@ -90,8 +78,13 @@ function buildSections(items) {
   }
 
   if (introLines.length) {
-    if (sections.length === 0) sections.push({ title: 'Antrenament', lines: introLines });
-    else sections.unshift({ title: 'General', lines: introLines });
+    if (!title && introLines.length === 1 && introLines[0].length <= 80 && sections.length > 0) {
+      title = introLines[0];
+    } else if (sections.length === 0) {
+      sections.push({ title: 'Antrenament', lines: introLines });
+    } else {
+      sections.unshift({ title: 'General', lines: introLines });
+    }
   }
 
   return { title, sections };
