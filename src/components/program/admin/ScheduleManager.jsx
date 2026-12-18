@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import DayEditor from './DayEditor';
-import WordImport from './WordImport';
 import WeekCalendar from './WeekCalendar';
 import SelectedDayProgram from './SelectedDayProgram';
 import { todayISO } from '@/lib/programUtils';
@@ -133,8 +132,6 @@ export default function ScheduleManager({ programs }) {
           onCancel={() => setEditing(null)}
         />
       )}
-
-      <WordImport programId={programId} onImported={() => loadDays(programId)} />
 
       <WeekCalendar days={days} selectedDate={selectedDate} onSelect={setSelectedDate} />
       <SelectedDayProgram

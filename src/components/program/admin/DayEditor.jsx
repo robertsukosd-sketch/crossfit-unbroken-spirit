@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, X, Link2 } from 'lucide-react';
+import { Plus, Trash2, X, Link2, Upload, Info } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
 import { isYouTubeUrl } from '@/lib/youtube';
+import { dateFromFilename } from '@/lib/programUtils';
 import DatePickerField from './DatePickerField';
 import YouTubePreview from '@/components/program/YouTubePreview';
 
@@ -31,6 +33,36 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
   const [notes, setNotes] = useState(initial?.notes || '');
   const [sections, setSections] = useState(() => normalizeSections(initial?.sections));
   const [error, setError] = useState('');
+  const [importing, setImporting] = useState(false);
+  const [importError, setImportError] = useState('');
+  const [authExpired, setAuthExpired] = useState(false);
+
+  const handleImportFile = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setImporting(true);
+    setImportError('');
+    setAuthExpired(false);
+    try {
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      const res = await base44.functions.invoke('parseProgramDocx', { file_uri });
+      const data = res.data || {};
+      const parsedDate = dateFromFilename(file.name);
+      if (parsedDate) setDate(parsedDate);
+      setSections(normalizeSections(data.sections || []));
+    } catch (e) {
+      const unauthorized =
+        e?.response?.status === 401 || e?.status === 401 || e?.response?.data?.error === 'Unauthorized';
+      setAuthExpired(unauthorized);
+      setImportError(
+        unauthorized
+          ? 'Sesiunea ta a expirat. Autentifică-te din nou și reîncearcă.'
+          : e?.response?.data?.error || e.message || 'Nu am putut citi fișierul Word.'
+      );
+    }
+    setImporting(false);
+  };
 
   const updateSection = (index, patch) => {
     setSections((prev) => prev.map((s, i) => (i === index ? { ...s, ...patch } : s)));
@@ -108,6 +140,51 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
           <X className="h-4 w-4" />
         </button>
       </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
+          <Upload className="h-4 w-4" />
+          {importing ? 'Se citește fișierul...' : 'Import din Word'}
+          <input
+            type="file"
+            accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            className="hidden"
+            onChange={handleImportFile}
+            disabled={importing}
+          />
+        </label>
+        <span className="group relative inline-flex">
+          <button
+            type="button"
+            aria-label="Informații despre importul din Word"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-zinc-600 text-gray-300 transition hover:border-sky-400 hover:text-sky-300"
+          >
+            <Info className="h-3.5 w-3.5" />
+          </button>
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute left-0 top-full z-20 mt-2 w-72 max-w-[80vw] rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-xs leading-5 text-gray-300 opacity-0 shadow-xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+          >
+            Încarcă un fișier .docx pentru această zi. Fiecare titlu scris cu litere mari (CAPS) începe o
+            secțiune nouă, până la următorul titlu CAPS, iar linkurile YouTube sunt extrase automat. Data se
+            completează din numele fișierului, dacă are forma AAAA-LL-ZZ, și poți corecta totul înainte de salvare.
+          </span>
+        </span>
+      </div>
+      {importError && (
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <p className="text-sm text-red-400">{importError}</p>
+          {authExpired && (
+            <button
+              type="button"
+              onClick={() => base44.auth.redirectToLogin(window.location.href)}
+              className="rounded-full bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500"
+            >
+              Autentifică-te din nou
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="mt-4 max-w-xs">
         <label className="mb-1 block text-xs font-bold text-gray-400">Data</label>
