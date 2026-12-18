@@ -1,6 +1,7 @@
 export const MAX_GROUPS = [
   {
     id: 'lifts',
+    tab: 'Weight',
     title: 'Greutăți (1RM)',
     unit: 'kg',
     items: [
@@ -19,6 +20,7 @@ export const MAX_GROUPS = [
   },
   {
     id: 'times',
+    tab: 'Speed',
     title: 'Viteze (best time)',
     unit: 'time',
     items: [
@@ -29,6 +31,7 @@ export const MAX_GROUPS = [
   },
   {
     id: 'reps',
+    tab: 'Reps',
     title: 'Repetări (max unbroken)',
     unit: 'reps',
     items: [

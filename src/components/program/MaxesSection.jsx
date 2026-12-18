@@ -99,7 +99,7 @@ export default function MaxesSection({ user, onSaved }) {
 
       {!loading && !error && (
         <div className="mt-5">
-          <div role="tablist" className="flex flex-wrap gap-2">
+          <div role="tablist" className="grid grid-cols-3 gap-2">
             {MAX_GROUPS.map((group) => (
               <button
                 key={group.id}
@@ -107,18 +107,22 @@ export default function MaxesSection({ user, onSaved }) {
                 role="tab"
                 aria-selected={activeGroup === group.id}
                 onClick={() => switchGroup(group.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                className={`min-w-0 whitespace-nowrap rounded-full px-2 py-1.5 text-center text-xs font-bold transition sm:text-sm ${
                   activeGroup === group.id
                     ? 'bg-blue-600 text-white'
                     : 'border border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
                 }`}
               >
-                {group.title}
+                {group.tab}
               </button>
             ))}
           </div>
 
-          <div className="mt-4 divide-y divide-zinc-800">
+          <p className="mt-4 text-xs font-bold uppercase tracking-wide text-sky-300">
+            {activeGroupDef.title}
+          </p>
+
+          <div className="mt-2 divide-y divide-zinc-800">
             {activeGroupDef.items.map((item) => {
               const existing = records[item.key];
               const editing = editingKey === item.key;
