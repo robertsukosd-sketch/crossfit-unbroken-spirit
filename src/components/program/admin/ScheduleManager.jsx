@@ -99,19 +99,24 @@ export default function ScheduleManager({ programs }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
-        <label className="text-xs font-bold uppercase tracking-wide text-gray-400">Program</label>
-        <select
-          value={programId}
-          onChange={(e) => setProgramId(e.target.value)}
-          className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-        >
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="text-xs font-bold uppercase tracking-wide text-gray-400">Program</label>
           {programs.map((program) => (
-            <option key={program.id} value={program.id}>
+            <button
+              key={program.id}
+              type="button"
+              onClick={() => setProgramId(program.id)}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                programId === program.id
+                  ? 'bg-blue-600 text-white'
+                  : 'border border-zinc-700 text-gray-200 hover:border-blue-500 hover:text-sky-300'
+              }`}
+            >
               {program.name}
               {program.is_active ? '' : ' (inactiv)'}
-            </option>
+            </button>
           ))}
-        </select>
+        </div>
         <button
           type="button"
           onClick={() =>
