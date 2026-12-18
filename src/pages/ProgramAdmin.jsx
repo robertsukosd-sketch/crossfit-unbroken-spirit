@@ -12,10 +12,10 @@ import MaxesSection from '@/components/program/MaxesSection';
 
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
+  { id: 'maxes', label: 'Maximale', icon: Trophy },
   { id: 'access', label: 'Membri', icon: Users },
   { id: 'invites', label: 'Invitații', icon: Ticket },
   { id: 'programs', label: 'Programe', icon: Layers },
-  { id: 'maxes', label: 'Maximale', icon: Trophy },
 ];
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
