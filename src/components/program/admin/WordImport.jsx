@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
 import { Upload, Trash2, Pencil } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { dateFromFilename } from '@/lib/programUtils';
+import { dateFromFilename, formatProgramDate } from '@/lib/programUtils';
 import DayEditor from './DayEditor';
-import DatePickerField from './DatePickerField';
-
-const inputClass =
-  'rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
 
 export default function WordImport({ programId, onImported }) {
   const [parsing, setParsing] = useState(false);
@@ -42,10 +38,6 @@ export default function WordImport({ programId, onImported }) {
     setParsing(false);
   };
 
-  const updateDay = (key, patch) => {
-    setParsedDays((prev) => prev.map((d) => (d.key === key ? { ...d, ...patch } : d)));
-  };
-
   const removeDay = (key) => {
     setParsedDays((prev) => prev.filter((d) => d.key !== key));
   };
@@ -78,7 +70,7 @@ export default function WordImport({ programId, onImported }) {
     if (!parsedDays.length) return;
     const incomplete = parsedDays.find((d) => !d.date || !d.title.trim());
     if (incomplete) {
-      setError(`Completează data și titlul pentru „${incomplete.filename}”.`);
+      setError(`Apasă Editează și completează data și titlul pentru „${incomplete.filename}”.`);
       return;
     }
     setSaving(true);
@@ -136,14 +128,16 @@ export default function WordImport({ programId, onImported }) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold text-white">{day.filename}</p>
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setEditingKey(editingKey === day.key ? null : day.key)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                    {editingKey === day.key ? 'Închide' : 'Editează'}
-                  </button>
+                  {editingKey !== day.key && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingKey(day.key)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      Editează
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => removeDay(day.key)}
@@ -166,17 +160,13 @@ export default function WordImport({ programId, onImported }) {
                 </div>
               ) : (
                 <>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                    <DatePickerField
-                      value={day.date}
-                      onChange={(value) => updateDay(day.key, { date: value })}
-                    />
-                    <input
-                      value={day.title}
-                      onChange={(e) => updateDay(day.key, { title: e.target.value })}
-                      placeholder="Titlul zilei"
-                      className={`${inputClass} sm:col-span-2`}
-                    />
+                  <div className="mt-3">
+                    <p className="text-sm font-bold text-white">
+                      {day.title || <span className="text-amber-300">Fără titlu — apasă Editează</span>}
+                    </p>
+                    <p className="mt-1 text-xs text-sky-300">
+                      {day.date ? formatProgramDate(day.date) : <span className="text-amber-300">Fără dată — apasă Editează</span>}
+                    </p>
                   </div>
                   <div className="mt-3 space-y-2">
                     {day.sections.length === 0 && (

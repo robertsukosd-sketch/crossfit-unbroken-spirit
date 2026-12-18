@@ -224,7 +224,7 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
           disabled={saving}
           className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500 disabled:opacity-50"
         >
-          {saving ? 'Se salvează...' : 'Salvează ziua'}
+          {saving ? 'Se salvează...' : 'Salvează'}
         </button>
         <button
           type="button"
