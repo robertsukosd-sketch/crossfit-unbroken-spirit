@@ -3,6 +3,7 @@ import { Calendar, Plus, Pencil, Trash2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import DayEditor from './DayEditor';
 import WordImport from './WordImport';
+import YouTubePreview from '@/components/program/YouTubePreview';
 import { formatProgramDate, todayISO } from '@/lib/programUtils';
 
 export default function ScheduleManager({ programs }) {
@@ -177,17 +178,13 @@ export default function ScheduleManager({ programs }) {
                         </p>
                       )}
                       {(section.youtube_links || []).length > 0 && (
-                        <div className="mt-2 space-y-1">
+                        <div className="mt-2 flex flex-wrap gap-2">
                           {section.youtube_links.map((link, linkIndex) => (
-                            <a
+                            <YouTubePreview
                               key={`${day.id}-${index}-${linkIndex}`}
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="block break-all text-xs text-emerald-300 hover:underline"
-                            >
-                              {link.label ? `${link.label} — ${link.url}` : link.url}
-                            </a>
+                              url={link.url}
+                              label={link.label}
+                            />
                           ))}
                         </div>
                       )}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Trash2, X, Link2 } from 'lucide-react';
 import { isYouTubeUrl } from '@/lib/youtube';
 import DatePickerField from './DatePickerField';
+import YouTubePreview from '@/components/program/YouTubePreview';
 
 let keySeed = 0;
 const nextKey = () => `k${Date.now()}-${keySeed++}`;
@@ -153,28 +154,31 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
 
             <div className="mt-3 space-y-2">
               {section.youtube_links.map((link, linkIndex) => (
-                <div key={link.key} className="flex flex-wrap items-center gap-2">
-                  <Link2 className="h-4 w-4 flex-shrink-0 text-sky-400" />
-                  <input
-                    value={link.label}
-                    onChange={(e) => updateLink(sectionIndex, linkIndex, { label: e.target.value })}
-                    placeholder="Titlu video (opțional)"
-                    className={`${inputClass} sm:w-48`}
-                  />
-                  <input
-                    value={link.url}
-                    onChange={(e) => updateLink(sectionIndex, linkIndex, { url: e.target.value })}
-                    placeholder="Link YouTube"
-                    className={`${inputClass} flex-1`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeLink(sectionIndex, linkIndex)}
-                    className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-red-500/50 hover:text-red-300"
-                    aria-label="Șterge linkul"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
+                <div key={link.key} className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link2 className="h-4 w-4 flex-shrink-0 text-sky-400" />
+                    <input
+                      value={link.label}
+                      onChange={(e) => updateLink(sectionIndex, linkIndex, { label: e.target.value })}
+                      placeholder="Titlu video (opțional)"
+                      className={`${inputClass} sm:w-48`}
+                    />
+                    <input
+                      value={link.url}
+                      onChange={(e) => updateLink(sectionIndex, linkIndex, { url: e.target.value })}
+                      placeholder="Link YouTube"
+                      className={`${inputClass} flex-1`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removeLink(sectionIndex, linkIndex)}
+                      className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-red-500/50 hover:text-red-300"
+                      aria-label="Șterge linkul"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  {isYouTubeUrl(link.url) && <YouTubePreview url={link.url} label={link.label} />}
                 </div>
               ))}
               <button
