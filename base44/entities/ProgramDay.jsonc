@@ -1,0 +1,79 @@
+{
+  "name": "ProgramDay",
+  "type": "object",
+  "properties": {
+    "program_id": {
+      "type": "string",
+      "description": "Training program id this day belongs to"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Training day date (YYYY-MM-DD)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Day title"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes for the day"
+    },
+    "sections": {
+      "type": "array",
+      "description": "Ordered sections of the day (warm-up, strength, WOD, etc.)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "youtube_links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "program_id",
+    "date",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

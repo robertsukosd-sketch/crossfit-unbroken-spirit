@@ -1,0 +1,169 @@
+import React, { useState } from 'react';
+import { Upload, Trash2 } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
+import { dateFromFilename } from '@/lib/programUtils';
+
+const inputClass =
+  'rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
+
+export default function WordImport({ programId, onImported }) {
+  const [parsing, setParsing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [parsedDays, setParsedDays] = useState([]);
+
+  const handleFiles = async (event) => {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    if (!files.length) return;
+    setParsing(true);
+    setError('');
+    try {
+      const results = [];
+      for (const file of files) {
+        const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+        const res = await base44.functions.invoke('parseProgramDocx', { file_uri });
+        const data = res.data || {};
+        results.push({
+          key: `${file.name}-${Date.now()}-${Math.random()}`,
+          filename: file.name,
+          date: dateFromFilename(file.name) || '',
+          title: data.title || file.name.replace(/\.docx$/i, ''),
+          sections: data.sections || [],
+        });
+      }
+      setParsedDays((prev) => [...prev, ...results]);
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Nu am putut citi fișierele Word.');
+    }
+    setParsing(false);
+  };
+
+  const updateDay = (key, patch) => {
+    setParsedDays((prev) => prev.map((d) => (d.key === key ? { ...d, ...patch } : d)));
+  };
+
+  const removeDay = (key) => {
+    setParsedDays((prev) => prev.filter((d) => d.key !== key));
+  };
+
+  const saveAll = async () => {
+    if (!parsedDays.length) return;
+    const incomplete = parsedDays.find((d) => !d.date || !d.title.trim());
+    if (incomplete) {
+      setError(`Completează data și titlul pentru „${incomplete.filename}”.`);
+      return;
+    }
+    setSaving(true);
+    setError('');
+    try {
+      await base44.entities.ProgramDay.bulkCreate(
+        parsedDays.map((d) => ({
+          program_id: programId,
+          date: d.date,
+          title: d.title.trim(),
+          notes: '',
+          sections: d.sections.map((s) => ({
+            title: s.title || '',
+            content: s.content || '',
+            youtube_links: (s.youtube_links || []).map((l) => ({ url: l.url, label: l.label || '' })),
+          })),
+        }))
+      );
+      setParsedDays([]);
+      await onImported();
+    } catch (e) {
+      setError(e.message || 'Nu am putut salva zilele.');
+    }
+    setSaving(false);
+  };
+
+  return (
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
+      <h3 className="text-lg font-black">Import din Word</h3>
+      <p className="mt-1 text-sm text-gray-400">
+        Încarcă unul sau mai multe fișiere .docx, câte unul pentru fiecare zi. Titlurile din document devin secțiuni,
+        iar linkurile YouTube sunt extrase automat.
+      </p>
+
+      <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
+        <Upload className="h-4 w-4" />
+        {parsing ? 'Se citesc fișierele...' : 'Alege fișiere Word'}
+        <input
+          type="file"
+          accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          multiple
+          className="hidden"
+          onChange={handleFiles}
+          disabled={parsing}
+        />
+      </label>
+
+      {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+
+      {parsedDays.length > 0 && (
+        <div className="mt-5 space-y-4">
+          {parsedDays.map((day) => (
+            <div key={day.key} className="rounded-2xl border border-zinc-800 bg-black/40 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-bold text-white">{day.filename}</p>
+                <button
+                  type="button"
+                  onClick={() => removeDay(day.key)}
+                  className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
+                  aria-label="Elimină fișierul"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                <input
+                  type="date"
+                  value={day.date}
+                  onChange={(e) => updateDay(day.key, { date: e.target.value })}
+                  className={inputClass}
+                />
+                <input
+                  value={day.title}
+                  onChange={(e) => updateDay(day.key, { title: e.target.value })}
+                  placeholder="Titlul zilei"
+                  className={`${inputClass} sm:col-span-2`}
+                />
+              </div>
+              <div className="mt-3 space-y-2">
+                {day.sections.length === 0 && (
+                  <p className="text-xs text-amber-300">Nu am găsit secțiuni în acest document.</p>
+                )}
+                {day.sections.map((section, index) => (
+                  <div key={`${day.key}-${index}`} className="rounded-xl border border-zinc-800 p-3">
+                    <p className="text-sm font-bold text-sky-300">{section.title || 'Fără titlu'}</p>
+                    {section.content && (
+                      <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
+                        {section.content.slice(0, 280)}
+                        {section.content.length > 280 ? '...' : ''}
+                      </p>
+                    )}
+                    {(section.youtube_links || []).length > 0 && (
+                      <p className="mt-1 text-xs text-emerald-300">
+                        {section.youtube_links.length} link(uri) YouTube
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            onClick={saveAll}
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500 disabled:opacity-50"
+          >
+            {saving ? 'Se salvează...' : `Importă ${parsedDays.length} zi(le) în program`}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,48 @@
+{
+  "name": "InviteLink",
+  "type": "object",
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Random invite token used in the invite URL"
+    },
+    "label": {
+      "type": "string",
+      "description": "Who or what this invite is for"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "revoked"
+      ],
+      "default": "active",
+      "description": "Invite status"
+    }
+  },
+  "required": [
+    "token"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

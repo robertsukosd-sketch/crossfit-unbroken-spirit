@@ -392,6 +392,12 @@ export default function Footer() {
               >
                 {t('groupTraining')}
               </Link>
+              <Link
+                to="/program"
+                className="text-gray-400 hover:text-blue-400 transition-colors text-left text-xs px-1 py-px leading-5"
+              >
+                Program
+              </Link>
             </div>
           </div>
           
