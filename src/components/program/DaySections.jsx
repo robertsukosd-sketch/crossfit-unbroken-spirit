@@ -1,8 +1,31 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import YouTubePreview from '@/components/program/YouTubePreview';
+import { base44 } from '@/api/base44Client';
+import { useAuth } from '@/lib/AuthContext';
+import { annotatePercentages } from '@/lib/maxSuggestions';
 
 /** Notes + ordered sections (title, content, YouTube previews) of a program day. */
 export default function DaySections({ day }) {
+  const { user } = useAuth();
+  const [maxes, setMaxes] = useState({});
+
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+    (async () => {
+      const page = await base44.entities.MemberMax.filter(
+        { created_by_id: user.id },
+        { limit: 100 }
+      );
+      const map = {};
+      for (const record of page.items || []) map[record.movement] = record.value;
+      if (active) setMaxes(map);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
+
   if (!day) return null;
   const sections = day.sections || [];
 
@@ -18,7 +41,16 @@ export default function DaySections({ day }) {
               {section.title && <p className="text-sm font-bold text-sky-300">{section.title}</p>}
               {section.content && (
                 <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
-                  {section.content}
+                  {annotatePercentages(section.content, section.title, maxes).map(
+                    (segment, segIndex) =>
+                      segment.suggestion ? (
+                        <span key={segIndex} className="font-bold text-orange-400">
+                          {segment.text}
+                        </span>
+                      ) : (
+                        <React.Fragment key={segIndex}>{segment.text}</React.Fragment>
+                      )
+                  )}
                 </p>
               )}
               {(section.youtube_links || []).length > 0 && (
