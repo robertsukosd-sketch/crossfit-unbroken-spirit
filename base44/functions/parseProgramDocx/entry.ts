@@ -21,7 +21,7 @@ const JARGON_ACRONYMS = new Set([
   'WB', 'WBS', 'WBU', 'K2E', 'KTE', 'TGU', 'EMOM', 'AMRAP', 'RFT', 'RX', 'RXD',
   'PU', 'PP', 'PJ', 'SP', 'BP', 'MP', 'S2OH', 'S2O', 'STO', 'KBS', 'AKBS',
   'MU', 'BMU', 'RMU', 'HS', 'HSW', 'HSWP', 'SB', 'MB', 'RDL', 'BJO', 'BJ', 'BU',
-  'TG', 'G2OH', 'VUP', 'JR', 'CAL',
+  'TG', 'G2OH', 'VUP', 'JR', 'CAL', 'C1', 'C2', 'C3', 'SKIERG',
 ]);
 
 function isGenericDayLabel(text) {
@@ -41,6 +41,7 @@ function isCapsHeading(item) {
   const text = item.text.trim();
   if (text.length < 2 || text.length > 80) return false;
   if (item.isList) return false;
+  if (/^\d/.test(text)) return false;
   if (isJargonLine(text)) return false;
   const letters = text.replace(/[^A-Za-zĂÂÎȘȚăâîșț]/g, '');
   if (!letters) return false;
