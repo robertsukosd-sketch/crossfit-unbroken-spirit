@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Power } from 'lucide-react';
+import { Plus, Trash2, Power, Pencil } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 export default function ProgramsManager({ programs, onChanged }) {
@@ -7,6 +7,44 @@ export default function ProgramsManager({ programs, onChanged }) {
   const [description, setDescription] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState('');
+  const [editDescription, setEditDescription] = useState('');
+  const [savingEdit, setSavingEdit] = useState(false);
+
+  const startEdit = (program) => {
+    setError('');
+    setEditingId(program.id);
+    setEditName(program.name || '');
+    setEditDescription(program.description || '');
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditName('');
+    setEditDescription('');
+  };
+
+  const saveEdit = async (program) => {
+    const trimmed = editName.trim();
+    if (!trimmed) {
+      setError('Introdu numele programului.');
+      return;
+    }
+    setSavingEdit(true);
+    setError('');
+    try {
+      await base44.entities.TrainingProgram.update(program.id, {
+        name: trimmed,
+        description: editDescription.trim(),
+      });
+      cancelEdit();
+      await onChanged();
+    } catch (e) {
+      setError(e.message || 'Nu am putut salva programul.');
+    }
+    setSavingEdit(false);
+  };
 
   const create = async () => {
     const trimmed = name.trim();
@@ -91,37 +129,85 @@ export default function ProgramsManager({ programs, onChanged }) {
             key={program.id}
             className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4"
           >
-            <div>
-              <p className="font-bold text-white">{program.name}</p>
-              {program.description && <p className="text-sm text-gray-400">{program.description}</p>}
-              <span
-                className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-bold ${
-                  program.is_active
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-zinc-700 text-zinc-300'
-                }`}
-              >
-                {program.is_active ? 'Activ' : 'Inactiv'}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => toggle(program)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
-              >
-                <Power className="h-3.5 w-3.5" />
-                {program.is_active ? 'Dezactivează' : 'Activează'}
-              </button>
-              <button
-                type="button"
-                onClick={() => remove(program)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                Șterge
-              </button>
-            </div>
+            {editingId === program.id ? (
+              <>
+                <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+                  <input
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    placeholder="Nume program"
+                    className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                  />
+                  <input
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    placeholder="Descriere scurtă (opțional)"
+                    className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => saveEdit(program)}
+                    disabled={savingEdit}
+                    className="rounded-full bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
+                  >
+                    {savingEdit ? 'Se salvează...' : 'Salvează'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={cancelEdit}
+                    className="rounded-full border border-zinc-700 px-4 py-1.5 text-xs font-bold text-gray-200 hover:border-zinc-500"
+                  >
+                    Anulează
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="font-bold text-white">{program.name}</p>
+                  {program.description && (
+                    <p className="text-sm text-gray-400">{program.description}</p>
+                  )}
+                  <span
+                    className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-bold ${
+                      program.is_active
+                        ? 'bg-emerald-500/20 text-emerald-300'
+                        : 'bg-zinc-700 text-zinc-300'
+                    }`}
+                  >
+                    {program.is_active ? 'Activ' : 'Inactiv'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => startEdit(program)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Editează
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggle(program)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    <Power className="h-3.5 w-3.5" />
+                    {program.is_active ? 'Dezactivează' : 'Activează'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => remove(program)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Șterge
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         ))}
       </div>
