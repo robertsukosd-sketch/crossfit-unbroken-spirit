@@ -11,6 +11,15 @@ export default function MaxesSection({ user }) {
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
+  const [activeGroup, setActiveGroup] = useState(MAX_GROUPS[0].id);
+
+  const activeGroupDef = MAX_GROUPS.find((g) => g.id === activeGroup) || MAX_GROUPS[0];
+
+  const switchGroup = (id) => {
+    setActiveGroup(id);
+    setEditingKey(null);
+    setFormError('');
+  };
 
   const load = async () => {
     const page = await base44.entities.MemberMax.filter(
@@ -88,82 +97,93 @@ export default function MaxesSection({ user }) {
       {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
 
       {!loading && !error && (
-        <div className="mt-6 space-y-6">
-          {MAX_GROUPS.map((group) => (
-            <div key={group.id}>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-sky-300">
+        <div className="mt-5">
+          <div role="tablist" className="flex flex-wrap gap-2">
+            {MAX_GROUPS.map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                role="tab"
+                aria-selected={activeGroup === group.id}
+                onClick={() => switchGroup(group.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  activeGroup === group.id
+                    ? 'bg-blue-600 text-white'
+                    : 'border border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
+                }`}
+              >
                 {group.title}
-              </h3>
-              <div className="mt-2 divide-y divide-zinc-800">
-                {group.items.map((item) => {
-                  const existing = records[item.key];
-                  const editing = editingKey === item.key;
-                  return (
-                    <div
-                      key={item.key}
-                      className="flex flex-wrap items-center justify-between gap-2 py-2.5"
-                    >
-                      <span className="text-sm text-gray-200">{item.label}</span>
+              </button>
+            ))}
+          </div>
 
-                      {editing ? (
-                        <div className="flex items-center gap-1.5">
-                          <input
-                            value={draft}
-                            onChange={(e) => setDraft(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') save(item.key, group.unit);
-                              if (e.key === 'Escape') setEditingKey(null);
-                            }}
-                            autoFocus
-                            inputMode={group.unit === 'time' ? 'text' : 'decimal'}
-                            placeholder={group.unit === 'time' ? 'mm:ss' : group.unit}
-                            className="w-24 rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-right text-sm text-white focus:border-blue-500 focus:outline-none"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => save(item.key, group.unit)}
-                            disabled={saving}
-                            aria-label="Salvează"
-                            className="rounded-full bg-blue-600 p-1.5 text-white hover:bg-blue-500 disabled:opacity-50"
-                          >
-                            <Check className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setEditingKey(null)}
-                            disabled={saving}
-                            aria-label="Renunță"
-                            className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-zinc-500"
-                          >
-                            <X className="h-4 w-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`text-sm font-bold ${
-                              existing ? 'text-white' : 'text-gray-500'
-                            }`}
-                          >
-                            {existing ? formatMax(existing.value, group.unit) : '—'}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => startEdit(item.key, group.unit)}
-                            aria-label={`Editează ${item.label}`}
-                            className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-blue-500 hover:text-sky-300"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      )}
+          <div className="mt-4 divide-y divide-zinc-800">
+            {activeGroupDef.items.map((item) => {
+              const existing = records[item.key];
+              const editing = editingKey === item.key;
+              return (
+                <div
+                  key={item.key}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+                >
+                  <span className="text-sm text-gray-200">{item.label}</span>
+
+                  {editing ? (
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') save(item.key, activeGroupDef.unit);
+                          if (e.key === 'Escape') setEditingKey(null);
+                        }}
+                        autoFocus
+                        inputMode={activeGroupDef.unit === 'time' ? 'text' : 'decimal'}
+                        placeholder={activeGroupDef.unit === 'time' ? 'mm:ss' : activeGroupDef.unit}
+                        className="w-24 rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-right text-sm text-white focus:border-blue-500 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => save(item.key, activeGroupDef.unit)}
+                        disabled={saving}
+                        aria-label="Salvează"
+                        className="rounded-full bg-blue-600 p-1.5 text-white hover:bg-blue-500 disabled:opacity-50"
+                      >
+                        <Check className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingKey(null)}
+                        disabled={saving}
+                        aria-label="Renunță"
+                        className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-zinc-500"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-          {formError && <p className="text-sm text-red-400">{formError}</p>}
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`text-sm font-bold ${existing ? 'text-white' : 'text-gray-500'}`}
+                      >
+                        {existing ? formatMax(existing.value, activeGroupDef.unit) : '—'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => startEdit(item.key, activeGroupDef.unit)}
+                        aria-label={`Editează ${item.label}`}
+                        className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-blue-500 hover:text-sky-300"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {formError && <p className="mt-3 text-sm text-red-400">{formError}</p>}
         </div>
       )}
     </section>
