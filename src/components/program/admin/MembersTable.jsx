@@ -239,7 +239,6 @@ export default function MembersTable({ requests, programs, onChanged }) {
                 'Created',
                 'Program',
                 'Start',
-                'Valid until',
                 'Next payment',
                 'Admin',
                 '',
@@ -315,15 +314,12 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         onChange={(e) =>
                           setDraft((prev) => ({ ...prev, next_payment_date: e.target.value }))
                         }
-                        aria-label="Valid until"
+                        aria-label="Next payment"
                         className="rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
                       />
                     ) : (
                       formatMembershipDate(validity)
                     )}
-                  </td>
-                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
-                    {formatMembershipDate(editing ? draft.next_payment_date : validity)}
                   </td>
                   <td className="whitespace-nowrap px-1.5 py-2.5">
                     {memberUser ? (
