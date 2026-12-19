@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Plus } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import DayEditor from './DayEditor';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
@@ -164,16 +163,6 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
             </option>
           ))}
         </select>
-        <button
-          type="button"
-          onClick={() =>
-            setEditing({ program_id: programId, date: todayISO(), title: '', notes: '', sections: [] })
-          }
-          className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500"
-        >
-          <Plus className="h-4 w-4" />
-          Adaugă zi manual
-        </button>
       </div>
 
       <WeekImportPanel

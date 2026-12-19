@@ -1,16 +1,8 @@
-import React, { useMemo, useState } from 'react';
-import { CalendarRange, Download, Upload } from 'lucide-react';
-import { startOfWeek, parseISO, isValid, format } from 'date-fns';
+import React, { useState } from 'react';
+import { CalendarRange, Upload } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { formatProgramDate } from '@/lib/programUtils';
 import { syncResultsAfterSectionsChange } from '@/lib/programResultsSync';
-
-function base64ToBlob(base64, type) {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-  return new Blob([bytes], { type });
-}
 
 function errorText(error, fallback) {
   const status = error?.response?.status ?? error?.status;
@@ -20,43 +12,13 @@ function errorText(error, fallback) {
   return error?.response?.data?.error || error?.message || fallback;
 }
 
-export default function WeekImportPanel({ programId, days, selectedDate, onImported }) {
-  const [downloading, setDownloading] = useState(false);
+export default function WeekImportPanel({ programId, days, onImported }) {
   const [parsing, setParsing] = useState(false);
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
   const [fileName, setFileName] = useState('');
   const [done, setDone] = useState('');
-
-  const weekStart = useMemo(() => {
-    const parsed = parseISO(selectedDate || '');
-    const ref = isValid(parsed) ? parsed : new Date();
-    return format(startOfWeek(ref, { weekStartsOn: 1 }), 'yyyy-MM-dd');
-  }, [selectedDate]);
-
-  const handleDownload = async () => {
-    setDownloading(true);
-    setError('');
-    try {
-      const res = await base44.functions.invoke('programWeekTemplate', { start_date: weekStart });
-      const { filename, base64 } = res.data || {};
-      if (!base64) throw new Error('Nu am putut genera șablonul.');
-      const url = URL.createObjectURL(
-        base64ToBlob(base64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-      );
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename || 'sablon-programare.xlsx';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (e) {
-      setError(errorText(e, 'Nu am putut genera șablonul.'));
-    }
-    setDownloading(false);
-  };
 
   const handleFile = async (event) => {
     const file = event.target.files?.[0];
@@ -129,20 +91,8 @@ export default function WeekImportPanel({ programId, days, selectedDate, onImpor
         <CalendarRange className="h-4 w-4 text-sky-400" />
         Import săptămână din Excel
       </p>
-      <p className="mt-1 text-xs text-gray-400">
-        Descarcă șablonul pentru săptămâna selectată în calendar, completează secțiunile și încarcă fișierul.
-      </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={handleDownload}
-          disabled={downloading}
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
-        >
-          <Download className="h-4 w-4" />
-          {downloading ? 'Se generează...' : 'Descarcă șablonul'}
-        </button>
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
           <Upload className="h-4 w-4" />
           {parsing ? 'Se citește...' : 'Importă fișier .xlsx'}
