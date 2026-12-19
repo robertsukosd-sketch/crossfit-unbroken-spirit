@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound, LogOut } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound, LogOut, Eye } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import Logo from '@/components/landing/Logo';
 import ProgramsManager from '@/components/program/admin/ProgramsManager';
@@ -82,6 +82,14 @@ export default function ProgramAdmin() {
             Înapoi la site
           </Link>
           <div className="flex items-center gap-3">
+            <Link
+              to="/program"
+              title="Vezi ca membru"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-xs font-bold text-sky-300 hover:border-blue-500"
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Vezi ca membru</span>
+            </Link>
             <Link
               to="/profil"
               className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
