@@ -126,7 +126,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
               className={inputClass}
             >
               <option value="">Fără program alocat</option>
-              {programs.map((program) => (
+              {programs.filter((p) => p.is_active).map((program) => (
                 <option key={program.id} value={program.id}>
                   {program.name}
                 </option>

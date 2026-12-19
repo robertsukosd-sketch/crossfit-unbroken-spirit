@@ -1,0 +1,1 @@
+export const ADMIN_PATH = '/program-admin-x7k2-9pqr';

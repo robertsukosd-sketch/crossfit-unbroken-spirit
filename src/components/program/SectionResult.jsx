@@ -48,17 +48,27 @@ export default function SectionResult({ day, section, index, onSaved }) {
         await base44.entities.ProgramResult.update(record.id, { result: text });
         setRecord({ ...record, result: text });
       } else {
-        const created = await base44.entities.ProgramResult.create({
-          user_id: user.id,
-          user_name: user.full_name || user.email || '',
-          program_id: day.program_id,
-          day_id: day.id,
-          date: day.date,
-          section_index: index,
-          section_title: section.title || '',
-          result: text,
-        });
-        setRecord(created);
+        const existingPage = await base44.entities.ProgramResult.filter(
+          { created_by_id: user.id, day_id: day.id, section_index: index },
+          { limit: 1 }
+        );
+        const existing = existingPage.items?.[0];
+        if (existing) {
+          await base44.entities.ProgramResult.update(existing.id, { result: text });
+          setRecord({ ...existing, result: text });
+        } else {
+          const created = await base44.entities.ProgramResult.create({
+            user_id: user.id,
+            user_name: user.full_name || user.email || '',
+            program_id: day.program_id,
+            day_id: day.id,
+            date: day.date,
+            section_index: index,
+            section_title: section.title || '',
+            result: text,
+          });
+          setRecord(created);
+        }
       }
       if (onSaved) onSaved();
       setEditing(false);

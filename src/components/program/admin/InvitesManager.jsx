@@ -145,7 +145,9 @@ export default function InvitesManager({ invites, onChanged }) {
                   </div>
                 )}
               </div>
-              <p className="mt-2 break-all text-xs text-gray-400">{inviteUrl(invite.token)}</p>
+              {active && (
+                <p className="mt-2 break-all text-xs text-gray-400">{inviteUrl(invite.token)}</p>
+              )}
             </div>
           );
         })}

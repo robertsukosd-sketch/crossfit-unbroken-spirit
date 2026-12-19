@@ -27,6 +27,11 @@ export default async function (req) {
       return Response.json({ allow: false, reason: PENDING_REASON });
     }
 
+    const users = await base44.asServiceRole.entities.User.list();
+    const userList = Array.isArray(users) ? users : users?.items || [];
+    const existingUser = userList.find((u) => (u.email || '').trim().toLowerCase() === email);
+    if (existingUser?.role === 'admin') return Response.json({ allow: true });
+
     await base44.asServiceRole.entities.AccountApproval.create({
       email,
       full_name: fullName,

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound, LogOut } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import Logo from '@/components/landing/Logo';
 import ProgramsManager from '@/components/program/admin/ProgramsManager';
@@ -87,6 +87,15 @@ export default function ProgramAdmin() {
               <UserRound className="h-3.5 w-3.5" />
               Profil
             </Link>
+            <button
+              type="button"
+              onClick={() => base44.auth.logout(window.location.href)}
+              aria-label="Deconectare"
+              title="Deconectare"
+              className="inline-flex items-center justify-center rounded-full border border-zinc-700 p-2 text-red-300 hover:border-red-500/50"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+            </button>
             <Logo size={28} />
           </div>
         </div>

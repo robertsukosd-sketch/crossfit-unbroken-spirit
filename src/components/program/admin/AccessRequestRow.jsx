@@ -19,8 +19,12 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  const selectablePrograms = programs.filter((p) => p.is_active || p.id === programId);
+
   useEffect(() => {
-    if (!programId && programs.length > 0) setProgramId(programs[0].id);
+    if (programId || programs.length === 0) return;
+    const firstActive = programs.find((p) => p.is_active) || programs[0];
+    setProgramId(firstActive.id);
   }, [programs, programId]);
 
   const update = async (data) => {
@@ -74,7 +78,7 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
             className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
           >
             <option value="">Alege program</option>
-            {programs.map((program) => (
+            {selectablePrograms.map((program) => (
               <option key={program.id} value={program.id}>
                 {program.name}
               </option>

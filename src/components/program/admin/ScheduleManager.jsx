@@ -2,9 +2,56 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import DayEditor from './DayEditor';
-import WeekCalendar from './WeekCalendar';
+import ResultsCalendar from '@/components/program/ResultsCalendar';
 import SelectedDayProgram from './SelectedDayProgram';
 import { todayISO } from '@/lib/programUtils';
+
+const normSection = (section) => ({
+  title: (section?.title || '').trim(),
+  content: section?.content || '',
+});
+
+/**
+ * Keeps member results attached to the right section after sections are
+ * added, removed or reordered inside a program day.
+ */
+async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections) {
+  const page = await base44.entities.ProgramResult.filter({ day_id: dayId }, { limit: 500 });
+  const items = page.items || [];
+  if (!items.length) return;
+
+  const used = new Set();
+  const mapping = new Map();
+  prevSections.forEach((prev, index) => {
+    const p = normSection(prev);
+    let target = nextSections.findIndex(
+      (s, j) => !used.has(j) && normSection(s).title === p.title && normSection(s).content === p.content
+    );
+    if (target < 0) {
+      target = nextSections.findIndex((s, j) => !used.has(j) && normSection(s).title === p.title);
+    }
+    if (target >= 0) {
+      used.add(target);
+      mapping.set(index, target);
+    }
+  });
+
+  const updates = [];
+  const deletes = [];
+  for (const record of items) {
+    const target = mapping.get(record.section_index);
+    if (target === undefined) {
+      deletes.push(record.id);
+      continue;
+    }
+    const title = normSection(nextSections[target]).title;
+    if (target !== record.section_index || title !== (record.section_title || '')) {
+      updates.push({ id: record.id, section_index: target, section_title: title });
+    }
+  }
+  if (updates.length) await base44.entities.ProgramResult.bulkUpdate(updates);
+  for (const id of deletes) await base44.entities.ProgramResult.delete(id);
+}
 
 export default function ScheduleManager({ programs }) {
   const [programId, setProgramId] = useState(programs[0]?.id || '');
@@ -49,26 +96,39 @@ export default function ScheduleManager({ programs }) {
     setSaving(true);
     setError('');
     try {
+      const duplicate = days.find(
+        (day) => day.date === draft.date && day.program_id === programId && day.id !== draft.id
+      );
+      if (duplicate) {
+        setError(`Există deja o zi publicată pentru data ${draft.date}. Editează ziua existentă.`);
+        setSaving(false);
+        return;
+      }
+      const sections = draft.sections
+        .map((section) => ({
+          title: (section.title || '').trim(),
+          content: section.content || '',
+          youtube_links: (section.youtube_links || [])
+            .filter((link) => link.url && link.url.trim())
+            .map((link) => ({ label: (link.label || '').trim(), url: link.url.trim() })),
+        }))
+        .filter((section) => section.title || section.content || section.youtube_links.length);
       const payload = {
         program_id: programId,
         date: draft.date,
+        title: (draft.title || '').trim(),
         notes: (draft.notes || '').trim(),
-        sections: draft.sections
-          .map((section) => ({
-            title: (section.title || '').trim(),
-            content: section.content || '',
-            youtube_links: (section.youtube_links || [])
-              .filter((link) => link.url && link.url.trim())
-              .map((link) => ({ label: (link.label || '').trim(), url: link.url.trim() })),
-          }))
-          .filter((section) => section.title || section.content || section.youtube_links.length),
+        sections,
       };
+      const prevDay = draft.id ? days.find((day) => day.id === draft.id) : null;
       if (draft.id) {
         await base44.entities.ProgramDay.update(draft.id, payload);
+        await syncResultsAfterSectionsChange(draft.id, prevDay?.sections || [], sections);
       } else {
         await base44.entities.ProgramDay.create(payload);
       }
       setEditing(null);
+      setSelectedDate(draft.date);
       await loadDays(programId);
     } catch (e) {
       setError(e.message || 'Nu am putut salva ziua.');
@@ -79,10 +139,12 @@ export default function ScheduleManager({ programs }) {
   const saveSection = async (day, index, sectionData) => {
     setError('');
     try {
-      const sections = (day.sections || []).map((section, i) =>
+      const prevSections = day.sections || [];
+      const sections = prevSections.map((section, i) =>
         i === index ? sectionData : section
       );
       await base44.entities.ProgramDay.update(day.id, { sections });
+      await syncResultsAfterSectionsChange(day.id, prevSections, sections);
       await loadDays(programId);
       return true;
     } catch (e) {
@@ -92,11 +154,13 @@ export default function ScheduleManager({ programs }) {
   };
 
   const deleteSection = async (day, index) => {
-    if (!window.confirm('Ștergi această secțiune din program?')) return;
+    if (!window.confirm('Ștergi această secțiune din program? Rezultatele membrilor pentru ea vor fi șterse.')) return;
     setError('');
     try {
-      const sections = (day.sections || []).filter((_, i) => i !== index);
+      const prevSections = day.sections || [];
+      const sections = prevSections.filter((_, i) => i !== index);
       await base44.entities.ProgramDay.update(day.id, { sections });
+      await syncResultsAfterSectionsChange(day.id, prevSections, sections);
       await loadDays(programId);
     } catch (e) {
       setError(e.message || 'Nu am putut șterge secțiunea.');
@@ -104,10 +168,11 @@ export default function ScheduleManager({ programs }) {
   };
 
   const removeDay = async (day) => {
-    if (!window.confirm(`Ștergi ziua din ${day.date}?`)) return;
+    if (!window.confirm(`Ștergi ziua din ${day.date}? Rezultatele membrilor pentru această zi vor fi șterse.`)) return;
     setError('');
     try {
       await base44.entities.ProgramDay.delete(day.id);
+      await base44.entities.ProgramResult.deleteMany({ day_id: day.id });
       await loadDays(programId);
     } catch (e) {
       setError(e.message || 'Nu am putut șterge ziua.');
@@ -141,7 +206,7 @@ export default function ScheduleManager({ programs }) {
         <button
           type="button"
           onClick={() =>
-            setEditing({ program_id: programId, date: todayISO(), notes: '', sections: [] })
+            setEditing({ program_id: programId, date: todayISO(), title: '', notes: '', sections: [] })
           }
           className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500"
         >
@@ -160,12 +225,19 @@ export default function ScheduleManager({ programs }) {
         />
       )}
 
-      <WeekCalendar days={days} selectedDate={selectedDate} onSelect={setSelectedDate} />
+      <ResultsCalendar
+        dates={days.map((day) => day.date)}
+        selectedDate={selectedDate}
+        onSelect={setSelectedDate}
+        monthPicker
+        title="Calendar zile"
+        hint="Alege o zi din calendar sau navighează între săptămâni. Punctul albastru marchează zilele cu program publicat."
+      />
       <SelectedDayProgram
         date={selectedDate}
         day={selectedDay}
         onAdd={() =>
-          setEditing({ program_id: programId, date: selectedDate, notes: '', sections: [] })
+          setEditing({ program_id: programId, date: selectedDate, title: '', notes: '', sections: [] })
         }
         onEdit={setEditing}
         onDelete={removeDay}

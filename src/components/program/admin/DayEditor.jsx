@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, X, Link2, Upload, Info } from 'lucide-react';
+import { Plus, X, Upload, Info } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { isYouTubeUrl } from '@/lib/youtube';
 import { dateFromFilename } from '@/lib/programUtils';
 import DatePickerField from './DatePickerField';
-import YouTubePreview from '@/components/program/YouTubePreview';
-
-let keySeed = 0;
-const nextKey = () => `k${Date.now()}-${keySeed++}`;
+import SectionFields, { inputClass, nextKey } from './SectionFields';
 
 function normalizeSections(sections) {
   const list = (sections || []).map((section) => ({
@@ -25,11 +22,9 @@ function normalizeSections(sections) {
     : [{ key: nextKey(), title: '', content: '', youtube_links: [] }];
 }
 
-const inputClass =
-  'w-full rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
-
 export default function DayEditor({ initial, saving, onSave, onCancel }) {
   const [date, setDate] = useState(initial?.date || '');
+  const [title, setTitle] = useState(initial?.title || '');
   const [notes, setNotes] = useState(initial?.notes || '');
   const [sections, setSections] = useState(() => normalizeSections(initial?.sections));
   const [error, setError] = useState('');
@@ -50,6 +45,7 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
       const data = res.data || {};
       const parsedDate = dateFromFilename(file.name);
       if (parsedDate) setDate(parsedDate);
+      if (data.title) setTitle(data.title);
       setSections(normalizeSections(data.sections || []));
     } catch (e) {
       const unauthorized =
@@ -76,39 +72,6 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
     setSections((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const addLink = (sectionIndex) => {
-    setSections((prev) =>
-      prev.map((s, i) =>
-        i === sectionIndex
-          ? { ...s, youtube_links: [...s.youtube_links, { key: nextKey(), label: '', url: '' }] }
-          : s
-      )
-    );
-  };
-
-  const updateLink = (sectionIndex, linkIndex, patch) => {
-    setSections((prev) =>
-      prev.map((s, i) =>
-        i === sectionIndex
-          ? {
-              ...s,
-              youtube_links: s.youtube_links.map((l, li) => (li === linkIndex ? { ...l, ...patch } : l)),
-            }
-          : s
-      )
-    );
-  };
-
-  const removeLink = (sectionIndex, linkIndex) => {
-    setSections((prev) =>
-      prev.map((s, i) =>
-        i === sectionIndex
-          ? { ...s, youtube_links: s.youtube_links.filter((_, li) => li !== linkIndex) }
-          : s
-      )
-    );
-  };
-
   const handleSave = () => {
     if (!date) {
       setError('Alege data zilei.');
@@ -124,7 +87,7 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
       }
     }
     setError('');
-    onSave({ id: initial?.id, date, notes, sections });
+    onSave({ id: initial?.id, date, title, notes, sections });
   };
 
   return (
@@ -186,9 +149,20 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
         </div>
       )}
 
-      <div className="mt-4 max-w-xs">
-        <label className="mb-1 block text-xs font-bold text-gray-400">Data</label>
-        <DatePickerField value={date} onChange={setDate} />
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="max-w-xs">
+          <label className="mb-1 block text-xs font-bold text-gray-400">Data</label>
+          <DatePickerField value={date} onChange={setDate} />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-bold text-gray-400">Titlu zi (opțional)</label>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Ex. Ziua 1"
+            className={inputClass}
+          />
+        </div>
       </div>
 
       <div className="mt-3">
@@ -204,69 +178,11 @@ export default function DayEditor({ initial, saving, onSave, onCancel }) {
       <div className="mt-5 space-y-4">
         {sections.map((section, sectionIndex) => (
           <div key={section.key} className="rounded-2xl border border-zinc-800 bg-black/40 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <input
-                value={section.title}
-                onChange={(e) => updateSection(sectionIndex, { title: e.target.value })}
-                placeholder="Titlu secțiune (ex. Încălzire, Forță, WOD)"
-                className={`${inputClass} font-bold`}
-              />
-              <button
-                type="button"
-                onClick={() => removeSection(sectionIndex)}
-                className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
-                aria-label="Șterge secțiunea"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </div>
-
-            <textarea
-              value={section.content}
-              onChange={(e) => updateSection(sectionIndex, { content: e.target.value })}
-              rows={5}
-              placeholder="Conținutul secțiunii"
-              className={`${inputClass} mt-3`}
+            <SectionFields
+              section={section}
+              onChange={(patch) => updateSection(sectionIndex, patch)}
+              onRemove={() => removeSection(sectionIndex)}
             />
-
-            <div className="mt-3 space-y-2">
-              {section.youtube_links.map((link, linkIndex) => (
-                <div key={link.key} className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link2 className="h-4 w-4 flex-shrink-0 text-sky-400" />
-                    <input
-                      value={link.label}
-                      onChange={(e) => updateLink(sectionIndex, linkIndex, { label: e.target.value })}
-                      placeholder="Titlu video (opțional)"
-                      className={`${inputClass} sm:w-48`}
-                    />
-                    <input
-                      value={link.url}
-                      onChange={(e) => updateLink(sectionIndex, linkIndex, { url: e.target.value })}
-                      placeholder="Link YouTube"
-                      className={`${inputClass} flex-1`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeLink(sectionIndex, linkIndex)}
-                      className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-red-500/50 hover:text-red-300"
-                      aria-label="Șterge linkul"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                  {isYouTubeUrl(link.url) && <YouTubePreview url={link.url} label={link.label} />}
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={() => addLink(sectionIndex)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Link YouTube
-              </button>
-            </div>
           </div>
         ))}
 

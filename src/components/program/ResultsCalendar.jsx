@@ -55,13 +55,13 @@ export default function ResultsCalendar({
   }, [dates, currentWeekStart, minDate, maxDate]);
 
   const currentIndex = Math.max(0, weeks.findIndex((w) => w.offset === 0));
-  const selectedIndex = useMemo(() => {
+  const selectedWeekIndex = useMemo(() => {
     if (!selectedDate) return -1;
     return weeks.findIndex(
       (week) => selectedDate >= toISO(week.start) && selectedDate <= toISO(week.end)
     );
   }, [weeks, selectedDate]);
-  const initialIndex = selectedIndex >= 0 ? selectedIndex : currentIndex;
+  const initialIndex = selectedWeekIndex >= 0 ? selectedWeekIndex : currentIndex;
 
   const [weekIndex, setWeekIndex] = useState(initialIndex);
   const scrollRef = useRef(null);
@@ -69,11 +69,19 @@ export default function ResultsCalendar({
 
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el || initializedRef.current) return;
-    el.scrollLeft = initialIndex * el.clientWidth;
-    setWeekIndex(initialIndex);
+    if (!el) return;
+    const target = Math.min(
+      Math.max(selectedWeekIndex >= 0 ? selectedWeekIndex : weekIndex, 0),
+      weeks.length - 1
+    );
+    el.scrollTo({
+      left: target * el.clientWidth,
+      behavior: initializedRef.current ? 'smooth' : 'auto',
+    });
+    setWeekIndex(target);
     initializedRef.current = true;
-  }, [initialIndex]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedDate, weeks.length]);
 
   const goToWeek = (index) => {
     const el = scrollRef.current;

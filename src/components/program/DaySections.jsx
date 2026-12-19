@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import YouTubePreview from '@/components/program/YouTubePreview';
-import SectionResult from '@/components/program/SectionResult';
 import SectionContent from '@/components/program/SectionContent';
 import SectionEditor from '@/components/program/admin/SectionEditor';
-import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
+import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
 
 /** Notes + ordered sections (title, content, YouTube previews) of a program day. */
 export default function DaySections({ day, onSaveSection, onDeleteSection }) {
@@ -23,13 +22,8 @@ export default function DaySections({ day, onSaveSection, onDeleteSection }) {
     if (!user?.id) return;
     let active = true;
     (async () => {
-      const page = await base44.entities.MemberMax.filter(
-        { created_by_id: user.id },
-        { limit: 100 }
-      );
-      const map = {};
-      for (const record of page.items || []) map[record.movement] = record.value;
-      if (active) setMaxes(map);
+      const records = await fetchMemberMaxRecords(user.id);
+      if (active) setMaxes(maxValues(records));
     })();
     return () => {
       active = false;
@@ -120,7 +114,6 @@ export default function DaySections({ day, onSaveSection, onDeleteSection }) {
                       ))}
                     </div>
                   )}
-                  <SectionResult day={day} section={section} index={index} />
                 </>
               )}
             </div>

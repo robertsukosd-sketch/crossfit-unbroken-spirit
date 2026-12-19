@@ -84,6 +84,11 @@ export default function ProgramsManager({ programs, onChanged }) {
     setError('');
     try {
       await base44.entities.TrainingProgram.delete(program.id);
+      await base44.entities.ProgramDay.deleteMany({ program_id: program.id });
+      await base44.entities.AccessRequest.updateMany(
+        { program_id: program.id },
+        { $set: { program_id: '' } }
+      );
       await onChanged();
     } catch (e) {
       setError(e.message || 'Nu am putut șterge programul.');

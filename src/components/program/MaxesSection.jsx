@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Trophy } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
 import { MAX_GROUPS } from '@/lib/maxes';
+import { fetchMemberMaxRecords } from '@/lib/memberMax';
 import MaxRow from './MaxRow';
 
 export default function MaxesSection({ user, onSaved }) {
@@ -13,13 +13,7 @@ export default function MaxesSection({ user, onSaved }) {
   const activeGroupDef = MAX_GROUPS.find((g) => g.id === activeGroup) || MAX_GROUPS[0];
 
   const load = async () => {
-    const page = await base44.entities.MemberMax.filter(
-      { created_by_id: user.id },
-      { limit: 100 }
-    );
-    const map = {};
-    for (const record of page.items || []) map[record.movement] = record;
-    setRecords(map);
+    setRecords(await fetchMemberMaxRecords(user.id));
   };
 
   useEffect(() => {
@@ -49,7 +43,7 @@ export default function MaxesSection({ user, onSaved }) {
         <div>
           <h2 className="text-xl font-black sm:text-2xl">Maximalele mele</h2>
           <p className="mt-1 text-sm text-gray-400">
-            1RM, timpi și repetări maxime. Modificările se salvează automat. Vizibile doar pentru tine și administratori.
+            1RM, timpi și repetări maxime. Apasă pe creion pentru a edita o valoare. Vizibile doar pentru tine și administratori.
           </p>
         </div>
       </div>

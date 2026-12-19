@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -51,6 +52,13 @@ const EncodedHashRedirect = () => {
   return null;
 };
 
+const LoginRedirect = ({ navigateToLogin }) => {
+  useEffect(() => {
+    navigateToLogin();
+  }, [navigateToLogin]);
+  return null;
+};
+
 const MainOrCalendar = () => (
   <LayoutWrapper currentPageName={mainPageKey}>
     <MainPage />
@@ -75,8 +83,7 @@ const AuthenticatedApp = () => {
       return <UserNotRegisteredError />;
     } else if (authError.type === 'auth_required') {
       // Redirect to login automatically
-      navigateToLogin();
-      return null;
+      return <LoginRedirect navigateToLogin={navigateToLogin} />;
     }
   }
 

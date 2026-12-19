@@ -62,7 +62,10 @@ export default function ResultsManager() {
         if (!active) return;
         const items = toItems(resPage);
         setResults(items);
-        const day = toItems(dayPage)[0];
+        const dayItems = toItems(dayPage);
+        const day =
+          dayItems.find((d) => items[0]?.program_id && d.program_id === items[0].program_id) ||
+          dayItems[0];
         let secs = (day?.sections || []).map((s, i) => ({
           index: i,
           title: s.title || `Secțiunea ${i + 1}`,
@@ -129,6 +132,8 @@ export default function ResultsManager() {
             setExpandedKey(null);
             setSelectedDate(date);
           }}
+          monthPicker
+          title="Calendar rezultate"
         />
       )}
 

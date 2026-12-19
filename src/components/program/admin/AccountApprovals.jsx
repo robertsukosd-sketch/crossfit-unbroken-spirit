@@ -64,7 +64,16 @@ export default function AccountApprovals() {
         return;
       }
       await base44.entities.AccountApproval.update(record.id, { status: 'rejected' });
-      if (match) await base44.entities.User.delete(match.id);
+      const reqRes = await base44.entities.AccessRequest.filter(
+        { user_email: record.email },
+        { limit: 20 }
+      );
+      const reqs = Array.isArray(reqRes) ? reqRes : reqRes?.items || [];
+      await Promise.all(
+        reqs.map((request) =>
+          base44.entities.AccessRequest.update(request.id, { status: 'rejected', program_id: '' })
+        )
+      );
       await load();
     } catch (e) {
       setError(e.message || 'Nu am putut revoca accesul.');

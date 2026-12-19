@@ -1,0 +1,38 @@
+{
+  "name": "User account fields protection",
+  "description": "Members cannot change must_change_password or created_by_admin on their own account.",
+  "trigger": {
+    "condition": "${ .trigger.data.entity_name == \"User\" and .trigger.data.operation == \"update\" }",
+    "config": {
+      "trigger_type": "hook",
+      "hook_type": "entity_before_write",
+      "events": []
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "user_account_fields_protection",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "check_fields": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": "${ (.trigger.data.service_role == true) or ((.trigger.app_user.role // \"\") == \"admin\") or ((((.trigger.data.proposed.must_change_password // false) == (.trigger.data.existing.must_change_password // false)) and ((.trigger.data.proposed.created_by_admin // false) == (.trigger.data.existing.created_by_admin // false)))) }",
+              "reason": "C\u00e2mpurile de securitate ale contului pot fi modificate doar de administratori."
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Verific\u0103 drepturile de modificare"
+          }
+        }
+      }
+    ]
+  }
+}

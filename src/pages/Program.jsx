@@ -10,8 +10,8 @@ import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import ResultsHistory from '@/components/program/ResultsHistory';
 import { todayISO } from '@/lib/programUtils';
-
-const ADMIN_PATH = '/program-admin-x7k2-9pqr';
+import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
+import { ADMIN_PATH } from '@/lib/adminPaths';
 
 function StatusScreen({ icon: Icon, title, children, action }) {
   return (
@@ -48,13 +48,8 @@ export default function Program() {
 
   const loadMaxes = async () => {
     if (!user?.id) return;
-    const page = await base44.entities.MemberMax.filter(
-      { created_by_id: user.id },
-      { limit: 100 }
-    );
-    const map = {};
-    for (const record of page.items || []) map[record.movement] = record.value;
-    setMaxes(map);
+    const records = await fetchMemberMaxRecords(user.id);
+    setMaxes(maxValues(records));
   };
 
   useEffect(() => {
