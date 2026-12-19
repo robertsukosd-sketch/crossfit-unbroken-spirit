@@ -99,6 +99,16 @@ export default function Program() {
     []
   );
   const days = state.access?.days || [];
+  const earliestProgramDate = useMemo(() => {
+    const list = days.map((day) => day.date).filter(Boolean).sort();
+    return list[0] || null;
+  }, [days]);
+  const minAllowedDate = useMemo(() => {
+    if (memberSince && earliestProgramDate) {
+      return memberSince > earliestProgramDate ? memberSince : earliestProgramDate;
+    }
+    return memberSince || earliestProgramDate || null;
+  }, [memberSince, earliestProgramDate]);
   const sortedDays = useMemo(
     () =>
       [...days]
@@ -274,8 +284,9 @@ export default function Program() {
                     dates={sortedDays.map((day) => day.date)}
                     selectedDate={selectedDate}
                     onSelect={setSelectedDate}
-                    minDate={memberSince || undefined}
+                    minDate={minAllowedDate || undefined}
                     maxDate={endOfNextWeek}
+                    monthPicker
                     title="Calendar program"
                     hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu program publicat."
                   />

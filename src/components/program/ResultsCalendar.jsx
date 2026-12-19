@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   addDays,
   differenceInCalendarWeeks,
@@ -10,6 +10,8 @@ import {
 } from 'date-fns';
 import { ro } from 'date-fns/locale';
 import { todayISO } from '@/lib/programUtils';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Calendar } from '@/components/ui/calendar';
 
 const WEEKDAYS = ['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du'];
 const toISO = (date) => format(date, 'yyyy-MM-dd');
@@ -25,10 +27,12 @@ export default function ResultsCalendar({
   onSelect,
   minDate,
   maxDate,
+  monthPicker = false,
   title = 'Calendar rezultate',
   hint = 'Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu rezultate.',
 }) {
   const today = useMemo(() => parseISO(todayISO()), []);
+  const [monthOpen, setMonthOpen] = useState(false);
   const currentWeekStart = useMemo(() => startOfWeek(today, { weekStartsOn: 1 }), [today]);
   const dateSet = useMemo(() => new Set((dates || []).filter(Boolean)), [dates]);
 
@@ -91,10 +95,22 @@ export default function ResultsCalendar({
   return (
     <div className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-black text-white">
-          <CalendarDays className="h-4 w-4 text-sky-300" />
-          {title}
-        </h3>
+        {monthPicker ? (
+          <button
+            type="button"
+            onClick={() => setMonthOpen(true)}
+            className="flex items-center gap-2 text-sm font-black text-white transition hover:text-sky-300"
+          >
+            <CalendarDays className="h-4 w-4 text-sky-300" />
+            {title}
+            <ChevronDown className="h-4 w-4 text-gray-400" />
+          </button>
+        ) : (
+          <h3 className="flex items-center gap-2 text-sm font-black text-white">
+            <CalendarDays className="h-4 w-4 text-sky-300" />
+            {title}
+          </h3>
+        )}
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold text-gray-300">
             {activeWeek
@@ -195,6 +211,48 @@ export default function ResultsCalendar({
         ))}
       </div>
       <p className="mt-1 text-[10px] text-gray-500">{hint}</p>
+
+      {monthPicker && (
+        <Dialog open={monthOpen} onOpenChange={setMonthOpen}>
+          <DialogContent className="w-auto max-w-[calc(100vw-2rem)] border-zinc-800 bg-zinc-900 p-4 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-sm font-black text-white">
+                Alege o zi din calendar
+              </DialogTitle>
+            </DialogHeader>
+            <div className="flex justify-center">
+              <Calendar
+                mode="single"
+                locale={ro}
+                weekStartsOn={1}
+                selected={selectedDate ? parseISO(selectedDate) : undefined}
+                defaultMonth={selectedDate ? parseISO(selectedDate) : today}
+                fromDate={minDate ? parseISO(minDate) : undefined}
+                toDate={maxDate ? parseISO(maxDate) : undefined}
+                onSelect={(date) => {
+                  if (!date) return;
+                  onSelect(toISO(date));
+                  setMonthOpen(false);
+                }}
+                className="rounded-xl border border-zinc-800 bg-zinc-950 text-white"
+                classNames={{
+                  caption_label: 'text-sm font-bold text-white',
+                  head_cell: 'w-8 rounded-md text-[0.8rem] font-normal text-gray-400',
+                  nav_button:
+                    'inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-700 bg-transparent p-0 text-gray-200 hover:border-sky-400 hover:text-sky-300',
+                  day: 'inline-flex h-8 w-8 items-center justify-center rounded-md p-0 text-sm font-normal text-gray-100 hover:bg-zinc-800 aria-selected:opacity-100',
+                  day_selected:
+                    'bg-sky-500 text-white hover:bg-sky-500 focus:bg-sky-500',
+                  day_today: 'bg-zinc-800 text-white',
+                  day_outside: 'text-gray-600',
+                  day_disabled:
+                    'cursor-not-allowed text-gray-600 opacity-40 hover:bg-transparent',
+                }}
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
