@@ -23,6 +23,7 @@ import EditProfileDialog from '@/components/profile/EditProfileDialog';
 import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
 import MembershipRenewalPopup from '@/components/program/MembershipRenewalPopup';
+import SubscriptionRemindersToggle from '@/components/profile/SubscriptionRemindersToggle';
 import CollapsibleCard from '@/components/profile/CollapsibleCard';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 import { membershipEnd } from '@/lib/membership';
@@ -176,6 +177,10 @@ export default function Profile() {
               validUntil={validUntil}
             />
 
+            <div className="mt-4 rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5">
+              <SubscriptionRemindersToggle user={user} />
+            </div>
+
             <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
               Security
             </p>
@@ -280,6 +285,10 @@ export default function Profile() {
               </dl>
             </section>
 
+            <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
+              <SubscriptionRemindersToggle user={user} />
+            </section>
+
             <CollapsibleCard
               icon={<KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />}
               title="Change password"
@@ -298,6 +307,7 @@ export default function Profile() {
         <MembershipRenewalPopup
           userId={user?.id}
           validUntil={access?.approved_date ? membershipEnd(access) : ''}
+          enabled={user?.subscription_reminders !== false}
         />
       )}
     </main>

@@ -12,10 +12,10 @@ const REMINDER_DAYS = [5, 3, 0];
  * their subscription approaches (5 days before, 3 days before, on the last day).
  * Each reminder is shown once per member and subscription end date.
  */
-export default function MembershipRenewalPopup({ userId, validUntil }) {
+export default function MembershipRenewalPopup({ userId, validUntil, enabled = true }) {
   const end = String(validUntil || '').slice(0, 10);
   const daysLeft = end ? differenceInCalendarDays(parseISO(end), parseISO(todayISO())) : -1;
-  const active = Boolean(userId && end) && REMINDER_DAYS.includes(daysLeft);
+  const active = Boolean(enabled && userId && end) && REMINDER_DAYS.includes(daysLeft);
   const storageKey = `renewal-notice:${userId}:${end}:${daysLeft}`;
   const [open, setOpen] = useState(false);
 

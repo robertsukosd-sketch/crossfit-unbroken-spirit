@@ -355,7 +355,11 @@ export default function Program() {
       </div>
       {isAuthenticated && <MemberMobileNav />}
       {isAuthenticated && !isAdmin && (
-        <MembershipRenewalPopup userId={user?.id} validUntil={state.access?.valid_until} />
+        <MembershipRenewalPopup
+          userId={user?.id}
+          validUntil={state.access?.valid_until}
+          enabled={user?.subscription_reminders !== false}
+        />
       )}
     </main>
     </ThemeShell>
