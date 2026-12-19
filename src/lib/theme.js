@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'cfus-theme-mode';
-const EVENT = 'cfus-theme-change';
+const MEMBER_PATHS = ['/program', '/profil'];
 
 export const THEME_BACKGROUNDS = {
   dark: [
@@ -38,28 +38,52 @@ export function getThemeMode() {
   }
 }
 
-export function setThemeMode(mode) {
+function applyPageBackground(mode) {
   try {
-    localStorage.setItem(STORAGE_KEY, mode === 'light' ? 'light' : 'dark');
+    const path = window.location.pathname || '';
+    const isMember = MEMBER_PATHS.some((p) => path.indexOf(p) === 0);
+    const bg = isMember ? (mode === 'light' ? '#f5efe0' : '#0b1026') : '#000000';
+    const styleEl = document.getElementById('theme-boot-bg');
+    if (styleEl) {
+      styleEl.textContent = `html, body { background-color: ${bg} !important; }`;
+    } else {
+      document.documentElement.style.backgroundColor = bg;
+    }
+    document.documentElement.style.colorScheme = mode === 'light' ? 'light' : 'dark';
   } catch {
-    // ignore storage errors
+    // ignore
   }
-  window.dispatchEvent(new Event(EVENT));
 }
 
-export function useThemeMode() {
+const ThemeContext = createContext(null);
+
+export function ThemeProvider({ children }) {
   const [mode, setModeState] = useState(getThemeMode);
+
+  const setMode = useCallback((next) => {
+    const value = next === 'light' ? 'light' : 'dark';
+    setModeState(value);
+    try {
+      localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      // ignore storage errors
+    }
+    applyPageBackground(value);
+  }, []);
 
   useEffect(() => {
     const sync = () => setModeState(getThemeMode());
-    window.addEventListener(EVENT, sync);
     window.addEventListener('storage', sync);
-    return () => {
-      window.removeEventListener(EVENT, sync);
-      window.removeEventListener('storage', sync);
-    };
+    return () => window.removeEventListener('storage', sync);
   }, []);
 
-  const setMode = useCallback((next) => setThemeMode(next), []);
-  return { mode, setMode };
+  return React.createElement(ThemeContext.Provider, { value: { mode, setMode } }, children);
+}
+
+export function useThemeMode() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) {
+    return { mode: getThemeMode(), setMode: () => {} };
+  }
+  return ctx;
 }

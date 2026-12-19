@@ -18,6 +18,7 @@
           var bg = isMember ? (light ? '#f5efe0' : '#0b1026') : '#000000';
           document.documentElement.style.colorScheme = light ? 'light' : 'dark';
           var style = document.createElement('style');
+          style.id = 'theme-boot-bg';
           style.textContent = 'html, body { background-color: ' + bg + ' !important; }';
           document.head.appendChild(style);
         } catch (e) {}
