@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { addDays, format, parseISO, startOfWeek } from 'date-fns';
-import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
+import { LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
@@ -161,11 +161,7 @@ export default function Program() {
     <main className="min-h-screen">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
       <div className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-4 sm:pt-8 lg:px-6 lg:py-12">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300">
-            <ArrowLeft className="h-4 w-4" />
-            Înapoi la site
-          </Link>
+        <div className="flex flex-wrap items-center justify-end gap-4">
           <div className="flex items-center gap-3">
             {isAuthenticated && (
               <Link

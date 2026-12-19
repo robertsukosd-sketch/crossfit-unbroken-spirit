@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound, LogOut, Eye } from 'lucide-react';
+import { ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound, LogOut, Eye } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import Logo from '@/components/landing/Logo';
 import ProgramsManager from '@/components/program/admin/ProgramsManager';
@@ -73,14 +73,7 @@ export default function ProgramAdmin() {
     <ThemeShell>
     <main className="min-h-screen">
       <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-black/85 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Înapoi la site
-          </Link>
+        <div className="mx-auto flex max-w-5xl items-center justify-end px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               to="/program"
