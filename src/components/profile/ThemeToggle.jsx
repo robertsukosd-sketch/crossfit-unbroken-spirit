@@ -10,37 +10,25 @@ const OPTIONS = [
 export default function ThemeToggle() {
   const { mode, setMode } = useThemeMode();
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-      <div className="flex items-start gap-3">
-        <Sun className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
-        <div>
-          <h2 className="text-xl font-black">Fundal</h2>
-          <p className="mt-1 text-sm text-gray-400">
-            Alege culoarea de fundal a aplicației.
-          </p>
-        </div>
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        {OPTIONS.map(({ id, label, icon: Icon }) => {
-          const active = mode === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setMode(id)}
-              aria-pressed={active}
-              className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold transition ${
-                active
-                  ? 'border-sky-400 bg-sky-500/15 text-sky-300'
-                  : 'border-zinc-700 text-gray-300 hover:border-sky-400'
-              }`}
-            >
-              <Icon className="h-4 w-4" />
-              {label}
-            </button>
-          );
-        })}
-      </div>
-    </section>
+    <div className="inline-flex items-center gap-0.5 rounded-full border border-zinc-700 bg-zinc-900/60 p-0.5">
+      {OPTIONS.map(({ id, label, icon: Icon }) => {
+        const active = mode === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setMode(id)}
+            aria-label={label}
+            aria-pressed={active}
+            title={label}
+            className={`flex h-8 w-8 items-center justify-center rounded-full transition ${
+              active ? 'bg-sky-500/20 text-sky-300' : 'text-gray-400 hover:text-sky-300'
+            }`}
+          >
+            <Icon className="h-4 w-4" />
+          </button>
+        );
+      })}
+    </div>
   );
 }

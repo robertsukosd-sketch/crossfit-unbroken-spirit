@@ -100,6 +100,7 @@ export default function Profile() {
             </Link>
             <span className="text-base font-bold text-white">Profil</span>
             <div className="ml-auto flex items-center gap-1">
+              <ThemeToggle />
               {isAdmin && (
                 <Link
                   to={ADMIN_PATH}
@@ -136,6 +137,7 @@ export default function Profile() {
               Înapoi la program
             </Link>
             <div className="flex items-center gap-3">
+              <ThemeToggle />
               {isAdmin && (
                 <Link
                   to={ADMIN_PATH}
@@ -202,10 +204,6 @@ export default function Profile() {
               displayName={displayName}
               formatCreatedDate={formatCreatedDate}
             />
-
-            <div className="mt-6">
-              <ThemeToggle />
-            </div>
 
             <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
               Securitate
@@ -287,10 +285,6 @@ export default function Profile() {
                 </div>
               </dl>
             </section>
-
-            <div className="mt-6">
-              <ThemeToggle />
-            </div>
 
             <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
               <div className="flex items-start gap-3">
