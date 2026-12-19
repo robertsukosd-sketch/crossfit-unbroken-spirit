@@ -90,7 +90,7 @@ export default function MaxesSection({ user, onSaved }) {
               <MaxRow
                 key={item.key}
                 item={item}
-                unit={activeGroupDef.unit}
+                unit={item.unit || activeGroupDef.unit}
                 existing={records[item.key]}
                 user={user}
                 onSaved={handleSaved}

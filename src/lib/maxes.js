@@ -27,9 +27,13 @@ export const MAX_GROUPS = [
     title: 'Speed (best time)',
     unit: 'time',
     items: [
+      { key: 'row_500', label: '500m Row' },
       { key: 'row_2k', label: '2k Row' },
       { key: 'row_5k', label: '5k Row' },
+      { key: 'run_400', label: '400m Run' },
+      { key: 'run_2k', label: '2k Run' },
       { key: 'run_5k', label: '5k Run' },
+      { key: 'bike_cal_1min', label: '1 min. Max Calories Echo Bike', unit: 'cal' },
     ],
   },
   {
@@ -56,6 +60,7 @@ export function formatMax(value, unit) {
     const total = Math.round(Number(value));
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
   }
+  if (unit === 'cal') return `${Number(value)} cal`;
   return `${Number(value)} reps`;
 }
 
@@ -118,7 +123,7 @@ export function parseMax(input, unit) {
 
   const num = Number(raw);
   if (!Number.isFinite(num) || num <= 0) return { error: 'Enter a valid number.' };
-  if (unit === 'reps') {
+  if (unit === 'reps' || unit === 'cal') {
     if (!Number.isInteger(num)) return { error: 'Enter a whole number.' };
     return { value: num };
   }

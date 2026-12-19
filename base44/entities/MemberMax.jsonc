@@ -27,9 +27,13 @@
         "push_press",
         "push_jerk",
         "bench_press",
+        "row_500",
         "row_2k",
         "row_5k",
+        "run_400",
+        "run_2k",
         "run_5k",
+        "bike_cal_1min",
         "ttb",
         "c2b",
         "pull_ups",
@@ -42,7 +46,7 @@
     },
     "value": {
       "type": "number",
-      "description": "Value: kg for lifts, seconds for timed pieces, reps for unbroken sets"
+      "description": "Value: kg for lifts, seconds for timed pieces, reps or calories for unbroken sets"
     }
   },
   "required": [

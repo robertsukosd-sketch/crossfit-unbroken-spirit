@@ -2,7 +2,7 @@ import { MAX_GROUPS } from './maxes';
 
 const MOVEMENT_UNITS = {};
 for (const group of MAX_GROUPS) {
-  for (const item of group.items) MOVEMENT_UNITS[item.key] = group.unit;
+  for (const item of group.items) MOVEMENT_UNITS[item.key] = item.unit || group.unit;
 }
 
 // Ordered roughly from most specific to least specific; ties are broken by longest match.
@@ -25,13 +25,20 @@ const MOVEMENT_PATTERNS = [
   { key: 'c2b', regex: /\bC2B\b/g },
   { key: 'pull_ups', regex: /\bpull[\s-]?ups?\b/gi },
   { key: 'pull_ups', regex: /\bPU\b/g },
+  { key: 'row_500', regex: /\b500\s*m?\s*row\b/gi },
+  { key: 'row_500', regex: /\brow\s*(?:500\s*m?)\b/gi },
   { key: 'row_2k', regex: /\b(?:2k|2000\s*m?)\s*row\b/gi },
   { key: 'row_2k', regex: /\brow\s*(?:2k|2000\s*m?)\b/gi },
   { key: 'row_5k', regex: /\b(?:5k|5000\s*m?)\s*row\b/gi },
   { key: 'row_5k', regex: /\brow\s*(?:5k|5000\s*m?)\b/gi },
+  { key: 'run_400', regex: /\b400\s*m?\s*run\b/gi },
+  { key: 'run_400', regex: /\brun\s*(?:400\s*m?)\b/gi },
+  { key: 'run_2k', regex: /\b(?:2k|2000\s*m?)\s*run\b/gi },
+  { key: 'run_2k', regex: /\brun\s*(?:2k|2000\s*m?)\b/gi },
   { key: 'run_5k', regex: /\b(?:5k|5000\s*m?)\s*run\b/gi },
   { key: 'run_5k', regex: /\brun\s*(?:5k|5000\s*m?)\b/gi },
   { key: 'run_5k', regex: /\b5k\b/gi },
+  { key: 'bike_cal_1min', regex: /\b(?:echo\s*)?bike(?:\s*erg)?\b/gi },
   { key: 'back_squat', regex: /\bback\s+squats?\b/gi },
   { key: 'back_squat', regex: /\bBS\b/g },
   { key: 'front_squat', regex: /\bfront\s+squats?\b/gi },
@@ -104,6 +111,7 @@ function formatValue(value, unit) {
 function unitSuffix(unit) {
   if (unit === 'kg') return ' kg';
   if (unit === 'reps') return ' reps';
+  if (unit === 'cal') return ' cal';
   return '';
 }
 
