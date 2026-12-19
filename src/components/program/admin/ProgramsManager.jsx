@@ -148,8 +148,8 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
       </section>
 
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[520px] border-collapse text-xs">
-          <thead>
+        <table className="block w-full border-collapse text-xs sm:table sm:min-w-[520px]">
+          <thead className="hidden sm:table-header-group">
             <tr className="bg-zinc-900/80 text-left">
               {['Program', 'Status', 'Default', 'Actions'].map((label) => (
                 <th
@@ -163,10 +163,10 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block sm:table-row-group">
             {programs.length === 0 && (
-              <tr>
-                <td colSpan={4} className="px-2 py-4 text-sm text-gray-400">
+              <tr className="block sm:table-row">
+                <td colSpan={4} className="block px-2 py-4 text-sm text-gray-400 sm:table-cell">
                   No programs yet. Create the first one above.
                 </td>
               </tr>
@@ -175,8 +175,8 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
               const isDefault = defaultProgramId === program.id;
               if (editingId === program.id) {
                 return (
-                  <tr key={program.id} className="border-t border-zinc-800">
-                    <td colSpan={4} className="px-2 py-2">
+                  <tr key={program.id} className="block border-t border-zinc-800 sm:table-row">
+                    <td colSpan={4} className="block px-2 py-2 sm:table-cell">
                       <div className="flex flex-wrap items-center gap-2">
                         <input
                           value={editName}
@@ -211,8 +211,11 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                 );
               }
               return (
-                <tr key={program.id} className="border-t border-zinc-800 align-middle">
-                  <td className="max-w-[220px] px-2 py-2.5">
+                <tr
+                  key={program.id}
+                  className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-zinc-800 px-2 py-2.5 align-middle sm:table-row sm:gap-0 sm:px-0 sm:py-0"
+                >
+                  <td className="min-w-0 flex-1 px-0 py-0 sm:table-cell sm:max-w-[220px] sm:px-2 sm:py-2.5">
                     <span
                       className="block truncate font-bold text-white"
                       title={program.name || ''}
@@ -228,7 +231,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                       </span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2.5">
+                  <td className="whitespace-nowrap px-0 py-0 sm:table-cell sm:px-2 sm:py-2.5">
                     <span
                       className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-bold ${
                         program.is_active
@@ -239,7 +242,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                       {program.is_active ? 'Active' : 'Inactive'}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2.5">
+                  <td className="whitespace-nowrap px-0 py-0 sm:table-cell sm:px-2 sm:py-2.5">
                     {isDefault ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-300">
                         <Star className="h-3 w-3 fill-current" />
@@ -249,7 +252,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                       <span className="text-gray-600">—</span>
                     )}
                   </td>
-                  <td className="px-2 py-2.5">
+                  <td className="w-full px-0 py-0 sm:table-cell sm:w-auto sm:px-2 sm:py-2.5">
                     <div className="flex items-center justify-end gap-1">
                       {onSetDefault && (
                         <TableActionButton
