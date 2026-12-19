@@ -229,15 +229,15 @@ export default function MembersTable({ requests, programs, onChanged }) {
     <div>
       {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[1020px] border-collapse text-sm">
+        <table className="w-full min-w-[840px] border-collapse text-xs">
           <thead>
             <tr className="bg-zinc-900/80 text-left">
               {[
                 'Member',
                 'Email',
-                'Account created',
+                'Created',
                 'Program',
-                'Program start',
+                'Start',
                 'Valid until',
                 'Next payment',
                 'Admin',
@@ -245,7 +245,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
               ].map((label) => (
                 <th
                   key={label}
-                  className="px-2 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300"
+                  className="whitespace-nowrap px-1.5 py-2 text-[11px] font-bold uppercase tracking-wide text-sky-300"
                 >
                   {label}
                 </th>
@@ -262,17 +262,25 @@ export default function MembersTable({ requests, programs, onChanged }) {
               const validity = addCalendarMonth(request.approved_date);
               return (
                 <tr key={request.id} className="border-t border-zinc-800 align-middle">
-                  <td className="min-w-[220px] px-2 py-3 font-bold text-white">
-                    {request.user_name || request.user_email || '—'}
+                  <td className="max-w-[150px] px-1.5 py-2.5 font-bold text-white">
+                    <span className="block truncate" title={request.user_name || request.user_email || ''}>
+                      {request.user_name || request.user_email || '—'}
+                    </span>
                   </td>
-                  <td className="px-2 py-3 text-gray-300">{request.user_email || '—'}</td>
-                  <td className="px-2 py-3 text-gray-300">{formatMembershipDate(created)}</td>
-                  <td className="px-2 py-3">
+                  <td className="px-1.5 py-2.5 text-gray-300">
+                    <span className="block max-w-[170px] truncate" title={request.user_email || ''}>
+                      {request.user_email || '—'}
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-300">
+                    {formatMembershipDate(created)}
+                  </td>
+                  <td className="px-1.5 py-2.5">
                     <select
                       value={request.program_id || ''}
                       onChange={(e) => update(request.id, { program_id: e.target.value })}
                       disabled={busyId === request.id}
-                      className="rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
+                      className="max-w-[130px] rounded-lg border border-zinc-700 bg-black px-1.5 py-1 text-xs text-white focus:border-blue-500 focus:outline-none"
                     >
                       <option value="">No program</option>
                       {programs
@@ -284,7 +292,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         ))}
                     </select>
                   </td>
-                  <td className="px-2 py-3 text-gray-200">
+                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
                     {editing ? (
                       <input
                         type="date"
@@ -298,8 +306,10 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       formatMembershipDate(request.approved_date)
                     )}
                   </td>
-                  <td className="px-2 py-3 text-gray-200">{formatMembershipDate(validity)}</td>
-                  <td className="px-2 py-3 text-gray-200">
+                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
+                    {formatMembershipDate(validity)}
+                  </td>
+                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
                     {editing ? (
                       <input
                         type="date"
@@ -313,7 +323,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       formatMembershipDate(membershipEnd(request))
                     )}
                   </td>
-                  <td className="px-2 py-3">
+                  <td className="whitespace-nowrap px-1.5 py-2.5">
                     {memberUser ? (
                       <button
                         type="button"
@@ -336,8 +346,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       <span className="text-xs text-gray-500">—</span>
                     )}
                   </td>
-                  <td className="px-2 py-3">
-                    <div className="flex items-center justify-end gap-1.5">
+                  <td className="px-1.5 py-2.5">
+                    <div className="flex items-center justify-end gap-1">
                       {editing ? (
                         <>
                           <button

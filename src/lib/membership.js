@@ -1,5 +1,4 @@
 import { format, isValid, parseISO } from 'date-fns';
-import { enUS } from 'date-fns/locale';
 
 /** Returns YYYY-MM-DD one calendar month after the given ISO date. */
 export function addCalendarMonth(value) {
@@ -24,5 +23,5 @@ export function formatMembershipDate(value) {
   const iso = String(value || '').slice(0, 10);
   if (!iso) return '—';
   const date = parseISO(iso);
-  return isValid(date) ? format(date, 'd MMM yyyy', { locale: enUS }) : iso;
+  return isValid(date) ? format(date, 'dd.MM.yy') : iso;
 }
