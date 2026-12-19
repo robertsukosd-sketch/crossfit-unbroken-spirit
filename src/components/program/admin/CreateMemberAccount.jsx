@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UserPlus, Wand2 } from 'lucide-react';
+import { UserPlus, Wand2, ChevronDown, ChevronUp } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const inputClass =
@@ -20,6 +20,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [open, setOpen] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -58,17 +59,26 @@ export default function CreateMemberAccount({ programs, onCreated }) {
 
   return (
     <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-      <div className="flex items-start gap-3">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-start gap-3 text-left"
+      >
         <UserPlus className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
-        <div>
+        <div className="min-w-0 flex-1">
           <h3 className="text-lg font-black">Create member account</h3>
           <p className="mt-1 text-sm text-gray-400">
             Create an account with an email and a temporary password. The member will have to
             change the password at first login.
           </p>
         </div>
-      </div>
+        <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
+          {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </span>
+      </button>
 
+      {open && (
       <form onSubmit={submit} className="mt-4 space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
@@ -147,6 +157,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
           {busy ? 'Creating...' : 'Create account'}
         </button>
       </form>
+      )}
     </section>
   );
 }
