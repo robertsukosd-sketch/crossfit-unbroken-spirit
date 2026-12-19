@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import ResultsCalendar from './ResultsCalendar';
+import ResultsCalendar from '@/components/program/ResultsCalendar';
 import { todayISO } from '@/lib/programUtils';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);

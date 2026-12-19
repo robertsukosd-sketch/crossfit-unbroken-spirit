@@ -15,11 +15,17 @@ const WEEKDAYS = ['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du'];
 const toISO = (date) => format(date, 'yyyy-MM-dd');
 
 /**
- * Week calendar for member results: shows one week at a time (Mon–Sun) in a
- * horizontally scrollable, snap-aligned strip so any week with history can be
- * reached by swiping or with the arrows.
+ * Week calendar: shows one week at a time (Mon–Sun) in a horizontally
+ * scrollable, snap-aligned strip so any week can be reached by swiping or
+ * with the arrows. Days present in `dates` are highlighted with a dot.
  */
-export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
+export default function ResultsCalendar({
+  dates,
+  selectedDate,
+  onSelect,
+  title = 'Calendar rezultate',
+  hint = 'Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu rezultate.',
+}) {
   const today = useMemo(() => parseISO(todayISO()), []);
   const currentWeekStart = useMemo(() => startOfWeek(today, { weekStartsOn: 1 }), [today]);
   const dateSet = useMemo(() => new Set((dates || []).filter(Boolean)), [dates]);
@@ -45,16 +51,25 @@ export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
   }, [dates, currentWeekStart]);
 
   const currentIndex = Math.max(0, weeks.findIndex((w) => w.offset === 0));
-  const [weekIndex, setWeekIndex] = useState(currentIndex);
+  const selectedIndex = useMemo(() => {
+    if (!selectedDate) return -1;
+    return weeks.findIndex(
+      (week) => selectedDate >= toISO(week.start) && selectedDate <= toISO(week.end)
+    );
+  }, [weeks, selectedDate]);
+  const initialIndex = selectedIndex >= 0 ? selectedIndex : currentIndex;
+
+  const [weekIndex, setWeekIndex] = useState(initialIndex);
   const scrollRef = useRef(null);
   const initializedRef = useRef(false);
 
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || initializedRef.current) return;
-    el.scrollLeft = currentIndex * el.clientWidth;
+    el.scrollLeft = initialIndex * el.clientWidth;
+    setWeekIndex(initialIndex);
     initializedRef.current = true;
-  }, [currentIndex]);
+  }, [initialIndex]);
 
   const goToWeek = (index) => {
     const el = scrollRef.current;
@@ -71,14 +86,14 @@ export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
     setWeekIndex(Math.min(Math.max(idx, 0), weeks.length - 1));
   };
 
-  const activeWeek = weeks[weekIndex] || weeks[currentIndex];
+  const activeWeek = weeks[weekIndex] || weeks[initialIndex];
 
   return (
     <div className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-sm font-black text-white">
           <CalendarDays className="h-4 w-4 text-sky-300" />
-          Calendar rezultate
+          {title}
         </h3>
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold text-gray-300">
@@ -133,7 +148,7 @@ export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
             {Array.from({ length: 7 }, (_, dayIndex) => addDays(week.start, dayIndex)).map(
               (date, dayIndex) => {
                 const key = toISO(date);
-                const hasResults = dateSet.has(key);
+                const hasDay = dateSet.has(key);
                 const selected = key === selectedDate;
                 const isToday = isSameDay(date, today);
                 return (
@@ -144,7 +159,7 @@ export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
                     className={`relative rounded-lg border px-1 py-1.5 text-center transition ${
                       selected
                         ? 'border-sky-300 bg-sky-500 text-white'
-                        : hasResults
+                        : hasDay
                           ? 'border-sky-400 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40'
                           : 'border-zinc-700 bg-zinc-800/60 text-gray-200 hover:border-zinc-500 hover:bg-zinc-800'
                     }`}
@@ -158,7 +173,7 @@ export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
                     <span className="block text-[10px] opacity-70">
                       {format(date, 'MMM', { locale: ro })}
                     </span>
-                    {hasResults && (
+                    {hasDay && (
                       <span
                         className={`absolute right-1 top-1 h-1.5 w-1.5 rounded-full ${
                           selected ? 'bg-white' : 'bg-sky-300'
@@ -175,9 +190,7 @@ export default function ResultsCalendar({ dates, selectedDate, onSelect }) {
           </div>
         ))}
       </div>
-      <p className="mt-1 text-[10px] text-gray-500">
-        Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu rezultate.
-      </p>
+      <p className="mt-1 text-[10px] text-gray-500">{hint}</p>
     </div>
   );
 }

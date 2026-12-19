@@ -5,9 +5,10 @@ import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
+import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import ResultsHistory from '@/components/program/ResultsHistory';
-import { formatShortDate, todayISO } from '@/lib/programUtils';
+import { todayISO } from '@/lib/programUtils';
 
 const ADMIN_PATH = '/program-admin-x7k2-9pqr';
 
@@ -25,7 +26,7 @@ function StatusScreen({ icon: Icon, title, children, action }) {
 export default function Program() {
   const { user, isAuthenticated, isLoadingAuth } = useAuth();
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
   const [maxes, setMaxes] = useState({});
   const [resultsVersion, setResultsVersion] = useState(0);
   const inviteToken = useMemo(
@@ -99,18 +100,18 @@ export default function Program() {
 
   useEffect(() => {
     if (!sortedDays.length) return;
-    setSelectedId((prev) => {
-      if (prev && sortedDays.some((day) => day.id === prev)) return prev;
+    setSelectedDate((prev) => {
+      if (prev && sortedDays.some((day) => day.date === prev)) return prev;
       const today = todayISO();
       const chosen =
         sortedDays.find((day) => day.date === today) ||
         sortedDays.find((day) => day.date > today) ||
         sortedDays[sortedDays.length - 1];
-      return chosen.id;
+      return chosen.date;
     });
   }, [sortedDays]);
 
-  const selectedDay = sortedDays.find((day) => day.id === selectedId) || sortedDays[0] || null;
+  const selectedDay = sortedDays.find((day) => day.date === selectedDate) || null;
   const status = state.access?.status;
   const isAdmin = user?.role === 'admin';
   const mustChangePassword = isAuthenticated && !!user?.must_change_password;
@@ -257,39 +258,28 @@ export default function Program() {
               </StatusScreen>
             ) : (
               <>
-                <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
-                  {sortedDays.map((day) => {
-                    const active = selectedDay?.id === day.id;
-                    return (
-                      <button
-                        key={day.id}
-                        type="button"
-                        onClick={() => setSelectedId(day.id)}
-                        className={`flex-shrink-0 rounded-xl border px-4 py-2 text-left transition ${
-                          active
-                            ? 'border-blue-500 bg-blue-600/20 text-white'
-                            : 'border-zinc-800 bg-zinc-900/60 text-gray-300 hover:border-zinc-600'
-                        }`}
-                      >
-                        <span className="block text-xs font-bold uppercase tracking-wide text-sky-300">
-                          {formatShortDate(day.date)}
-                        </span>
-                        {day.title && (
-                          <span className="block max-w-[180px] truncate text-sm font-bold">
-                            {day.title}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
+                <div className="mt-6">
+                  <ResultsCalendar
+                    dates={sortedDays.map((day) => day.date)}
+                    selectedDate={selectedDate}
+                    onSelect={setSelectedDate}
+                    title="Calendar program"
+                    hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu program publicat."
+                  />
                 </div>
 
                 <div className="mt-4">
-                  <ProgramDayCard
-                    day={selectedDay}
-                    maxes={maxes}
-                    onResultSaved={() => setResultsVersion((v) => v + 1)}
-                  />
+                  {selectedDay ? (
+                    <ProgramDayCard
+                      day={selectedDay}
+                      maxes={maxes}
+                      onResultSaved={() => setResultsVersion((v) => v + 1)}
+                    />
+                  ) : (
+                    <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 text-center text-sm text-gray-400">
+                      Nu există program publicat pentru această zi. Alege o zi marcată cu punct albastru.
+                    </div>
+                  )}
                 </div>
               </>
             )}
