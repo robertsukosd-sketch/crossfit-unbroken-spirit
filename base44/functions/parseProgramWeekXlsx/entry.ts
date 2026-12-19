@@ -118,12 +118,30 @@ function dateFromText(text) {
   return '';
 }
 
+function weekdayFromSheetName(name) {
+  const value = normText(name);
+  if (/^lun/.test(value)) return 0;
+  if (/^mar/.test(value)) return 1;
+  if (/^mie/.test(value)) return 2;
+  if (/^joi/.test(value)) return 3;
+  if (/^vin/.test(value)) return 4;
+  if (/^sam/.test(value)) return 5;
+  if (/^dum/.test(value)) return 6;
+  return null;
+}
+
+function weekdayFromDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
+}
+
 function buildDay(sheetName, cells) {
   const rowNums = [...cells.keys()].sort((a, b) => a - b);
   const hasContent = rowNums.some((num) => {
     const row = cells.get(num) || {};
     return String(row[0] || '').trim() || String(row[1] || '').trim();
   });
+  const sheetWeekday = weekdayFromSheetName(sheetName);
 
   let date = '';
   let dateRow = 0;
@@ -135,7 +153,9 @@ function buildDay(sheetName, cells) {
       break;
     }
   }
-  if (!date) return { sheet: sheetName, date: '', sections: [], empty: !hasContent };
+  if (!date && sheetWeekday === null) {
+    return { sheet: sheetName, date: '', weekday: null, sections: [], empty: !hasContent };
+  }
 
   let headerRow = 0;
   for (const num of rowNums) {
@@ -146,7 +166,7 @@ function buildDay(sheetName, cells) {
       break;
     }
   }
-  const startRow = headerRow || dateRow;
+  const startRow = headerRow || dateRow || 1;
   const sections = [];
   for (const num of rowNums) {
     if (num <= startRow) continue;
@@ -171,7 +191,8 @@ function buildDay(sheetName, cells) {
       return { title: section.title, content, youtube_links };
     })
     .filter((section) => section.title || section.content || section.youtube_links.length);
-  return { sheet: sheetName, date, sections: result, empty: false };
+  const weekday = sheetWeekday !== null ? sheetWeekday : weekdayFromDate(date);
+  return { sheet: sheetName, date, weekday, sections: result, empty: false };
 }
 
 export default async function (req) {
@@ -238,22 +259,22 @@ export default async function (req) {
         continue;
       }
       const day = buildDay(sheet.name, parseSheetCells(strFromU8(file), shared));
-      if (!day.date) {
+      if (day.weekday === null) {
         if (!day.empty) {
-          warnings.push(`Foaia „${sheet.name}” nu are o dată în celula A1 (ex. 21.12.2026) și a fost ignorată.`);
+          warnings.push(`Foaia „${sheet.name}” nu are o zi sau o dată în celula A1 (ex. 21.12.2026) și a fost ignorată.`);
         }
         continue;
       }
       if (!day.sections.length) continue;
-      const duplicate = days.find((existing) => existing.date === day.date);
+      const duplicate = days.find((existing) => existing.weekday === day.weekday);
       if (duplicate) {
-        warnings.push(`Data ${day.date} apare pe mai multe foi; a fost păstrată foaia „${duplicate.sheet}”.`);
+        warnings.push(`Ziua din foaia „${sheet.name}” apare de mai multe ori; a fost păstrată foaia „${duplicate.sheet}”.`);
         continue;
       }
-      days.push({ sheet: day.sheet, date: day.date, sections: day.sections });
+      days.push({ sheet: day.sheet, date: day.date, weekday: day.weekday, sections: day.sections });
     }
 
-    days.sort((a, b) => a.date.localeCompare(b.date));
+    days.sort((a, b) => a.weekday - b.weekday);
     return Response.json({ days, warnings });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });

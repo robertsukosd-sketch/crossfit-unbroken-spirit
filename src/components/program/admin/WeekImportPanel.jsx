@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CalendarRange, Upload } from 'lucide-react';
+import { startOfWeek, addDays, format } from 'date-fns';
 import { base44 } from '@/api/base44Client';
 import { formatProgramDate } from '@/lib/programUtils';
 import { syncResultsAfterSectionsChange } from '@/lib/programResultsSync';
+
+const WEEK_OPTIONS = [
+  { id: 'current', label: 'Săptămâna curentă' },
+  { id: 'next', label: 'Săptămâna viitoare' },
+];
 
 function errorText(error, fallback) {
   const status = error?.response?.status ?? error?.status;
@@ -13,12 +19,23 @@ function errorText(error, fallback) {
 }
 
 export default function WeekImportPanel({ programId, days, onImported }) {
+  const [weekChoice, setWeekChoice] = useState('current');
   const [parsing, setParsing] = useState(false);
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
   const [fileName, setFileName] = useState('');
   const [done, setDone] = useState('');
+
+  const monday = useMemo(() => {
+    const base = startOfWeek(new Date(), { weekStartsOn: 1 });
+    return weekChoice === 'next' ? addDays(base, 7) : base;
+  }, [weekChoice]);
+
+  const dateForDay = (day) =>
+    day.weekday !== null && day.weekday !== undefined
+      ? format(addDays(monday, day.weekday), 'yyyy-MM-dd')
+      : day.date;
 
   const handleFile = async (event) => {
     const file = event.target.files?.[0];
@@ -50,6 +67,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
       let created = 0;
       let updated = 0;
       for (const day of parsedDays) {
+        const date = dateForDay(day);
         const sections = (day.sections || [])
           .map((section) => ({
             title: (section.title || '').trim(),
@@ -59,7 +77,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
               .map((link) => ({ label: (link.label || '').trim(), url: link.url.trim() })),
           }))
           .filter((section) => section.title || section.content || section.youtube_links.length);
-        const existing = existingByDate.get(day.date);
+        const existing = existingByDate.get(date);
         if (existing) {
           await base44.entities.ProgramDay.update(existing.id, { sections });
           await syncResultsAfterSectionsChange(existing.id, existing.sections || [], sections);
@@ -67,7 +85,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
         } else {
           await base44.entities.ProgramDay.create({
             program_id: programId,
-            date: day.date,
+            date,
             title: '',
             notes: '',
             sections,
@@ -78,7 +96,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
       setDone(`Import finalizat: ${created} zile noi, ${updated} zile actualizate.`);
       setResult(null);
       setFileName('');
-      await onImported(parsedDays[0].date);
+      await onImported(dateForDay(parsedDays[0]));
     } catch (e) {
       setError(errorText(e, 'Nu am putut salva programarea.'));
     }
@@ -91,6 +109,27 @@ export default function WeekImportPanel({ programId, days, onImported }) {
         <CalendarRange className="h-4 w-4 text-sky-400" />
         Import săptămână din Excel
       </p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {WEEK_OPTIONS.map((option) => {
+          const active = weekChoice === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => setWeekChoice(option.id)}
+              aria-pressed={active}
+              className={`rounded-full border px-3 py-2 text-xs font-bold transition ${
+                active
+                  ? 'border-blue-500 bg-blue-600 text-white'
+                  : 'border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
@@ -118,13 +157,14 @@ export default function WeekImportPanel({ programId, days, onImported }) {
             </p>
           )}
           {result.days.map((day) => {
-            const exists = days.some((existing) => existing.date === day.date);
+            const date = dateForDay(day);
+            const exists = days.some((existing) => existing.date === date);
             return (
               <div
-                key={day.date}
+                key={`${day.sheet}-${date}`}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-black/40 px-3 py-2"
               >
-                <span className="text-sm font-bold text-white">{formatProgramDate(day.date)}</span>
+                <span className="text-sm font-bold text-white">{formatProgramDate(date)}</span>
                 <span className="text-xs text-gray-400">
                   {day.sections.length} {day.sections.length === 1 ? 'secțiune' : 'secțiuni'}
                 </span>

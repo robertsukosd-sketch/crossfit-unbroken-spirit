@@ -168,7 +168,6 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
       <WeekImportPanel
         programId={programId}
         days={days}
-        selectedDate={selectedDate}
         onImported={async (date) => {
           setEditing(null);
           setSelectedDate(date);
