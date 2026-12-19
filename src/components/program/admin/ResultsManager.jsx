@@ -172,7 +172,7 @@ export default function ResultsManager() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg font-black sm:text-xl">Member results</h2>
+        <h2 className="text-lg font-black sm:text-xl">Athlete results</h2>
         <p className="mt-1 text-sm text-gray-400">
           All members' results for every program day, across the full history.
         </p>
