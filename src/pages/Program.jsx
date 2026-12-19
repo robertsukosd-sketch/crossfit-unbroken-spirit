@@ -12,6 +12,7 @@ import ResultsHistory from '@/components/program/ResultsHistory';
 import { todayISO } from '@/lib/programUtils';
 import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
 import { ADMIN_PATH } from '@/lib/adminPaths';
+import ThemeShell from '@/components/program/ThemeShell';
 
 function StatusScreen({ icon: Icon, title, children, action }) {
   return (
@@ -137,7 +138,8 @@ export default function Program() {
   const mustChangePassword = isAuthenticated && !!user?.must_change_password;
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <ThemeShell>
+    <main className="min-h-screen">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
       <div className="relative z-10 mx-auto max-w-4xl px-3 py-6 sm:px-4 sm:py-8 lg:px-6 lg:py-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -310,5 +312,6 @@ export default function Program() {
         )}
       </div>
     </main>
+    </ThemeShell>
   );
 }

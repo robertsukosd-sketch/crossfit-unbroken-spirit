@@ -90,3 +90,163 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Member area theme: fixed background images per device + light-mode color overrides */
+.theme-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.theme-bg--dark {
+  background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9d6b4c986fa1070ccc10fa5f19602464_mobileNavy.jpg');
+}
+
+.theme-bg--light {
+  background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/04e6d2f41513de2945e7104a12448c9e_mobileCream.jpg');
+}
+
+@media (min-width: 768px) {
+  .theme-bg--dark {
+    background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/0c8fd7223732d9354d2184ef31d7f185_tabletNavy.jpg');
+  }
+
+  .theme-bg--light {
+    background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/91f79d66cf787aa4601738ad3dafa14d_tabletCream.jpg');
+  }
+}
+
+@media (min-width: 1280px) {
+  .theme-bg--dark {
+    background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/11593d33ae28fbc79acb6447081c7bdf_desktopNavy.jpg');
+  }
+
+  .theme-bg--light {
+    background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/57f58ac58a785341f304d7bfb5d16143_desktopCream.jpg');
+  }
+}
+
+.theme-dark {
+  color: #ffffff;
+}
+
+.theme-light {
+  color: #0f172a;
+}
+
+.theme-light .text-white,
+.theme-light .text-gray-100 {
+  color: #0f172a;
+}
+
+.theme-light .text-gray-200 {
+  color: #1e293b;
+}
+
+.theme-light .text-gray-300 {
+  color: #334155;
+}
+
+.theme-light .text-gray-400,
+.theme-light .text-gray-500,
+.theme-light .text-zinc-300,
+.theme-light .text-zinc-500 {
+  color: #475569;
+}
+
+.theme-light .text-gray-600 {
+  color: #64748b;
+}
+
+.theme-light .text-sky-100,
+.theme-light .text-sky-200,
+.theme-light .text-sky-300,
+.theme-light .text-sky-400 {
+  color: #1d4ed8;
+}
+
+.theme-light .text-red-300,
+.theme-light .text-red-400 {
+  color: #b91c1c;
+}
+
+.theme-light .text-emerald-300,
+.theme-light .text-emerald-400 {
+  color: #047857;
+}
+
+.theme-light .text-amber-200,
+.theme-light .text-amber-300 {
+  color: #92400e;
+}
+
+.theme-light .text-orange-400 {
+  color: #c2410c;
+}
+
+/* Keep white text on filled colored buttons */
+.theme-light .bg-blue-600.text-white,
+.theme-light .bg-blue-500.text-white,
+.theme-light .bg-sky-500.text-white,
+.theme-light .bg-sky-400.text-white,
+.theme-light .bg-emerald-600.text-white,
+.theme-light .bg-emerald-500.text-white,
+.theme-light .bg-red-600.text-white {
+  color: #ffffff;
+}
+
+.theme-light .bg-black,
+.theme-light .bg-zinc-950,
+.theme-light .bg-zinc-900 {
+  background-color: rgba(255, 255, 255, 0.78);
+}
+
+.theme-light .bg-black\/40,
+.theme-light .bg-black\/50,
+.theme-light .bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.theme-light .bg-black\/80,
+.theme-light .bg-black\/85,
+.theme-light .bg-zinc-950\/95 {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.theme-light .bg-zinc-900\/60,
+.theme-light .bg-zinc-900\/70,
+.theme-light .bg-zinc-900\/80 {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.theme-light .bg-zinc-800,
+.theme-light .bg-zinc-800\/60 {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+.theme-light .bg-zinc-700 {
+  background-color: rgba(15, 23, 42, 0.14);
+}
+
+.theme-light .border-zinc-500,
+.theme-light .border-zinc-600,
+.theme-light .border-zinc-700,
+.theme-light .border-zinc-700\/80,
+.theme-light .border-zinc-800,
+.theme-light .border-zinc-800\/70,
+.theme-light .border-zinc-800\/80 {
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+.theme-light .border-t-sky-400 {
+  border-top-color: #0ea5e9;
+}
+
+.theme-light img[alt='CrossFit Unbroken Spirit'] {
+  filter: brightness(0);
+  opacity: 0.85;
+}

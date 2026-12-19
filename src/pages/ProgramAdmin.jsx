@@ -8,6 +8,7 @@ import InvitesManager from '@/components/program/admin/InvitesManager';
 import AccessManager from '@/components/program/admin/AccessManager';
 import ScheduleManager from '@/components/program/admin/ScheduleManager';
 import ResultsManager from '@/components/program/admin/ResultsManager';
+import ThemeShell from '@/components/program/ThemeShell';
 
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
@@ -69,7 +70,8 @@ export default function ProgramAdmin() {
   }, [loadPrograms, loadRequests, loadInvites]);
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <ThemeShell>
+    <main className="min-h-screen">
       <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-black/85 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <Link
@@ -169,5 +171,6 @@ export default function ProgramAdmin() {
         </div>
       </nav>
     </main>
+    </ThemeShell>
   );
 }

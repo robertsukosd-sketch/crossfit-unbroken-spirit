@@ -19,6 +19,8 @@ import Logo from '@/components/landing/Logo';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import MaxesSection from '@/components/program/MaxesSection';
 import MobileAccountCard from '@/components/profile/MobileAccountCard';
+import ThemeToggle from '@/components/profile/ThemeToggle';
+import ThemeShell from '@/components/program/ThemeShell';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -81,7 +83,8 @@ export default function Profile() {
   const isAdmin = user?.role === 'admin';
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <ThemeShell>
+    <main className="min-h-screen">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
 
       {/* Mobile / tablet app bar */}
@@ -200,6 +203,10 @@ export default function Profile() {
               formatCreatedDate={formatCreatedDate}
             />
 
+            <div className="mt-6">
+              <ThemeToggle />
+            </div>
+
             <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
               Securitate
             </p>
@@ -281,6 +288,10 @@ export default function Profile() {
               </dl>
             </section>
 
+            <div className="mt-6">
+              <ThemeToggle />
+            </div>
+
             <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
               <div className="flex items-start gap-3">
                 <KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
@@ -299,5 +310,6 @@ export default function Profile() {
         )}
       </div>
     </main>
+    </ThemeShell>
   );
 }
