@@ -12,7 +12,7 @@
     },
     "auth_method": {
       "type": "string",
-      "description": "Signup method (e.g. email, google)"
+      "description": "Signup method (e.g. email, google, admin_created)"
     },
     "status": {
       "type": "string",
@@ -28,6 +28,20 @@
         "red"
       ],
       "description": "Admin approval status of the account"
+    },
+    "temporary_password": {
+      "type": "string",
+      "description": "Temporary password chosen by an administrator when creating the account; cleared when the member changes it"
+    },
+    "credentials_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the access credentials were emailed to the member"
+    },
+    "credentials_sent_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the credentials email was last sent"
     }
   },
   "required": [

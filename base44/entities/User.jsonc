@@ -1,0 +1,16 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "must_change_password": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when an administrator created the account and the member must set a new password at first login"
+    },
+    "created_by_admin": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when an administrator created this account"
+    }
+  }
+}

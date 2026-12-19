@@ -1,19 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, Trophy, ClipboardList } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
 import ProgramsManager from '@/components/program/admin/ProgramsManager';
 import InvitesManager from '@/components/program/admin/InvitesManager';
 import AccessManager from '@/components/program/admin/AccessManager';
 import ScheduleManager from '@/components/program/admin/ScheduleManager';
-import MaxesSection from '@/components/program/MaxesSection';
 import ResultsManager from '@/components/program/admin/ResultsManager';
 
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
-  { id: 'maxes', label: 'Maximale', icon: Trophy },
   { id: 'results', label: 'Rezultate membri', icon: ClipboardList },
   { id: 'access', label: 'Membri', icon: Users },
   { id: 'invites', label: 'Invitații', icon: Ticket },
@@ -23,7 +20,6 @@ const TABS = [
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 
 export default function ProgramAdmin() {
-  const { user } = useAuth();
   const [tab, setTab] = useState('schedule');
   const [programs, setPrograms] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -83,7 +79,16 @@ export default function ProgramAdmin() {
             <ArrowLeft className="h-4 w-4" />
             Înapoi la site
           </Link>
-          <Logo size={28} />
+          <div className="flex items-center gap-3">
+            <Link
+              to="/profil"
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+            >
+              <UserRound className="h-3.5 w-3.5" />
+              Profil
+            </Link>
+            <Logo size={28} />
+          </div>
         </div>
       </header>
 
@@ -126,13 +131,12 @@ export default function ProgramAdmin() {
           {!loading && tab === 'programs' && (
             <ProgramsManager programs={programs} onChanged={loadPrograms} />
           )}
-          {!loading && tab === 'maxes' && user && <MaxesSection user={user} />}
           {!loading && tab === 'results' && <ResultsManager />}
         </div>
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-lg grid-cols-6">
+        <div className="mx-auto grid max-w-lg grid-cols-5">
           {TABS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;

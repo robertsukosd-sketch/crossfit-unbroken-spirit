@@ -1,12 +1,22 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, X, Ban, RotateCcw } from 'lucide-react';
+import { Check, X, Ban, RotateCcw, Send } from 'lucide-react';
+import { format, parseISO, isValid } from 'date-fns';
+import { ro } from 'date-fns/locale';
 import { base44 } from '@/api/base44Client';
+
+function formatSentDate(value) {
+  if (!value) return '';
+  const parsed = parseISO(value);
+  if (!isValid(parsed)) return value;
+  return format(parsed, 'd MMM yyyy, HH:mm', { locale: ro });
+}
 
 export default function AccountApprovals() {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [busyId, setBusyId] = useState('');
+  const [sendingId, setSendingId] = useState('');
 
   const load = useCallback(async () => {
     const res = await base44.entities.AccountApproval.list({ sort: '-created_date', limit: 200 });
@@ -60,6 +70,18 @@ export default function AccountApprovals() {
       setError(e.message || 'Nu am putut revoca accesul.');
     }
     setBusyId('');
+  };
+
+  const sendCredentials = async (record) => {
+    setSendingId(record.id);
+    setError('');
+    try {
+      await base44.functions.invoke('sendMemberCredentials', { email: record.email });
+      await load();
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Nu am putut trimite datele de acces.');
+    }
+    setSendingId('');
   };
 
   const pending = records.filter((record) => record.status === 'pending');
@@ -125,16 +147,40 @@ export default function AccountApprovals() {
                 <div>
                   <p className="font-bold text-white">{record.full_name || record.email}</p>
                   <p className="text-sm text-gray-400">{record.email}</p>
+                  {record.temporary_password && (
+                    <p className="mt-1 text-xs text-emerald-300">
+                      {record.credentials_sent && record.credentials_sent_date
+                        ? `Date de acces trimise pe ${formatSentDate(record.credentials_sent_date)}`
+                        : 'Cont creat de administrator. Datele de acces nu au fost încă trimise.'}
+                    </p>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => revoke(record)}
-                  disabled={busyId === record.id}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-50"
-                >
-                  <Ban className="h-3.5 w-3.5" />
-                  Revocă accesul
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {record.temporary_password && (
+                    <button
+                      type="button"
+                      onClick={() => sendCredentials(record)}
+                      disabled={sendingId === record.id || busyId === record.id}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                      {sendingId === record.id
+                        ? 'Se trimite...'
+                        : record.credentials_sent
+                          ? 'Trimite din nou datele'
+                          : 'Trimite datele pe email'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => revoke(record)}
+                    disabled={busyId === record.id}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-50"
+                  >
+                    <Ban className="h-3.5 w-3.5" />
+                    Revocă accesul
+                  </button>
+                </div>
               </div>
             ))}
           </div>

@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket } from 'lucide-react';
+import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
-import MaxesSection from '@/components/program/MaxesSection';
+import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import ResultsHistory from '@/components/program/ResultsHistory';
 import { formatShortDate, todayISO } from '@/lib/programUtils';
 
@@ -113,6 +113,7 @@ export default function Program() {
   const selectedDay = sortedDays.find((day) => day.id === selectedId) || sortedDays[0] || null;
   const status = state.access?.status;
   const isAdmin = user?.role === 'admin';
+  const mustChangePassword = isAuthenticated && !!user?.must_change_password;
 
   return (
     <main className="min-h-screen bg-black text-white">
@@ -124,6 +125,15 @@ export default function Program() {
             Înapoi la site
           </Link>
           <div className="flex items-center gap-3">
+            {isAuthenticated && (
+              <Link
+                to="/profil"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+              >
+                <UserRound className="h-3.5 w-3.5" />
+                Profil
+              </Link>
+            )}
             {isAdmin && (
               <Link
                 to={ADMIN_PATH}
@@ -147,6 +157,26 @@ export default function Program() {
           </div>
         </div>
 
+        {mustChangePassword && (
+          <div className="mx-auto mt-10 max-w-md">
+            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 sm:p-6">
+              <div className="flex items-start gap-3">
+                <KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-amber-300" />
+                <div>
+                  <h1 className="text-xl font-black sm:text-2xl">Setează o parolă nouă</h1>
+                  <p className="mt-1 text-sm text-gray-300">
+                    Contul tău a fost creat de administrator. Pentru a continua, schimbă parola
+                    temporară primită pe email.
+                  </p>
+                </div>
+              </div>
+              <ChangePasswordForm submitLabel="Salvează parola nouă" />
+            </div>
+          </div>
+        )}
+
+        {!mustChangePassword && (
+          <>
         {(isLoadingAuth || state.loading) && (
           <div className="flex min-h-[50vh] items-center justify-center">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-zinc-700 border-t-sky-400" />
@@ -264,9 +294,9 @@ export default function Program() {
               </>
             )}
 
-            <MaxesSection user={user} onSaved={loadMaxes} />
-
             <ResultsHistory key={resultsVersion} />
+          </>
+        )}
           </>
         )}
       </div>

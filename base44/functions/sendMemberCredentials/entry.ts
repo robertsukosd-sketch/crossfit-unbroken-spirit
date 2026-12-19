@@ -1,0 +1,69 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+
+const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
+const FALLBACK_APP_URL = 'https://crossfit-forge-strong.base44.app';
+
+export default async function (req) {
+  try {
+    const base44 = createClientFromRequest(req);
+    const caller = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+    if (!caller) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (caller.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+
+    const body = await req.json().catch(() => ({}));
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    if (!email) return Response.json({ error: 'Emailul este obligatoriu.' }, { status: 400 });
+
+    const approvals = toItems(
+      await base44.asServiceRole.entities.AccountApproval.filter(
+        { email },
+        { sort: '-created_date', limit: 1 }
+      )
+    );
+    const approval = approvals[0];
+    if (!approval || !approval.temporary_password) {
+      return Response.json(
+        {
+          error:
+            'Parola temporară nu mai este disponibilă (a fost deja schimbată sau contul nu a fost creat de administrator).',
+        },
+        { status: 400 }
+      );
+    }
+
+    const origin = (req.headers.get('X-Base44-App-Url') || FALLBACK_APP_URL).replace(/\/$/, '');
+    const programUrl = `${origin}/program`;
+
+    const sendResult = await base44.asServiceRole.integrations.Core.SendEmail({
+      to: email,
+      template_name: 'MemberCredentials',
+      category: 'transactional',
+      variables: {
+        full_name: approval.full_name || email,
+        email,
+        password: approval.temporary_password,
+        program_url: programUrl,
+        app_url: origin,
+      },
+    });
+
+    if (sendResult && sendResult.success === false) {
+      return Response.json(
+        { error: sendResult.message || 'Emailul nu a putut fi trimis.' },
+        { status: 400 }
+      );
+    }
+
+    await base44.asServiceRole.entities.AccountApproval.update(approval.id, {
+      credentials_sent: true,
+      credentials_sent_date: new Date().toISOString(),
+    });
+
+    return Response.json({ ok: true, sent_to: email });
+  } catch (error) {
+    return Response.json(
+      { error: error.message || 'Nu am putut trimite datele de acces.' },
+      { status: 500 }
+    );
+  }
+}

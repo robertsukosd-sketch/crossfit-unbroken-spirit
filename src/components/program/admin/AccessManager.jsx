@@ -1,15 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import AccessRequestRow from './AccessRequestRow';
 import AccountApprovals from './AccountApprovals';
+import CreateMemberAccount from './CreateMemberAccount';
 
 export default function AccessManager({ requests, programs, onChanged }) {
+  const [version, setVersion] = useState(0);
   const pending = requests.filter((r) => r.status === 'pending');
   const approved = requests.filter((r) => r.status === 'approved');
   const rejected = requests.filter((r) => r.status === 'rejected');
 
   return (
     <div className="space-y-8">
-      <AccountApprovals />
+      <CreateMemberAccount
+        programs={programs}
+        onCreated={async () => {
+          setVersion((v) => v + 1);
+          if (onChanged) await onChanged();
+        }}
+      />
+
+      <AccountApprovals key={version} />
 
       {programs.length === 0 && (
         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
