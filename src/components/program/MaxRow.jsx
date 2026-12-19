@@ -59,7 +59,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
   return (
     <div className="py-2.5">
       <div className="flex items-center justify-between gap-3">
-        {item.detail ? (
+        {item.movements?.length > 0 ? (
           <button
             type="button"
             onClick={() => setShowDetail((v) => !v)}
@@ -135,10 +135,14 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
         )}
       </div>
 
-      {showDetail && item.detail && (
+      {showDetail && item.movements?.length > 0 && (
         <div className="mt-2 rounded-xl border border-zinc-800 bg-black/40 p-3 text-xs leading-5 text-gray-300">
-          {item.target && <p className="mb-1 font-bold text-sky-300">Target: {item.target}</p>}
-          <p>{item.detail}</p>
+          {item.target && <p className="mb-2 font-bold text-sky-300">Target: {item.target}</p>}
+          <ul className="space-y-1">
+            {item.movements.map((movement, index) => (
+              <li key={index}>{movement}</li>
+            ))}
+          </ul>
         </div>
       )}
 
