@@ -5,11 +5,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { todayISO } from '@/lib/programUtils';
 import { formatMembershipDate } from '@/lib/membership';
 
-const REMINDER_DAYS = [5, 3, 0];
+const REMINDER_DAYS = [5, 3, 1];
 
 /**
  * Pop-up for members in the member area: reminds them when the last day of
- * their subscription approaches (5 days before, 3 days before, on the last day).
+ * their subscription approaches (5 days before, 3 days before, 1 day before).
  * Each reminder is shown once per member and subscription end date.
  */
 export default function MembershipRenewalPopup({ userId, validUntil, enabled = true }) {
@@ -43,8 +43,7 @@ export default function MembershipRenewalPopup({ userId, validUntil, enabled = t
 
   if (!active) return null;
 
-  const title =
-    daysLeft === 0 ? 'Your membership ends today' : `Your membership ends in ${daysLeft} days`;
+  const title = `Your membership ends in ${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`;
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && dismiss()}>
@@ -56,10 +55,8 @@ export default function MembershipRenewalPopup({ userId, validUntil, enabled = t
           </div>
         </DialogHeader>
         <p className="text-sm leading-6 text-gray-300">
-          {daysLeft === 0
-            ? 'Today is the last day of your subscription.'
-            : `The last day of your subscription is ${formatMembershipDate(end)}.`}{' '}
-          Contact your coach to renew and keep access to your program.
+          The last day of your subscription is {formatMembershipDate(end)}. Contact your coach to
+          renew and keep access to your program.
         </p>
         <button
           type="button"

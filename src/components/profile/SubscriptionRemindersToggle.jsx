@@ -35,12 +35,7 @@ export default function SubscriptionRemindersToggle({ user }) {
         <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-sky-400">
           <Bell className="h-5 w-5" />
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="font-black text-white">Subscription reminders</p>
-          <p className="text-xs text-gray-400">
-            Get a reminder before the last day of your subscription.
-          </p>
-        </div>
+        <p className="min-w-0 flex-1 font-black text-white">Subscription reminders</p>
         <div className="flex flex-shrink-0 items-center gap-2">
           <span className="text-xs font-bold text-gray-300">
             {enabled ? 'Enabled' : 'Disabled'}
@@ -53,6 +48,9 @@ export default function SubscriptionRemindersToggle({ user }) {
           />
         </div>
       </div>
+      <p className="mt-2 text-xs text-gray-400">
+        Get a reminder 5, 3 and 1 day before the last day of your subscription.
+      </p>
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
     </div>
   );
