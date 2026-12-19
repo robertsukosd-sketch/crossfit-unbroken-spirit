@@ -40,8 +40,8 @@ export const MAX_GROUPS = [
       { key: 'pull_ups', label: 'Pull Ups' },
       { key: 'bar_muscle_ups', label: 'Bar Muscle Ups' },
       { key: 'ring_muscle_ups', label: 'Ring Muscle Ups' },
-      { key: 'hspu', label: 'Kipping Hand Stand Push Up' },
-      { key: 'strict_hspu', label: 'Strict Hand Stand Push Up' },
+      { key: 'hspu', label: 'Kipping HSPU' },
+      { key: 'strict_hspu', label: 'Strict HSPU' },
     ],
   },
 ];
