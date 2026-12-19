@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, MessageCircle, Plus, Ban, Check } from 'lucide-react';
+import { Copy, MessageCircle, Plus, Ban, Check, Trash2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 function inviteUrl(token) {
@@ -64,6 +64,18 @@ export default function InvitesManager({ invites, programs = [], onChanged }) {
       await onChanged();
     } catch (e) {
       setError(e.message || 'Could not revoke the invite.');
+    }
+  };
+
+  const deleteInvite = async (invite) => {
+    const label = invite.email || invite.label || 'this invite';
+    if (!window.confirm(`Delete the invite for ${label}? This cannot be undone.`)) return;
+    setError('');
+    try {
+      await base44.entities.InviteLink.delete(invite.id);
+      await onChanged();
+    } catch (e) {
+      setError(e.message || 'Could not delete the invite.');
     }
   };
 
@@ -186,6 +198,16 @@ export default function InvitesManager({ invites, programs = [], onChanged }) {
                       Revoke
                     </button>
                   </div>
+                )}
+                {status === 'revoked' && (
+                  <button
+                    type="button"
+                    onClick={() => deleteInvite(invite)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
+                  </button>
                 )}
               </div>
               {active && (
