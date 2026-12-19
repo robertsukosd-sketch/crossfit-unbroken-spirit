@@ -24,9 +24,7 @@ export default function AccessManager({ requests, programs, onChanged, onInvites
           className="flex w-full items-start gap-3 text-left"
         >
           <Users className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
-          <h3 className="min-w-0 flex-1 text-lg font-black">
-            Approved members ({approved.length})
-          </h3>
+          <h3 className="min-w-0 flex-1 text-lg font-black">Athletes ({approved.length})</h3>
           <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
             {approvedOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </span>
