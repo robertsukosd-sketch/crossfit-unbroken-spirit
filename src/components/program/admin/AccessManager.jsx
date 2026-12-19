@@ -20,7 +20,7 @@ export default function AccessManager({ requests, programs, onChanged }) {
         }}
       />
 
-      <AccountApprovals key={version} />
+      <AccountApprovals key={version} onChanged={onChanged} />
 
       {programs.length === 0 && (
         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">

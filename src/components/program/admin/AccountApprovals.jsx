@@ -1,8 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, X, RotateCcw } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { todayISO } from '@/lib/programUtils';
+import { addCalendarMonth } from '@/lib/membership';
 
-export default function AccountApprovals() {
+const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
+
+export default function AccountApprovals({ onChanged }) {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -33,7 +37,48 @@ export default function AccountApprovals() {
     setError('');
     try {
       await base44.entities.AccountApproval.update(record.id, { status });
+      const email = (record.email || '').trim().toLowerCase();
+      const users = toItems(await base44.entities.User.list());
+      const user = users.find((u) => (u.email || '').trim().toLowerCase() === email);
+      const [byEmail, byUser] = await Promise.all([
+        base44.entities.AccessRequest.filter({ user_email: email }, { limit: 20 }),
+        user
+          ? base44.entities.AccessRequest.filter({ user_id: user.id }, { limit: 20 })
+          : Promise.resolve([]),
+      ]);
+      const seen = new Set();
+      const reqs = [...toItems(byEmail), ...toItems(byUser)].filter((r) => {
+        if (seen.has(r.id)) return false;
+        seen.add(r.id);
+        return true;
+      });
+      if (status === 'approved') {
+        const today = todayISO();
+        const data = {
+          status: 'approved',
+          approved_date: today,
+          next_payment_date: addCalendarMonth(today),
+        };
+        if (reqs[0]) {
+          await base44.entities.AccessRequest.update(reqs[0].id, data);
+        } else if (user) {
+          await base44.entities.AccessRequest.create({
+            user_id: user.id,
+            user_email: email,
+            user_name: record.full_name || user.full_name || email,
+            invite_label: 'Account approved by an administrator',
+            ...data,
+          });
+        }
+      } else if (status === 'rejected') {
+        await Promise.all(
+          reqs.map((r) =>
+            base44.entities.AccessRequest.update(r.id, { status: 'rejected', program_id: '' })
+          )
+        );
+      }
       await load();
+      if (onChanged) await onChanged();
     } catch (e) {
       setError(e.message || 'Could not save.');
     }
