@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import YouTubePreview from '@/components/program/YouTubePreview';
+import SectionResult from '@/components/program/SectionResult';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { annotatePercentages } from '@/lib/maxSuggestions';
@@ -64,6 +65,7 @@ export default function DaySections({ day }) {
                   ))}
                 </div>
               )}
+              <SectionResult day={day} section={section} index={index} />
             </div>
           ))}
         </div>

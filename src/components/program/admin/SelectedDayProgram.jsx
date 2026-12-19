@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import DaySections from '@/components/program/DaySections';
-import AddResultPanel from '@/components/program/AddResultPanel';
 import { formatProgramDate } from '@/lib/programUtils';
 
 /** Program of the day picked in the week calendar, with day actions. */
 export default function SelectedDayProgram({ date, day, onAdd, onEdit, onDelete }) {
-  const [maxVersion, setMaxVersion] = useState(0);
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -46,14 +44,11 @@ export default function SelectedDayProgram({ date, day, onAdd, onEdit, onDelete 
       {day ? (
         <>
           {day.title && <p className="mt-1 text-sm text-gray-400">{day.title}</p>}
-          <DaySections key={maxVersion} day={day} />
+          <DaySections day={day} />
         </>
       ) : (
         <p className="mt-2 text-sm text-gray-400">Nu există program publicat pentru această zi.</p>
       )}
-      <div className="mt-4">
-        <AddResultPanel onSaved={() => setMaxVersion((v) => v + 1)} />
-      </div>
     </div>
   );
 }

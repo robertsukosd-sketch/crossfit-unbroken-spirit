@@ -6,7 +6,6 @@ import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
 import MaxesSection from '@/components/program/MaxesSection';
-import AddResultPanel from '@/components/program/AddResultPanel';
 import { formatShortDate, todayISO } from '@/lib/programUtils';
 
 const ADMIN_PATH = '/program-admin-x7k2-9pqr';
@@ -258,10 +257,6 @@ export default function Program() {
                 </div>
               </>
             )}
-
-            <div className="mt-4">
-              <AddResultPanel onSaved={loadMaxes} />
-            </div>
 
             <MaxesSection user={user} onSaved={loadMaxes} />
           </>

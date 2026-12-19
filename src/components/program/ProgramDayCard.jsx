@@ -1,5 +1,6 @@
 import React from 'react';
 import YouTubeEmbed from './YouTubeEmbed';
+import SectionResult from './SectionResult';
 import { formatProgramDate } from '@/lib/programUtils';
 import { annotatePercentages } from '@/lib/maxSuggestions';
 
@@ -45,6 +46,7 @@ export default function ProgramDayCard({ day, maxes }) {
                 ))}
               </div>
             )}
+            <SectionResult day={day} section={section} index={index} />
           </section>
         ))}
         {sections.length === 0 && (

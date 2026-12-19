@@ -1,0 +1,86 @@
+{
+  "name": "ProgramResult",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Member user id"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Member name"
+    },
+    "program_id": {
+      "type": "string",
+      "description": "Training program id"
+    },
+    "day_id": {
+      "type": "string",
+      "description": "Program day id"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Training day date (YYYY-MM-DD)"
+    },
+    "section_index": {
+      "type": "number",
+      "description": "Position of the section within the day"
+    },
+    "section_title": {
+      "type": "string",
+      "description": "Section title"
+    },
+    "result": {
+      "type": "string",
+      "description": "Member result for this section"
+    }
+  },
+  "required": [
+    "user_id",
+    "day_id",
+    "section_index",
+    "result"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
