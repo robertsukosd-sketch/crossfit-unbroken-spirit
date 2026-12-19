@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pencil, Check, X } from 'lucide-react';
+import { Pencil, Check, X, ChevronDown } from 'lucide-react';
 import moment from 'moment';
 import { base44 } from '@/api/base44Client';
 import { formatMax, formatMaxInput, parseMax } from '@/lib/maxes';
@@ -9,6 +9,7 @@ const UNIT_LABEL = { kg: 'kg', reps: 'reps', time: '' };
 /** One movement row: value with edit button, then save/cancel after editing. */
 export default function MaxRow({ item, unit, existing, user, onSaved }) {
   const [editing, setEditing] = useState(false);
+  const [showDetail, setShowDetail] = useState(false);
   const [value, setValue] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -58,7 +59,23 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
   return (
     <div className="py-2.5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm text-gray-200">{item.label}</span>
+        {item.detail ? (
+          <button
+            type="button"
+            onClick={() => setShowDetail((v) => !v)}
+            aria-expanded={showDetail}
+            className="flex min-w-0 items-center gap-1.5 text-left text-sm text-gray-200 transition hover:text-sky-300"
+          >
+            <span className="truncate">{item.label}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 flex-shrink-0 text-gray-400 transition ${
+                showDetail ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        ) : (
+          <span className="text-sm text-gray-200">{item.label}</span>
+        )}
 
         {editing ? (
           <div className="flex items-center gap-1.5">
@@ -117,6 +134,13 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
           </div>
         )}
       </div>
+
+      {showDetail && item.detail && (
+        <div className="mt-2 rounded-xl border border-zinc-800 bg-black/40 p-3 text-xs leading-5 text-gray-300">
+          {item.target && <p className="mb-1 font-bold text-sky-300">Target: {item.target}</p>}
+          <p>{item.detail}</p>
+        </div>
+      )}
 
       {error ? (
         <p className="mt-1 text-right text-[11px] text-red-400">{error}</p>
