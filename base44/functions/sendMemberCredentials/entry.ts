@@ -12,7 +12,7 @@ export default async function (req) {
 
     const body = await req.json().catch(() => ({}));
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-    if (!email) return Response.json({ error: 'Emailul este obligatoriu.' }, { status: 400 });
+    if (!email) return Response.json({ error: 'Email is required.' }, { status: 400 });
 
     const approvals = toItems(
       await base44.asServiceRole.entities.AccountApproval.filter(
@@ -25,7 +25,7 @@ export default async function (req) {
       return Response.json(
         {
           error:
-            'Parola temporară nu mai este disponibilă (a fost deja schimbată sau contul nu a fost creat de administrator).',
+            'The temporary password is no longer available (it was already changed or the account was not created by an administrator).',
         },
         { status: 400 }
       );
@@ -68,7 +68,7 @@ export default async function (req) {
 
     if (sendResult && sendResult.success === false) {
       return Response.json(
-        { error: sendResult.message || 'Emailul nu a putut fi trimis.' },
+        { error: sendResult.message || 'The email could not be sent.' },
         { status: 400 }
       );
     }
@@ -81,7 +81,7 @@ export default async function (req) {
     return Response.json({ ok: true, sent_to: email });
   } catch (error) {
     return Response.json(
-      { error: error.message || 'Nu am putut trimite datele de acces.' },
+      { error: error.message || 'Could not send the access details.' },
       { status: 500 }
     );
   }
