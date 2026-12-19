@@ -8,7 +8,8 @@ const sliceDate = (value) => String(value || '').slice(0, 10);
 
 /** Admin table of approved members with editable membership dates. */
 export default function MembersTable({ requests, programs, onChanged }) {
-  const [createdMap, setCreatedMap] = useState({});
+  const [usersMap, setUsersMap] = useState({});
+  const [currentUserId, setCurrentUserId] = useState('');
   const [editingId, setEditingId] = useState('');
   const [draft, setDraft] = useState({ approved_date: '', next_payment_date: '' });
   const [busyId, setBusyId] = useState('');
@@ -20,15 +21,48 @@ export default function MembersTable({ requests, programs, onChanged }) {
       .then((res) => {
         const map = {};
         toItems(res).forEach((u) => {
-          map[(u.email || '').trim().toLowerCase()] = u.created_date || '';
+          map[(u.email || '').trim().toLowerCase()] = {
+            id: u.id,
+            role: u.role || 'user',
+            created_date: u.created_date || '',
+          };
         });
-        if (active) setCreatedMap(map);
+        if (active) setUsersMap(map);
+      })
+      .catch(() => {});
+    base44.auth
+      .me()
+      .then((u) => {
+        if (active) setCurrentUserId(u?.id || '');
       })
       .catch(() => {});
     return () => {
       active = false;
     };
   }, []);
+
+  const toggleAdmin = async (request, memberUser) => {
+    const nextRole = memberUser.role === 'admin' ? 'user' : 'admin';
+    const label = request.user_name || request.user_email;
+    const question =
+      nextRole === 'admin'
+        ? `Give ${label} administrator access in the app?`
+        : `Remove administrator access from ${label}?`;
+    if (!window.confirm(question)) return;
+    setBusyId(request.id);
+    setError('');
+    try {
+      await base44.functions.invoke('setMemberRole', {
+        user_id: memberUser.id,
+        role: nextRole,
+      });
+      const key = (request.user_email || '').trim().toLowerCase();
+      setUsersMap((prev) => ({ ...prev, [key]: { ...memberUser, role: nextRole } }));
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Could not update the role.');
+    }
+    setBusyId('');
+  };
 
   const rows = useMemo(
     () =>
@@ -84,7 +118,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
     <div>
       {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[900px] border-collapse text-sm">
+        <table className="w-full min-w-[1020px] border-collapse text-sm">
           <thead>
             <tr className="bg-zinc-900/80 text-left">
               {[
@@ -95,6 +129,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
                 'Program start',
                 'Valid until',
                 'Next payment',
+                'Admin',
                 '',
               ].map((label) => (
                 <th
@@ -109,7 +144,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
           <tbody>
             {rows.map((request) => {
               const editing = editingId === request.id;
-              const created = createdMap[(request.user_email || '').trim().toLowerCase()];
+              const memberUser = usersMap[(request.user_email || '').trim().toLowerCase()];
+              const created = memberUser?.created_date;
               const validity = addCalendarMonth(request.approved_date);
               return (
                 <tr key={request.id} className="border-t border-zinc-800 align-middle">
@@ -162,6 +198,29 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       />
                     ) : (
                       formatMembershipDate(membershipEnd(request))
+                    )}
+                  </td>
+                  <td className="px-2 py-3">
+                    {memberUser ? (
+                      <button
+                        type="button"
+                        onClick={() => toggleAdmin(request, memberUser)}
+                        disabled={busyId === request.id || memberUser.id === currentUserId}
+                        title={
+                          memberUser.id === currentUserId
+                            ? 'You cannot change your own role'
+                            : 'Toggle administrator access'
+                        }
+                        className={`rounded-full border px-2.5 py-1 text-xs font-bold transition disabled:opacity-40 ${
+                          memberUser.role === 'admin'
+                            ? 'border-sky-400 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40'
+                            : 'border-zinc-700 text-gray-300 hover:border-sky-400 hover:text-sky-200'
+                        }`}
+                      >
+                        {memberUser.role === 'admin' ? 'Admin' : 'Make admin'}
+                      </button>
+                    ) : (
+                      <span className="text-xs text-gray-500">—</span>
                     )}
                   </td>
                   <td className="px-2 py-3">
