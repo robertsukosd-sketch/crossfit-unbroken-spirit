@@ -5,6 +5,32 @@ import { todayISO } from '@/lib/programUtils';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 
+/** Sections a member sees for the day: their own program's day plus kept results of removed sections. */
+const buildMemberSections = (day, memberResults) => {
+  const base = (day?.sections || []).map((s, i) => ({
+    index: i,
+    title: s.title || `Section ${i + 1}`,
+    content: s.content || '',
+  }));
+  const known = new Set(base.map((s) => s.index));
+  const extras = new Map();
+  memberResults.forEach((r) => {
+    if (r.section_deleted || !known.has(r.section_index)) {
+      if (!extras.has(r.section_index)) {
+        extras.set(r.section_index, {
+          index: r.section_index,
+          title: r.section_title || 'Untitled section',
+          content: '',
+          deleted: Boolean(r.section_deleted),
+          dayGone: !day,
+        });
+      }
+    }
+  });
+  const extraSecs = [...extras.values()].sort((a, b) => a.index - b.index);
+  return [...base, ...extraSecs];
+};
+
 /** Admin view: all members' results per program day, with unlimited date history. */
 export default function ResultsManager() {
   const [dates, setDates] = useState([]);
@@ -13,7 +39,7 @@ export default function ResultsManager() {
   const [members, setMembers] = useState([]);
   const [programs, setPrograms] = useState([]);
   const [avatars, setAvatars] = useState({});
-  const [sections, setSections] = useState([]);
+  const [days, setDays] = useState([]);
   const [expandedKey, setExpandedKey] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadingDay, setLoadingDay] = useState(false);
@@ -58,6 +84,7 @@ export default function ResultsManager() {
           toItems(reqRes).map((r) => ({
             id: r.user_id,
             name: r.user_name || r.user_email || '—',
+            programId: r.program_id || '',
             program: programName(r.program_id),
           }))
         );
@@ -74,7 +101,7 @@ export default function ResultsManager() {
   useEffect(() => {
     if (!selectedDate) {
       setResults([]);
-      setSections([]);
+      setDays([]);
       return;
     }
     let active = true;
@@ -85,37 +112,11 @@ export default function ResultsManager() {
       try {
         const [resPage, dayPage] = await Promise.all([
           base44.entities.ProgramResult.filter({ date: selectedDate }, { limit: 500 }),
-          base44.entities.ProgramDay.filter({ date: selectedDate }, { limit: 10 }),
+          base44.entities.ProgramDay.filter({ date: selectedDate }, { limit: 50 }),
         ]);
         if (!active) return;
-        const items = toItems(resPage);
-        setResults(items);
-        const dayItems = toItems(dayPage);
-        const day =
-          dayItems.find((d) => items[0]?.program_id && d.program_id === items[0].program_id) ||
-          dayItems[0];
-        const secs = (day?.sections || []).map((s, i) => ({
-          index: i,
-          title: s.title || `Section ${i + 1}`,
-          content: s.content || '',
-        }));
-        const known = new Set(secs.map((s) => s.index));
-        const extras = new Map();
-        items.forEach((r) => {
-          if (r.section_deleted || !known.has(r.section_index)) {
-            if (!extras.has(r.section_index)) {
-              extras.set(r.section_index, {
-                index: r.section_index,
-                title: r.section_title || 'Untitled section',
-                content: '',
-                deleted: Boolean(r.section_deleted),
-                dayGone: !day,
-              });
-            }
-          }
-        });
-        const extraSecs = [...extras.values()].sort((a, b) => a.index - b.index);
-        setSections([...secs, ...extraSecs]);
+        setResults(toItems(resPage));
+        setDays(toItems(dayPage));
       } catch (e) {
         if (active) setError(e.message || 'Could not load the day.');
       }
@@ -126,15 +127,26 @@ export default function ResultsManager() {
     };
   }, [selectedDate]);
 
+  const daysByProgram = useMemo(() => {
+    const map = new Map();
+    days.forEach((day) => {
+      if (day.program_id) map.set(day.program_id, day);
+    });
+    return map;
+  }, [days]);
+
   const rows = useMemo(() => {
     const map = new Map();
-    members.forEach((m) => map.set(m.id, { id: m.id, name: m.name, program: m.program }));
+    members.forEach((m) =>
+      map.set(m.id, { id: m.id, name: m.name, programId: m.programId, program: m.program })
+    );
     const programName = (id) => programs.find((p) => p.id === id)?.name || '';
     results.forEach((r) => {
       if (!map.has(r.user_id)) {
         map.set(r.user_id, {
           id: r.user_id,
           name: r.user_name || '—',
+          programId: r.program_id || '',
           program: programName(r.program_id),
         });
       }
@@ -142,10 +154,7 @@ export default function ResultsManager() {
     return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
   }, [members, programs, results]);
 
-  const resultFor = (userId, sectionIndex) =>
-    results.find((r) => r.user_id === userId && r.section_index === sectionIndex)?.result || '';
-
-  const hasDayContent = sections.length > 0 || results.length > 0;
+  const hasDayContent = days.length > 0 || results.length > 0;
 
   return (
     <div className="space-y-5">
@@ -201,95 +210,104 @@ export default function ResultsManager() {
                   </td>
                 </tr>
               )}
-              {rows.map((row) => (
-                <tr key={row.id} className="border-t border-zinc-800 align-top">
-                  <td className="px-3 py-3">
-                    <div className="flex items-center gap-2.5">
-                      {avatars[row.id] && (
-                        <img
-                          src={avatars[row.id]}
-                          alt=""
-                          className="h-9 w-9 flex-shrink-0 rounded-full border border-zinc-700 object-cover"
-                        />
-                      )}
-                      <div className="min-w-0">
-                        <p className="font-bold text-white">{row.name}</p>
-                        {row.program && (
-                          <p className="mt-0.5 text-xs font-medium text-gray-400">
-                            {row.program}
-                          </p>
+              {rows.map((row) => {
+                const rowDay = daysByProgram.get(row.programId) || null;
+                const memberResults = results.filter(
+                  (r) => r.user_id === row.id && (r.program_id || '') === (row.programId || '')
+                );
+                const sections = buildMemberSections(rowDay, memberResults);
+                const resultFor = (sectionIndex) =>
+                  memberResults.find((r) => r.section_index === sectionIndex)?.result || '';
+                return (
+                  <tr key={row.id} className="border-t border-zinc-800 align-top">
+                    <td className="px-3 py-3">
+                      <div className="flex items-center gap-2.5">
+                        {avatars[row.id] && (
+                          <img
+                            src={avatars[row.id]}
+                            alt=""
+                            className="h-9 w-9 flex-shrink-0 rounded-full border border-zinc-700 object-cover"
+                          />
                         )}
+                        <div className="min-w-0">
+                          <p className="font-bold text-white">{row.name}</p>
+                          {row.program && (
+                            <p className="mt-0.5 text-xs font-medium text-gray-400">
+                              {row.program}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td className="px-3 py-3">
-                    {sections.length === 0 ? (
-                      <span className="text-gray-500">—</span>
-                    ) : (
-                      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                        {sections.map((section) => {
-                          const value = resultFor(row.id, section.index);
-                          const cellKey = `${row.id}-${section.index}`;
-                          const expanded = expandedKey === cellKey;
-                          return (
-                            <button
-                              key={section.index}
-                              type="button"
-                              onClick={() => setExpandedKey(expanded ? null : cellKey)}
-                              aria-expanded={expanded}
-                              className={`rounded-lg border px-2.5 py-2 text-left transition ${
-                                expanded
-                                  ? 'col-span-full border-sky-400 bg-sky-500/10'
-                                  : 'border-zinc-800 bg-black/40 hover:border-zinc-600'
-                              }`}
-                            >
-                              <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
-                                {section.title}
-                              </p>
-                              {section.deleted && (
-                                <span className="mt-1 inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-300">
-                                  Deleted section
-                                </span>
-                              )}
-                              <p
-                                className={`mt-0.5 whitespace-pre-line text-sm ${
-                                  value ? 'text-gray-200' : 'text-gray-600'
+                    </td>
+                    <td className="px-3 py-3">
+                      {sections.length === 0 ? (
+                        <span className="text-gray-500">—</span>
+                      ) : (
+                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                          {sections.map((section) => {
+                            const value = resultFor(section.index);
+                            const cellKey = `${row.id}-${section.index}`;
+                            const expanded = expandedKey === cellKey;
+                            return (
+                              <button
+                                key={section.index}
+                                type="button"
+                                onClick={() => setExpandedKey(expanded ? null : cellKey)}
+                                aria-expanded={expanded}
+                                className={`rounded-lg border px-2.5 py-2 text-left transition ${
+                                  expanded
+                                    ? 'col-span-full border-sky-400 bg-sky-500/10'
+                                    : 'border-zinc-800 bg-black/40 hover:border-zinc-600'
                                 }`}
                               >
-                                {value || '—'}
-                              </p>
-                              {expanded && (
-                                <div className="mt-2 border-t border-zinc-700/80 pt-2">
-                                  <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                                    Section program
-                                  </p>
-                                  {section.deleted ? (
-                                    <p className="mt-1 text-xs text-gray-500">
-                                      The section was removed from the program. The member's result was kept.
+                                <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
+                                  {section.title}
+                                </p>
+                                {section.deleted && (
+                                  <span className="mt-1 inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-300">
+                                    Deleted section
+                                  </span>
+                                )}
+                                <p
+                                  className={`mt-0.5 whitespace-pre-line text-sm ${
+                                    value ? 'text-gray-200' : 'text-gray-600'
+                                  }`}
+                                >
+                                  {value || '—'}
+                                </p>
+                                {expanded && (
+                                  <div className="mt-2 border-t border-zinc-700/80 pt-2">
+                                    <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                                      Section program
                                     </p>
-                                  ) : section.dayGone ? (
-                                    <p className="mt-1 text-xs text-gray-500">
-                                      The schedule for this day was removed from the program. The member's result was kept.
-                                    </p>
-                                  ) : section.content ? (
-                                    <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
-                                      {section.content}
-                                    </p>
-                                  ) : (
-                                    <p className="mt-1 text-xs text-gray-500">
-                                      The section has no content in the program.
-                                    </p>
-                                  )}
-                                </div>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </td>
-                </tr>
-              ))}
+                                    {section.deleted ? (
+                                      <p className="mt-1 text-xs text-gray-500">
+                                        The section was removed from the program. The member's result was kept.
+                                      </p>
+                                    ) : section.dayGone ? (
+                                      <p className="mt-1 text-xs text-gray-500">
+                                        The schedule for this day was removed from the program. The member's result was kept.
+                                      </p>
+                                    ) : section.content ? (
+                                      <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
+                                        {section.content}
+                                      </p>
+                                    ) : (
+                                      <p className="mt-1 text-xs text-gray-500">
+                                        The section has no content in the program.
+                                      </p>
+                                    )}
+                                  </div>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
