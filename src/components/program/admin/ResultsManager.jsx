@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { addDays, format, parseISO, startOfWeek } from 'date-fns';
 import { base44 } from '@/api/base44Client';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 import { todayISO } from '@/lib/programUtils';
@@ -43,6 +44,10 @@ export default function ResultsManager() {
   const [days, setDays] = useState([]);
   const [expandedMember, setExpandedMember] = useState(null);
   const [expandedKey, setExpandedKey] = useState(null);
+  const endOfNextWeek = useMemo(
+    () => format(addDays(startOfWeek(parseISO(todayISO()), { weekStartsOn: 1 }), 13), 'yyyy-MM-dd'),
+    []
+  );
   const [loading, setLoading] = useState(true);
   const [loadingDay, setLoadingDay] = useState(false);
   const [error, setError] = useState('');
@@ -184,6 +189,7 @@ export default function ResultsManager() {
             setExpandedKey(null);
             setSelectedDate(date);
           }}
+          maxDate={endOfNextWeek}
           monthPicker
           title="Results calendar"
         />
