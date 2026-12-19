@@ -51,7 +51,7 @@ export default function EmailChangeRequests({ onChanged }) {
   };
 
   return (
-    <section>
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
       <div className="mb-3 flex items-center gap-2">
         <h3 className="text-lg font-black">Email change requests ({requests.length})</h3>
         <span

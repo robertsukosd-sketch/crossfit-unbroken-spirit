@@ -34,10 +34,9 @@ export default function AccessManager({ requests, programs, onChanged, onInvites
         </p>
       )}
 
-      <section>
+      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         <h3 className="mb-3 text-lg font-black">Pending requests ({pending.length})</h3>
         <div className="space-y-3">
-          {pending.length === 0 && <p className="text-sm text-gray-400">No pending requests.</p>}
           {pending.map((request) => (
             <AccessRequestRow
               key={request.id}
@@ -49,13 +48,13 @@ export default function AccessManager({ requests, programs, onChanged, onInvites
         </div>
       </section>
 
-      <section>
+      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         <h3 className="mb-3 text-lg font-black">Approved members ({approved.length})</h3>
         <MembersTable requests={approved} programs={programs} onChanged={onChanged} />
       </section>
 
       {rejected.length > 0 && (
-        <section>
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
           <h3 className="mb-3 text-lg font-black">Rejected ({rejected.length})</h3>
           <div className="space-y-3">
             {rejected.map((request) => (

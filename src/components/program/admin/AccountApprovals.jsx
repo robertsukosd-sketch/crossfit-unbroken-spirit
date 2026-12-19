@@ -90,7 +90,7 @@ export default function AccountApprovals({ onChanged }) {
 
   return (
     <div className="space-y-8">
-      <section>
+      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         <div className="mb-3 flex items-center gap-2">
           <h3 className="text-lg font-black">New accounts waiting approval ({pending.length})</h3>
           <span
@@ -139,7 +139,7 @@ export default function AccountApprovals({ onChanged }) {
       </section>
 
       {!loading && rejected.length > 0 && (
-        <section>
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
           <h3 className="mb-3 text-lg font-black">Revoked / rejected access ({rejected.length})</h3>
           <div className="space-y-3">
             {rejected.map((record) => (
