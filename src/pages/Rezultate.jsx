@@ -7,9 +7,11 @@ import MemberTopBar from '@/components/program/MemberTopBar';
 import ThemeShell from '@/components/program/ThemeShell';
 import ResultsHistory from '@/components/program/ResultsHistory';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
+import useIsDesktop from '@/hooks/useIsDesktop';
 
 export default function Rezultate() {
   const { isAuthenticated, isLoadingAuth } = useAuth();
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     document.title = 'My results | CrossFit Unbroken Spirit';
@@ -29,13 +31,15 @@ export default function Rezultate() {
         <div className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-4 sm:pt-8 lg:px-6 lg:py-12">
           <MemberTopBar
             left={
-              <Link
-                to="/competitor-programming"
-                className="hidden items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300 lg:inline-flex"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Back to program
-              </Link>
+              isDesktop ? (
+                <Link
+                  to="/competitor-programming"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Back to program
+                </Link>
+              ) : undefined
             }
           />
 

@@ -17,6 +17,7 @@ import { ADMIN_PATH } from '@/lib/adminPaths';
 import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
 import MembershipRenewalPopup from '@/components/program/MembershipRenewalPopup';
+import useIsDesktop from '@/hooks/useIsDesktop';
 
 function StatusScreen({ icon: Icon, title, children, action }) {
   return (
@@ -31,6 +32,7 @@ function StatusScreen({ icon: Icon, title, children, action }) {
 
 export default function Program() {
   const { user, isAuthenticated, isLoadingAuth } = useAuth();
+  const isDesktop = useIsDesktop();
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
   const [selectedDate, setSelectedDate] = useState(null);
   const [maxes, setMaxes] = useState({});
@@ -166,36 +168,38 @@ export default function Program() {
       <div className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-4 sm:pt-8 lg:px-6 lg:py-12">
         <MemberTopBar
           right={
-            <>
-              {isAuthenticated && (
-                <Link
-                  to="/profil"
-                  className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
-                >
-                  <UserRound className="h-3.5 w-3.5" />
-                  Profile
-                </Link>
-              )}
-              {isAdmin && (
-                <Link
-                  to={ADMIN_PATH}
-                  className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
-                >
-                  <Settings className="h-3.5 w-3.5" />
-                  Admin
-                </Link>
-              )}
-              {isAuthenticated && (
-                <button
-                  type="button"
-                  onClick={() => base44.auth.logout(window.location.href)}
-                  className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300 lg:inline-flex"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Log out
-                </button>
-              )}
-            </>
+            isDesktop ? (
+              <>
+                {isAuthenticated && (
+                  <Link
+                    to="/profil"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    <UserRound className="h-3.5 w-3.5" />
+                    Profile
+                  </Link>
+                )}
+                {isAdmin && (
+                  <Link
+                    to={ADMIN_PATH}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    <Settings className="h-3.5 w-3.5" />
+                    Admin
+                  </Link>
+                )}
+                {isAuthenticated && (
+                  <button
+                    type="button"
+                    onClick={() => base44.auth.logout(window.location.href)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Log out
+                  </button>
+                )}
+              </>
+            ) : undefined
           }
         />
 

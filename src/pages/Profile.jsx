@@ -27,29 +27,13 @@ import SubscriptionRemindersToggle from '@/components/profile/SubscriptionRemind
 import CollapsibleCard from '@/components/profile/CollapsibleCard';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 import { membershipEnd } from '@/lib/membership';
-
-const DESKTOP_QUERY = '(min-width: 1024px)';
+import useIsDesktop from '@/hooks/useIsDesktop';
 
 function formatCreatedDate(value) {
   if (!value) return '—';
   const parsed = parseISO(value);
   if (!isValid(parsed)) return value;
   return format(parsed, 'd MMMM yyyy', { locale: enUS });
-}
-
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(DESKTOP_QUERY).matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_QUERY);
-    const handleChange = (event) => setIsDesktop(event.matches);
-    mq.addEventListener('change', handleChange);
-    return () => mq.removeEventListener('change', handleChange);
-  }, []);
-
-  return isDesktop;
 }
 
 export default function Profile() {
@@ -98,39 +82,41 @@ export default function Profile() {
       <div className="relative z-10 mx-auto max-w-4xl px-4 pb-20 pt-5 sm:px-6 lg:py-12">
         <MemberTopBar
           left={
-            <Link
-              to="/competitor-programming"
-              className="hidden items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300 lg:inline-flex"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to program
-            </Link>
+            isDesktop ? (
+              <Link
+                to="/competitor-programming"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to program
+              </Link>
+            ) : undefined
           }
           right={
-            <>
-              {isDesktop && isAdmin && (
-                <Link
-                  to={ADMIN_PATH}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
-                >
-                  <Settings className="h-3.5 w-3.5" />
-                  Admin
-                </Link>
-              )}
-              {isDesktop && isAuthenticated && (
-                <button
-                  type="button"
-                  onClick={() => base44.auth.logout(window.location.href)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Log out
-                </button>
-              )}
-              <span className="hidden lg:inline-flex">
+            isDesktop ? (
+              <>
+                {isAdmin && (
+                  <Link
+                    to={ADMIN_PATH}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    <Settings className="h-3.5 w-3.5" />
+                    Admin
+                  </Link>
+                )}
+                {isAuthenticated && (
+                  <button
+                    type="button"
+                    onClick={() => base44.auth.logout(window.location.href)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Log out
+                  </button>
+                )}
                 <ThemeToggle />
-              </span>
-            </>
+              </>
+            ) : undefined
           }
         />
 
@@ -205,9 +191,7 @@ export default function Profile() {
               <ChangePasswordForm variant="mobile" />
             </CollapsibleCard>
 
-            <div className="-mx-1">
-              <MaxesSection user={user} />
-            </div>
+            <MaxesSection user={user} />
           </div>
         )}
 
@@ -296,7 +280,7 @@ export default function Profile() {
             </section>
 
             <CollapsibleCard
-              icon={<KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />}
+              icon={<KeyRound className="h-6 w-6 flex-shrink-0 text-sky-400" />}
               title="Change password"
               subtitle="Enter your current password and choose a new one, at least 8 characters."
               className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6"

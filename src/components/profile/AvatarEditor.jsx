@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Camera, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { useAuth } from '@/lib/AuthContext';
 import AvatarCropDialog from './AvatarCropDialog';
 
 /** Round avatar with an edit overlay: uploads a private image and stores its URI on the user. */
 export default function AvatarEditor({ user, size = 64 }) {
+  const { refreshUser } = useAuth();
   const [uri, setUri] = useState(user?.avatar_uri || '');
   const [signed, setSigned] = useState('');
   const [busy, setBusy] = useState(false);
@@ -61,6 +63,7 @@ export default function AvatarEditor({ user, size = 64 }) {
       });
       await base44.auth.updateMe({ avatar_uri: file_uri });
       setUri(file_uri);
+      await refreshUser();
     } catch (e) {
       setError(e?.message || 'Could not save the photo.');
     }
@@ -73,6 +76,7 @@ export default function AvatarEditor({ user, size = 64 }) {
     try {
       await base44.auth.updateMe({ avatar_uri: '' });
       setUri('');
+      await refreshUser();
     } catch (e) {
       setError(e?.message || 'Could not delete the photo.');
     }
