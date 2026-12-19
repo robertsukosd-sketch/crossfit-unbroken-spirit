@@ -25,7 +25,8 @@
             "args": {
               "email": "${ .trigger.data.email }",
               "full_name": "${ .trigger.data.full_name }",
-              "auth_method": "${ .trigger.data.auth_method }"
+              "auth_method": "${ .trigger.data.auth_method }",
+              "app_user_id": "${ .trigger.app_user.id }"
             }
           },
           "then": "set_response",

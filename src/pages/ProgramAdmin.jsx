@@ -150,7 +150,9 @@ export default function ProgramAdmin() {
           {!loading && tab === 'access' && (
             <AccessManager requests={requests} programs={programs} onChanged={loadRequests} />
           )}
-          {!loading && tab === 'invites' && <InvitesManager invites={invites} onChanged={loadInvites} />}
+          {!loading && tab === 'invites' && (
+            <InvitesManager invites={invites} programs={programs} onChanged={loadInvites} />
+          )}
           {!loading && tab === 'programs' && (
             <ProgramsManager
               programs={programs}

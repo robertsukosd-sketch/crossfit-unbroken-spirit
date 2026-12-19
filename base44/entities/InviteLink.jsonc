@@ -8,16 +8,39 @@
     },
     "label": {
       "type": "string",
-      "description": "Who or what this invite is for"
+      "description": "Display label for this invite"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address this personal invite belongs to"
+    },
+    "program_id": {
+      "type": "string",
+      "description": "Training program granted when the invite is used (empty = no program yet)"
     },
     "status": {
       "type": "string",
       "enum": [
         "active",
+        "used",
         "revoked"
       ],
       "default": "active",
+      "enumColors": [
+        "green",
+        "blue",
+        "gray"
+      ],
       "description": "Invite status"
+    },
+    "used_by": {
+      "type": "string",
+      "description": "User id that used this invite"
+    },
+    "used_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the invite was used"
     }
   },
   "required": [

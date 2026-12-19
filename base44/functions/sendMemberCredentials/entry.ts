@@ -2,6 +2,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 const FALLBACK_APP_URL = 'https://crossfit-forge-strong.base44.app';
+const newInviteToken = () =>
+  (crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '')).slice(0, 40);
 
 export default async function (req) {
   try {
@@ -51,7 +53,30 @@ export default async function (req) {
       /\/$/,
       ''
     );
-    const programUrl = `${origin}/program`;
+    const svc = base44.asServiceRole;
+    const memberRequests = toItems(
+      await svc.entities.AccessRequest.filter(
+        { user_email: email },
+        { sort: '-created_date', limit: 1 }
+      )
+    );
+    const programId = memberRequests[0]?.program_id || '';
+    let invite = toItems(
+      await svc.entities.InviteLink.filter({ email, status: 'active' }, { limit: 1 })
+    )[0];
+    if (invite && (invite.program_id || '') !== programId) {
+      invite = await svc.entities.InviteLink.update(invite.id, { program_id: programId });
+    }
+    if (!invite) {
+      invite = await svc.entities.InviteLink.create({
+        token: newInviteToken(),
+        email,
+        program_id: programId,
+        label: approval.full_name || email,
+        status: 'active',
+      });
+    }
+    const programUrl = `${origin}/program?invite=${invite.token}`;
 
     const sendResult = await base44.asServiceRole.integrations.Core.SendEmail({
       to: email,

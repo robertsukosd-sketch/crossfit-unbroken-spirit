@@ -15,23 +15,40 @@ function newInviteToken() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export default function InvitesManager({ invites, onChanged }) {
-  const [label, setLabel] = useState('');
+const STATUS_STYLES = {
+  active: 'bg-emerald-500/20 text-emerald-300',
+  used: 'bg-blue-500/20 text-sky-200',
+  revoked: 'bg-zinc-700 text-zinc-300',
+};
+
+const STATUS_LABELS = { active: 'Active', used: 'Used', revoked: 'Revoked' };
+
+export default function InvitesManager({ invites, programs = [], onChanged }) {
+  const [email, setEmail] = useState('');
+  const [programId, setProgramId] = useState('');
   const [copiedId, setCopiedId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  const programName = (id) => programs.find((p) => p.id === id)?.name || '';
+
   const createInvite = async () => {
-    setBusy(true);
     setError('');
+    const address = email.trim().toLowerCase();
+    if (!address || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    setBusy(true);
     try {
-      const token = newInviteToken();
       await base44.entities.InviteLink.create({
-        token,
-        label: label.trim() || 'Member',
+        token: newInviteToken(),
+        email: address,
+        program_id: programId,
+        label: address,
         status: 'active',
       });
-      setLabel('');
+      setEmail('');
       await onChanged();
     } catch (e) {
       setError(e.message || 'Could not create the invite.');
@@ -69,16 +86,28 @@ export default function InvitesManager({ invites, onChanged }) {
     <div className="space-y-5">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         <h3 className="text-lg font-black">Create invite link</h3>
-        <p className="mt-1 text-sm text-gray-400">
-          The link can be sent on WhatsApp. The person logs in or creates an account, then the request comes to you for approval.
-        </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <input
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-            placeholder="For who (e.g. Andrei, 7:00 class)"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email address (e.g. member@email.ro)"
             className="min-w-[220px] flex-1 rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
           />
+          <select
+            value={programId}
+            onChange={(e) => setProgramId(e.target.value)}
+            className="min-w-[180px] rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+          >
+            <option value="">No program</option>
+            {programs
+              .filter((p) => p.is_active)
+              .map((program) => (
+                <option key={program.id} value={program.id}>
+                  {program.name}
+                </option>
+              ))}
+          </select>
           <button
             type="button"
             onClick={createInvite}
@@ -98,22 +127,27 @@ export default function InvitesManager({ invites, onChanged }) {
         )}
         {invites.map((invite) => {
           const active = invite.status === 'active';
+          const status = invite.status || 'active';
+          const program = programName(invite.program_id);
           return (
             <div
               key={invite.id}
               className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <p className="font-bold text-white">{invite.label || 'Member'}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-bold text-white">{invite.email || invite.label || 'Member'}</p>
+                  {program && (
+                    <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-xs font-bold text-gray-300">
+                      {program}
+                    </span>
+                  )}
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                      active
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-zinc-700 text-zinc-300'
+                      STATUS_STYLES[status] || STATUS_STYLES.revoked
                     }`}
                   >
-                    {active ? 'Active' : 'Revoked'}
+                    {STATUS_LABELS[status] || status}
                   </span>
                 </div>
                 {active && (

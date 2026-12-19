@@ -1,16 +1,26 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pencil, Check, X, Ban, Trash2, Send } from 'lucide-react';
+import { Pencil, Check, X, Ban, Trash2, Send, Link2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 const sliceDate = (value) => String(value || '').slice(0, 10);
 
+function newInviteToken() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '').slice(0, 40);
+  }
+  const bytes = new Uint8Array(20);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 /** Admin table of approved members with editable membership dates. */
 export default function MembersTable({ requests, programs, onChanged }) {
   const [usersMap, setUsersMap] = useState({});
   const [approvalsMap, setApprovalsMap] = useState({});
   const [sendingId, setSendingId] = useState('');
+  const [copiedId, setCopiedId] = useState('');
   const [currentUserId, setCurrentUserId] = useState('');
   const [editingId, setEditingId] = useState('');
   const [draft, setDraft] = useState({ approved_date: '', next_payment_date: '' });
@@ -54,6 +64,39 @@ export default function MembersTable({ requests, programs, onChanged }) {
       active = false;
     };
   }, []);
+
+  const copyProgramLink = async (request) => {
+    const email = (request.user_email || '').trim().toLowerCase();
+    if (!email) return;
+    setBusyId(request.id);
+    setError('');
+    try {
+      const programId = request.program_id || '';
+      const existing = toItems(
+        await base44.entities.InviteLink.filter({ email, status: 'active' }, { limit: 1 })
+      )[0];
+      let invite = existing;
+      if (invite && (invite.program_id || '') !== programId) {
+        invite = await base44.entities.InviteLink.update(invite.id, { program_id: programId });
+      }
+      if (!invite) {
+        invite = await base44.entities.InviteLink.create({
+          token: newInviteToken(),
+          email,
+          program_id: programId,
+          label: request.user_name || email,
+          status: 'active',
+        });
+      }
+      const url = `${window.location.origin}/program?invite=${invite.token}`;
+      await navigator.clipboard.writeText(url);
+      setCopiedId(request.id);
+      setTimeout(() => setCopiedId(''), 1800);
+    } catch (e) {
+      setError(e.message || 'Could not copy the personal link.');
+    }
+    setBusyId('');
+  };
 
   const sendCredentials = async (request, approval) => {
     setSendingId(request.id);
@@ -319,6 +362,20 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         </>
                       ) : (
                         <>
+                          <button
+                            type="button"
+                            onClick={() => copyProgramLink(request)}
+                            disabled={busyId === request.id}
+                            aria-label="Copy personal program link"
+                            title="Copy personal program link"
+                            className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
+                          >
+                            {copiedId === request.id ? (
+                              <Check className="h-3.5 w-3.5 text-emerald-300" />
+                            ) : (
+                              <Link2 className="h-3.5 w-3.5" />
+                            )}
+                          </button>
                           {canSendCredentials && (
                             <button
                               type="button"
