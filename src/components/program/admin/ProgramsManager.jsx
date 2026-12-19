@@ -107,12 +107,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
           className="flex w-full items-start gap-3 text-left"
         >
           <Layers className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
-          <div className="min-w-0 flex-1">
-            <h3 className="text-lg font-black">Add program</h3>
-            <p className="mt-1 text-sm text-gray-400">
-              Create a training program and assign it to members.
-            </p>
-          </div>
+          <h3 className="min-w-0 flex-1 text-lg font-black">Add program</h3>
           <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
             {addOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </span>
