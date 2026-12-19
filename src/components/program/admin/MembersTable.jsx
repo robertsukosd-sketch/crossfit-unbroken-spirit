@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pencil, Check, X, Ban, Trash2, Send, Link2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
+import TableActionButton from './TableActionButton';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 const sliceDate = (value) => String(value || '').slice(0, 10);
@@ -350,88 +351,71 @@ export default function MembersTable({ requests, programs, onChanged }) {
                     <div className="flex items-center justify-end gap-1">
                       {editing ? (
                         <>
-                          <button
-                            type="button"
+                          <TableActionButton
+                            label="Save dates"
+                            tone="primary"
                             onClick={() => saveEdit(request)}
                             disabled={busyId === request.id}
-                            aria-label="Save dates"
-                            title="Save"
-                            className="rounded-full bg-blue-600 p-2 text-white hover:bg-blue-500 disabled:opacity-50"
                           >
                             <Check className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
+                          </TableActionButton>
+                          <TableActionButton
+                            label="Cancel"
                             onClick={() => setEditingId('')}
-                            aria-label="Cancel"
-                            title="Cancel"
-                            className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-zinc-500"
                           >
                             <X className="h-3.5 w-3.5" />
-                          </button>
+                          </TableActionButton>
                         </>
                       ) : (
                         <>
-                          <button
-                            type="button"
+                          <TableActionButton
+                            label="Copy program link"
                             onClick={() => copyProgramLink(request)}
                             disabled={busyId === request.id}
-                            aria-label="Copy personal program link"
-                            title="Copy personal program link"
-                            className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
                           >
                             {copiedId === request.id ? (
                               <Check className="h-3.5 w-3.5 text-emerald-300" />
                             ) : (
                               <Link2 className="h-3.5 w-3.5" />
                             )}
-                          </button>
+                          </TableActionButton>
                           {canSendCredentials && (
-                            <button
-                              type="button"
-                              onClick={() => sendCredentials(request, approval)}
-                              disabled={busyId === request.id || sendingId === request.id}
-                              aria-label="Email access details"
-                              title={
+                            <TableActionButton
+                              label={
                                 approval.credentials_sent
                                   ? 'Resend access details'
                                   : 'Email access details'
                               }
-                              className="rounded-full border border-emerald-500/40 p-2 text-emerald-300 hover:bg-emerald-500/10 disabled:opacity-50"
+                              tone="success"
+                              onClick={() => sendCredentials(request, approval)}
+                              disabled={busyId === request.id || sendingId === request.id}
                             >
                               <Send className="h-3.5 w-3.5" />
-                            </button>
+                            </TableActionButton>
                           )}
-                          <button
-                            type="button"
+                          <TableActionButton
+                            label="Edit dates"
                             onClick={() => startEdit(request)}
                             disabled={busyId === request.id}
-                            aria-label="Edit dates"
-                            title="Edit dates"
-                            className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
                           >
                             <Pencil className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
+                          </TableActionButton>
+                          <TableActionButton
+                            label="Revoke access"
+                            tone="danger"
                             onClick={() => revoke(request)}
                             disabled={busyId === request.id}
-                            aria-label="Revoke access"
-                            title="Revoke access"
-                            className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10 disabled:opacity-50"
                           >
                             <Ban className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
+                          </TableActionButton>
+                          <TableActionButton
+                            label="Delete member"
+                            tone="danger"
                             onClick={() => deleteMember(request, memberUser)}
                             disabled={busyId === request.id}
-                            aria-label="Delete member"
-                            title="Delete member and all data"
-                            className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10 disabled:opacity-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
-                          </button>
+                          </TableActionButton>
                         </>
                       )}
                     </div>
