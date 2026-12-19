@@ -28,7 +28,7 @@ export default function ResultsCalendar({
   minDate,
   maxDate,
   monthPicker = false,
-  title = 'Results calendar',
+  title = 'Calendar',
   hint = 'Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with results.',
 }) {
   const today = useMemo(() => parseISO(todayISO()), []);
@@ -123,7 +123,7 @@ export default function ResultsCalendar({
             {title}
           </h3>
         )}
-        <span className="min-w-0 flex-1 text-center text-[11px] font-bold leading-tight text-gray-300 sm:text-xs">
+        <span className="min-w-0 flex-1 whitespace-nowrap text-center text-[11px] font-bold leading-tight text-gray-300 sm:text-xs">
           {activeWeek
             ? `${format(activeWeek.start, 'd MMM', { locale: enUS })} – ${format(
                 activeWeek.end,

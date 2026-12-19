@@ -82,7 +82,7 @@ export default function ResultsHistory() {
               minDate={dates[0]}
               maxDate={dates[dates.length - 1]}
               monthPicker
-              title="Results calendar"
+              title="Calendar"
               hint="Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with results."
             />
           </div>
