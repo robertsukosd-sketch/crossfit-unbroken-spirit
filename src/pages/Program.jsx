@@ -9,6 +9,7 @@ import ProgramDayCard from '@/components/program/ProgramDayCard';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import VerifyEmailForm from '@/components/program/VerifyEmailForm';
+import RegisterForm from '@/components/program/RegisterForm';
 import { todayISO } from '@/lib/programUtils';
 import { addCalendarMonth, formatMembershipDate } from '@/lib/membership';
 import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
@@ -33,6 +34,7 @@ export default function Program() {
   const [selectedDate, setSelectedDate] = useState(null);
   const [maxes, setMaxes] = useState({});
   const [showActivate, setShowActivate] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
   const inviteToken = useMemo(
     () => new URLSearchParams(window.location.search).get('invite'),
     []
@@ -228,20 +230,36 @@ export default function Program() {
             title="Training program"
             action={
               <div className="flex w-full flex-col items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => base44.auth.redirectToLogin(window.location.href)}
-                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-500"
-                >
-                  <Ticket className="h-4 w-4" />
-                  Log in / Create account
-                </button>
+                <div className="flex w-full max-w-sm flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => base44.auth.redirectToLogin(window.location.href)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-500"
+                  >
+                    <Ticket className="h-4 w-4" />
+                    Log in
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowRegister((v) => !v);
+                      setShowActivate(false);
+                    }}
+                    className="inline-flex items-center justify-center rounded-full border border-zinc-700 px-6 py-3 text-sm font-bold text-gray-100 hover:border-blue-500 hover:text-sky-300"
+                  >
+                    Create account
+                  </button>
+                </div>
+                {showRegister && <RegisterForm />}
                 {showActivate ? (
                   <VerifyEmailForm />
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setShowActivate(true)}
+                    onClick={() => {
+                      setShowActivate(true);
+                      setShowRegister(false);
+                    }}
                     className="text-xs font-bold text-sky-400 underline hover:text-sky-300"
                   >
                     Account created by an administrator? Activate your account
