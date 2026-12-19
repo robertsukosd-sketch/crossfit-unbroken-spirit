@@ -67,7 +67,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
       >
         <UserPlus className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <h3 className="text-lg font-black">Create member account</h3>
+          <h3 className="text-lg font-black">Create account</h3>
           <span
             title="Create an account with an email and a temporary password. The member will have to change the password at first login."
             aria-label="Create an account with an email and a temporary password. The member will have to change the password at first login."
