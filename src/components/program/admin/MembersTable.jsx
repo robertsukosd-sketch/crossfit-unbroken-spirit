@@ -99,7 +99,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
               ].map((label) => (
                 <th
                   key={label}
-                  className="px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300"
+                  className="px-2 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300"
                 >
                   {label}
                 </th>
@@ -113,12 +113,12 @@ export default function MembersTable({ requests, programs, onChanged }) {
               const validity = addCalendarMonth(request.approved_date);
               return (
                 <tr key={request.id} className="border-t border-zinc-800 align-middle">
-                  <td className="px-3 py-3 font-bold text-white">
+                  <td className="min-w-[220px] px-2 py-3 font-bold text-white">
                     {request.user_name || request.user_email || '—'}
                   </td>
-                  <td className="px-3 py-3 text-gray-300">{request.user_email || '—'}</td>
-                  <td className="px-3 py-3 text-gray-300">{formatMembershipDate(created)}</td>
-                  <td className="px-3 py-3">
+                  <td className="px-2 py-3 text-gray-300">{request.user_email || '—'}</td>
+                  <td className="px-2 py-3 text-gray-300">{formatMembershipDate(created)}</td>
+                  <td className="px-2 py-3">
                     <select
                       value={request.program_id || ''}
                       onChange={(e) => update(request.id, { program_id: e.target.value })}
@@ -135,7 +135,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         ))}
                     </select>
                   </td>
-                  <td className="px-3 py-3 text-gray-200">
+                  <td className="px-2 py-3 text-gray-200">
                     {editing ? (
                       <input
                         type="date"
@@ -149,8 +149,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       formatMembershipDate(request.approved_date)
                     )}
                   </td>
-                  <td className="px-3 py-3 text-gray-200">{formatMembershipDate(validity)}</td>
-                  <td className="px-3 py-3 text-gray-200">
+                  <td className="px-2 py-3 text-gray-200">{formatMembershipDate(validity)}</td>
+                  <td className="px-2 py-3 text-gray-200">
                     {editing ? (
                       <input
                         type="date"
@@ -164,7 +164,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       formatMembershipDate(membershipEnd(request))
                     )}
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="px-2 py-3">
                     <div className="flex items-center justify-end gap-1.5">
                       {editing ? (
                         <>
