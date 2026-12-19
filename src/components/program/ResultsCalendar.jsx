@@ -133,15 +133,6 @@ export default function ResultsCalendar({
                 )}`
               : ''}
           </span>
-          {activeWeek && activeWeek.offset !== 0 && (
-            <button
-              type="button"
-              onClick={() => goToWeek(currentIndex)}
-              className="rounded-full border border-zinc-700 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-sky-300 transition hover:border-sky-400"
-            >
-              Săptămâna curentă
-            </button>
-          )}
           <button
             type="button"
             onClick={() => goToWeek(weekIndex - 1)}
