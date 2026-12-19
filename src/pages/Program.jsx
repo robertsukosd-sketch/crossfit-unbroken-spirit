@@ -317,14 +317,13 @@ export default function Program() {
 
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && !isExpired && (
           <>
-            <div className="mt-8">
-              <h1 className="text-3xl font-black sm:text-4xl">My program</h1>
-              {state.access?.program?.name && (
-                <p className="mt-2 text-sm font-semibold text-sky-300">
+            {state.access?.program?.name && (
+              <div className="mt-8">
+                <p className="text-lg font-black text-sky-300 sm:text-xl">
                   {state.access.program.name}
                 </p>
-              )}
-            </div>
+              </div>
+            )}
 
             {!state.access?.program ? (
               <StatusScreen icon={Clock} title="No program assigned yet">
