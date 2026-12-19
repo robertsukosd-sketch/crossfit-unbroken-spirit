@@ -1,16 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { formatProgramDate } from '@/lib/programUtils';
+import ResultsCalendar from './ResultsCalendar';
+import { todayISO } from '@/lib/programUtils';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 
 /** Admin view: all members' results per program day, with unlimited date history. */
 export default function ResultsManager() {
   const [dates, setDates] = useState([]);
-  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedDate, setSelectedDate] = useState(todayISO());
   const [results, setResults] = useState([]);
   const [members, setMembers] = useState([]);
   const [sections, setSections] = useState([]);
+  const [expandedKey, setExpandedKey] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadingDay, setLoadingDay] = useState(false);
   const [error, setError] = useState('');
@@ -23,12 +25,8 @@ export default function ResultsManager() {
           base44.entities.ProgramResult.list({ distinct: 'date' }),
           base44.entities.AccessRequest.filter({ status: 'approved' }, { limit: 500 }),
         ]);
-        const dateList = toItems(dateRes)
-          .filter(Boolean)
-          .sort((a, b) => String(b).localeCompare(String(a)));
         if (!active) return;
-        setDates(dateList);
-        setSelectedDate(dateList[0] || '');
+        setDates(toItems(dateRes).filter(Boolean));
         setMembers(
           toItems(reqRes).map((r) => ({
             id: r.user_id,
@@ -55,6 +53,7 @@ export default function ResultsManager() {
     (async () => {
       setLoadingDay(true);
       setError('');
+      setExpandedKey(null);
       try {
         const [resPage, dayPage] = await Promise.all([
           base44.entities.ProgramResult.filter({ date: selectedDate }, { limit: 500 }),
@@ -67,17 +66,21 @@ export default function ResultsManager() {
         let secs = (day?.sections || []).map((s, i) => ({
           index: i,
           title: s.title || `Secțiunea ${i + 1}`,
+          content: s.content || '',
         }));
         if (secs.length === 0) {
           const map = new Map();
           items.forEach((r) => {
             if (!map.has(r.section_index)) {
-              map.set(r.section_index, r.section_title || `Secțiunea ${Number(r.section_index) + 1}`);
+              map.set(r.section_index, {
+                title: r.section_title || `Secțiunea ${Number(r.section_index) + 1}`,
+                content: '',
+              });
             }
           });
           secs = [...map.entries()]
             .sort((a, b) => a[0] - b[0])
-            .map(([index, title]) => ({ index, title }));
+            .map(([index, info]) => ({ index, ...info }));
         }
         setSections(secs);
       } catch (e) {
@@ -104,6 +107,8 @@ export default function ResultsManager() {
   const resultFor = (userId, sectionIndex) =>
     results.find((r) => r.user_id === userId && r.section_index === sectionIndex)?.result || '';
 
+  const hasDayContent = sections.length > 0 || results.length > 0;
+
   return (
     <div className="space-y-5">
       <div>
@@ -116,90 +121,107 @@ export default function ResultsManager() {
       {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
 
-      {!loading && dates.length === 0 && (
-        <p className="text-sm text-gray-400">Nu există încă rezultate înregistrate.</p>
+      {!loading && (
+        <ResultsCalendar
+          dates={dates}
+          selectedDate={selectedDate}
+          onSelect={(date) => {
+            setExpandedKey(null);
+            setSelectedDate(date);
+          }}
+        />
       )}
 
-      {!loading && dates.length > 0 && (
-        <>
-          <div className="flex gap-2 overflow-x-auto pb-2">
-            {dates.map((date) => (
-              <button
-                key={date}
-                type="button"
-                onClick={() => setSelectedDate(date)}
-                className={`flex-shrink-0 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-bold transition ${
-                  selectedDate === date
-                    ? 'border-blue-500 bg-blue-600/20 text-white'
-                    : 'border-zinc-800 bg-zinc-900/60 text-gray-300 hover:border-zinc-600'
-                }`}
-              >
-                {formatProgramDate(date)}
-              </button>
-            ))}
-          </div>
+      {loadingDay && <p className="text-sm text-gray-400">Se încarcă ziua...</p>}
 
-          {loadingDay && <p className="text-sm text-gray-400">Se încarcă ziua...</p>}
+      {!loading && !loadingDay && !hasDayContent && (
+        <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-gray-400">
+          Nu există program sau rezultate pentru această zi.
+        </p>
+      )}
 
-          {!loadingDay && (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-              <table className="w-full min-w-[560px] border-collapse text-sm">
-                <thead>
-                  <tr className="bg-zinc-900/80 text-left">
-                    <th className="w-56 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
-                      Membru
-                    </th>
-                    <th className="px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
-                      Rezultate
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.length === 0 && (
-                    <tr>
-                      <td colSpan={2} className="px-3 py-4 text-sm text-gray-400">
-                        Niciun membru pentru această zi.
-                      </td>
-                    </tr>
-                  )}
-                  {rows.map((row) => (
-                    <tr key={row.id} className="border-t border-zinc-800 align-top">
-                      <td className="px-3 py-3 font-bold text-white">{row.name}</td>
-                      <td className="px-3 py-3">
-                        {sections.length === 0 ? (
-                          <span className="text-gray-500">—</span>
-                        ) : (
-                          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                            {sections.map((section) => {
-                              const value = resultFor(row.id, section.index);
-                              return (
-                                <div
-                                  key={section.index}
-                                  className="rounded-lg border border-zinc-800 bg-black/40 px-2.5 py-2"
-                                >
-                                  <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
-                                    {section.title}
+      {!loading && !loadingDay && hasDayContent && (
+        <div className="overflow-x-auto rounded-2xl border border-zinc-800">
+          <table className="w-full min-w-[560px] border-collapse text-sm">
+            <thead>
+              <tr className="bg-zinc-900/80 text-left">
+                <th className="w-56 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
+                  Membru
+                </th>
+                <th className="px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
+                  Rezultate
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={2} className="px-3 py-4 text-sm text-gray-400">
+                    Niciun membru pentru această zi.
+                  </td>
+                </tr>
+              )}
+              {rows.map((row) => (
+                <tr key={row.id} className="border-t border-zinc-800 align-top">
+                  <td className="px-3 py-3 font-bold text-white">{row.name}</td>
+                  <td className="px-3 py-3">
+                    {sections.length === 0 ? (
+                      <span className="text-gray-500">—</span>
+                    ) : (
+                      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                        {sections.map((section) => {
+                          const value = resultFor(row.id, section.index);
+                          const cellKey = `${row.id}-${section.index}`;
+                          const expanded = expandedKey === cellKey;
+                          return (
+                            <button
+                              key={section.index}
+                              type="button"
+                              onClick={() => setExpandedKey(expanded ? null : cellKey)}
+                              aria-expanded={expanded}
+                              className={`rounded-lg border px-2.5 py-2 text-left transition ${
+                                expanded
+                                  ? 'col-span-full border-sky-400 bg-sky-500/10'
+                                  : 'border-zinc-800 bg-black/40 hover:border-zinc-600'
+                              }`}
+                            >
+                              <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
+                                {section.title}
+                              </p>
+                              <p
+                                className={`mt-0.5 whitespace-pre-line text-sm ${
+                                  value ? 'text-gray-200' : 'text-gray-600'
+                                }`}
+                              >
+                                {value || '—'}
+                              </p>
+                              {expanded && (
+                                <div className="mt-2 border-t border-zinc-700/80 pt-2">
+                                  <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                                    Programul secțiunii
                                   </p>
-                                  <p
-                                    className={`mt-0.5 whitespace-pre-line text-sm ${
-                                      value ? 'text-gray-200' : 'text-gray-600'
-                                    }`}
-                                  >
-                                    {value || '—'}
-                                  </p>
+                                  {section.content ? (
+                                    <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
+                                      {section.content}
+                                    </p>
+                                  ) : (
+                                    <p className="mt-1 text-xs text-gray-500">
+                                      Secțiunea nu are conținut în program.
+                                    </p>
+                                  )}
                                 </div>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
