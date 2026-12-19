@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, CalendarDays, Users, Ticket, Layers, ClipboardList, UserRound, LogOut, Eye } from 'lucide-react';
+import { ShieldCheck, CalendarDays, Users, Layers, ClipboardList, UserRound, LogOut, Eye } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import Logo from '@/components/landing/Logo';
 import ProgramsManager from '@/components/program/admin/ProgramsManager';
-import InvitesManager from '@/components/program/admin/InvitesManager';
 import AccessManager from '@/components/program/admin/AccessManager';
 import ScheduleManager from '@/components/program/admin/ScheduleManager';
 import ResultsManager from '@/components/program/admin/ResultsManager';
@@ -15,7 +14,6 @@ const TABS = [
   { id: 'schedule', label: 'Schedule', icon: CalendarDays },
   { id: 'results', label: 'Results', icon: ClipboardList },
   { id: 'access', label: 'Members', icon: Users },
-  { id: 'invites', label: 'Invites', icon: Ticket },
   { id: 'programs', label: 'Programs', icon: Layers },
 ];
 
@@ -148,10 +146,12 @@ export default function ProgramAdmin() {
             <ScheduleManager programs={programs} defaultProgramId={defaultProgramId} />
           )}
           {!loading && tab === 'access' && (
-            <AccessManager requests={requests} programs={programs} onChanged={loadRequests} />
-          )}
-          {!loading && tab === 'invites' && (
-            <InvitesManager invites={invites} programs={programs} onChanged={loadInvites} />
+            <AccessManager
+              requests={requests}
+              programs={programs}
+              onChanged={loadRequests}
+              onInvitesChanged={loadInvites}
+            />
           )}
           {!loading && tab === 'programs' && (
             <ProgramsManager
@@ -166,7 +166,7 @@ export default function ProgramAdmin() {
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-lg grid-cols-5">
+        <div className="mx-auto grid max-w-lg grid-cols-4">
           {TABS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;

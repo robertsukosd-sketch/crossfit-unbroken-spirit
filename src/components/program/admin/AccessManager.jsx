@@ -4,8 +4,9 @@ import AccountApprovals from './AccountApprovals';
 import CreateMemberAccount from './CreateMemberAccount';
 import MembersTable from './MembersTable';
 import EmailChangeRequests from './EmailChangeRequests';
+import InvitesManager from './InvitesManager';
 
-export default function AccessManager({ requests, programs, onChanged }) {
+export default function AccessManager({ requests, programs, onChanged, onInvitesChanged }) {
   const [version, setVersion] = useState(0);
   const pending = requests.filter((r) => r.status === 'pending');
   const approved = requests.filter((r) => r.status === 'approved');
@@ -20,6 +21,8 @@ export default function AccessManager({ requests, programs, onChanged }) {
           if (onChanged) await onChanged();
         }}
       />
+
+      <InvitesManager programs={programs} onChanged={onInvitesChanged} />
 
       <AccountApprovals key={version} onChanged={onChanged} />
 
