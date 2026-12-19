@@ -190,9 +190,6 @@ export default function Profile() {
               <SubscriptionRemindersToggle user={user} />
             </div>
 
-            <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
-              Security
-            </p>
             <CollapsibleCard
               icon={
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-sky-400">
@@ -203,7 +200,7 @@ export default function Profile() {
               subtitle="Enter your current password and choose a new one, at least 8 characters."
               titleClassName="text-base font-black text-white"
               subtitleClassName="mt-2 text-xs text-gray-400"
-              className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5"
+              className="mt-4 rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5"
             >
               <ChangePasswordForm variant="mobile" />
             </CollapsibleCard>
