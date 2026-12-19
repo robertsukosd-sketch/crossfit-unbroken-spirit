@@ -269,10 +269,30 @@ export default function MembersTable({ requests, programs, onChanged }) {
               const canSendCredentials = Boolean(approval?.temporary_password);
               const created = memberUser?.created_date;
               const validity = membershipEnd(request);
+              const adminButton = memberUser ? (
+                <TableActionButton
+                  label={
+                    memberUser.id === currentUserId
+                      ? 'Cannot change your own role'
+                      : memberUser.role === 'admin'
+                        ? 'Remove admin'
+                        : 'Make admin'
+                  }
+                  onClick={() => toggleAdmin(request, memberUser)}
+                  disabled={busyId === request.id || memberUser.id === currentUserId}
+                  tone={memberUser.role === 'admin' ? 'primary' : 'default'}
+                >
+                  {memberUser.role === 'admin' ? (
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                  ) : (
+                    <Shield className="h-3.5 w-3.5" />
+                  )}
+                </TableActionButton>
+              ) : null;
               return (
                 <tr
                   key={request.id}
-                  className="grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-zinc-800 px-3 py-3 align-middle first:border-t-0 sm:table-row sm:gap-0 sm:px-0 sm:py-0 sm:first:border-t"
+                  className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-zinc-800 px-2.5 py-2.5 align-middle first:border-t-0 sm:table-row sm:gap-0 sm:px-0 sm:py-0 sm:first:border-t"
                 >
                   <td className="col-span-2 px-0 py-0 font-bold text-white sm:table-cell sm:max-w-[150px] sm:px-1.5 sm:py-2.5">
                     <span
@@ -351,35 +371,12 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       formatMembershipDate(validity)
                     )}
                   </td>
-                  <td className="px-0 py-0 sm:table-cell sm:whitespace-nowrap sm:px-1.5 sm:py-2.5">
-                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-sky-300 sm:hidden">
-                      Admin
-                    </span>
-                    {memberUser ? (
-                      <TableActionButton
-                        label={
-                          memberUser.id === currentUserId
-                            ? 'Cannot change your own role'
-                            : memberUser.role === 'admin'
-                              ? 'Remove admin'
-                              : 'Make admin'
-                        }
-                        onClick={() => toggleAdmin(request, memberUser)}
-                        disabled={busyId === request.id || memberUser.id === currentUserId}
-                        tone={memberUser.role === 'admin' ? 'primary' : 'default'}
-                      >
-                        {memberUser.role === 'admin' ? (
-                          <ShieldCheck className="h-3.5 w-3.5" />
-                        ) : (
-                          <Shield className="h-3.5 w-3.5" />
-                        )}
-                      </TableActionButton>
-                    ) : (
-                      <span className="text-xs text-gray-500">—</span>
-                    )}
+                  <td className="hidden px-0 py-0 sm:table-cell sm:whitespace-nowrap sm:px-1.5 sm:py-2.5">
+                    {memberUser ? adminButton : <span className="text-xs text-gray-500">—</span>}
                   </td>
                   <td className="col-span-2 px-0 py-0 sm:table-cell sm:px-1.5 sm:py-2.5">
                     <div className="flex flex-wrap items-center justify-end gap-1">
+                      {adminButton && <span className="sm:hidden">{adminButton}</span>}
                       {editing ? (
                         <>
                           <TableActionButton
