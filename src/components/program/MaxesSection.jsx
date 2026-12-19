@@ -49,7 +49,7 @@ export default function MaxesSection({ user, onSaved }) {
         <div className="min-w-0 flex-1">
           <h2 className="text-xl font-black sm:text-2xl">Maximalele mele</h2>
           <p className="mt-1 text-sm text-gray-400">
-            1RM, timpi și repetări maxime. Apasă pe creion pentru a edita o valoare. Vizibile doar pentru tine și administratori.
+            1RM, timpi și repetări maxime. Apasă pe creion pentru a edita o valoare.
           </p>
         </div>
         <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
