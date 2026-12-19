@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, MessageCircle, Plus, Check } from 'lucide-react';
+import { Copy, MessageCircle, Plus, Check, Ticket, ChevronDown, ChevronUp } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 function inviteUrl(token) {
@@ -15,7 +15,7 @@ function newInviteToken() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-/** Creates a personal invite link for a new member (form only). */
+/** Creates a personal invite link for a new member (collapsible form). */
 export default function InvitesManager({ programs = [], onChanged }) {
   const [email, setEmail] = useState('');
   const [programId, setProgramId] = useState('');
@@ -23,6 +23,7 @@ export default function InvitesManager({ programs = [], onChanged }) {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [open, setOpen] = useState(false);
 
   const createInvite = async () => {
     setError('');
@@ -68,75 +69,91 @@ export default function InvitesManager({ programs = [], onChanged }) {
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-      <h3 className="text-lg font-black">Invite member</h3>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email address (e.g. member@email.ro)"
-          className="min-w-[220px] flex-1 rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
-        />
-        <select
-          value={programId}
-          onChange={(e) => setProgramId(e.target.value)}
-          className="min-w-[180px] rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
-        >
-          <option value="">No program</option>
-          {programs
-            .filter((p) => p.is_active)
-            .map((program) => (
-              <option key={program.id} value={program.id}>
-                {program.name}
-              </option>
-            ))}
-        </select>
-        <button
-          type="button"
-          onClick={createInvite}
-          disabled={busy}
-          className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50"
-        >
-          <Plus className="h-4 w-4" />
-          {busy ? 'Creating...' : 'Generate link'}
-        </button>
-      </div>
-      {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-3 text-left"
+      >
+        <Ticket className="h-5 w-5 flex-shrink-0 text-sky-400" />
+        <h3 className="min-w-0 flex-1 text-lg font-black">Invite member</h3>
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
+          {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </span>
+      </button>
 
-      {created && (
-        <div className="mt-4 rounded-2xl border border-zinc-800 bg-black/40 p-4">
-          <p className="text-sm font-bold text-white">{created.email}</p>
-          <p className="mt-1 break-all text-xs text-gray-400">{inviteUrl(created.token)}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+      {open && (
+        <>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email address (e.g. member@email.ro)"
+              className="min-w-[220px] flex-1 rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+            />
+            <select
+              value={programId}
+              onChange={(e) => setProgramId(e.target.value)}
+              className="min-w-[180px] rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+            >
+              <option value="">No program</option>
+              {programs
+                .filter((p) => p.is_active)
+                .map((program) => (
+                  <option key={program.id} value={program.id}>
+                    {program.name}
+                  </option>
+                ))}
+            </select>
             <button
               type="button"
-              onClick={copy}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+              onClick={createInvite}
+              disabled={busy}
+              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50"
             >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  Copy
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={shareWhatsApp}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              Send on WhatsApp
+              <Plus className="h-4 w-4" />
+              {busy ? 'Creating...' : 'Generate link'}
             </button>
           </div>
-        </div>
+          {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+
+          {created && (
+            <div className="mt-4 rounded-2xl border border-zinc-800 bg-black/40 p-4">
+              <p className="text-sm font-bold text-white">{created.email}</p>
+              <p className="mt-1 break-all text-xs text-gray-400">{inviteUrl(created.token)}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={copy}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={shareWhatsApp}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Send on WhatsApp
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
-    </div>
+    </section>
   );
 }

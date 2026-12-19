@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, X } from 'lucide-react';
+import { Check, X, Info } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -52,16 +52,18 @@ export default function EmailChangeRequests({ onChanged }) {
 
   return (
     <section>
-      <h3 className="mb-2 text-lg font-black">Email change requests ({requests.length})</h3>
-      <p className="mb-3 text-sm text-gray-400">
-        Approving creates a new account with the requested email, moves the member's program, results and
-        benchmarks to it, and emails the new login details. The old account is removed.
-      </p>
+      <div className="mb-3 flex items-center gap-2">
+        <h3 className="text-lg font-black">Email change requests ({requests.length})</h3>
+        <span
+          title="Approving creates a new account with the requested email, moves the member's program, results and benchmarks to it, and emails the new login details. The old account is removed."
+          aria-label="Approving creates a new account with the requested email, moves the member's program, results and benchmarks to it, and emails the new login details. The old account is removed."
+          className="inline-flex text-gray-400"
+        >
+          <Info className="h-4 w-4" />
+        </span>
+      </div>
       {loading && <p className="text-sm text-gray-400">Loading...</p>}
       {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
-      {!loading && requests.length === 0 && (
-        <p className="text-sm text-gray-400">No pending email change requests.</p>
-      )}
       <div className="space-y-3">
         {requests.map((request) => (
           <div

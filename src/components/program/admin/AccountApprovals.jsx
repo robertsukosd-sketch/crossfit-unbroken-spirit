@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, X, RotateCcw } from 'lucide-react';
+import { Check, X, RotateCcw, Info } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { todayISO } from '@/lib/programUtils';
 import { addCalendarMonth } from '@/lib/membership';
@@ -91,15 +91,18 @@ export default function AccountApprovals({ onChanged }) {
   return (
     <div className="space-y-8">
       <section>
-        <h3 className="mb-2 text-lg font-black">New accounts waiting approval ({pending.length})</h3>
-        <p className="mb-3 text-sm text-gray-400">
-          Anyone who signs up cannot enter the app until you approve their account here.
-        </p>
+        <div className="mb-3 flex items-center gap-2">
+          <h3 className="text-lg font-black">New accounts waiting approval ({pending.length})</h3>
+          <span
+            title="Anyone who signs up cannot enter the app until you approve their account here."
+            aria-label="Anyone who signs up cannot enter the app until you approve their account here."
+            className="inline-flex text-gray-400"
+          >
+            <Info className="h-4 w-4" />
+          </span>
+        </div>
         {loading && <p className="text-sm text-gray-400">Loading...</p>}
         {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
-        {!loading && pending.length === 0 && (
-          <p className="text-sm text-gray-400">No pending account requests.</p>
-        )}
         <div className="space-y-3">
           {pending.map((record) => (
             <div
