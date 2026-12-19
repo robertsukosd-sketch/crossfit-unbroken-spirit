@@ -62,9 +62,6 @@ export default function ResultsHistory() {
         <History className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
         <div>
           <h2 className="text-xl font-black sm:text-2xl">Istoricul rezultatelor</h2>
-          <p className="mt-1 text-sm text-gray-400">
-            Toate rezultatele tale salvate pe zile. Vizibile doar pentru tine și administratori.
-          </p>
         </div>
       </div>
 
