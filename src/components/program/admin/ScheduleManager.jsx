@@ -62,10 +62,13 @@ async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections)
   if (updates.length) await base44.entities.ProgramResult.bulkUpdate(updates);
 }
 
-const defaultProgramId = (list) => (list.find((p) => p.is_active) || list[0])?.id || '';
+const pickDefaultProgramId = (list, preferredId) =>
+  (list.find((p) => p.id === preferredId) || list.find((p) => p.is_active) || list[0])?.id || '';
 
-export default function ScheduleManager({ programs }) {
-  const [programId, setProgramId] = useState(() => defaultProgramId(programs));
+export default function ScheduleManager({ programs, defaultProgramId = '' }) {
+  const [programId, setProgramId] = useState(() =>
+    pickDefaultProgramId(programs, defaultProgramId)
+  );
   const [days, setDays] = useState([]);
   const [loading, setLoading] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -76,8 +79,10 @@ export default function ScheduleManager({ programs }) {
   const selectedDay = days.find((day) => day.date === selectedDate) || null;
 
   useEffect(() => {
-    if (!programId && programs.length > 0) setProgramId(defaultProgramId(programs));
-  }, [programs, programId]);
+    if (!programId && programs.length > 0) {
+      setProgramId(pickDefaultProgramId(programs, defaultProgramId));
+    }
+  }, [programs, programId, defaultProgramId]);
 
   const loadDays = useCallback(async (pid) => {
     if (!pid) {

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Power, Pencil } from 'lucide-react';
+import { Plus, Trash2, Power, Pencil, Star } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-export default function ProgramsManager({ programs, onChanged }) {
+export default function ProgramsManager({ programs, onChanged, defaultProgramId = '', onSetDefault }) {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [busy, setBusy] = useState(false);
@@ -175,17 +175,36 @@ export default function ProgramsManager({ programs, onChanged }) {
                   {program.description && (
                     <p className="text-sm text-gray-400">{program.description}</p>
                   )}
-                  <span
-                    className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-bold ${
-                      program.is_active
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-zinc-700 text-zinc-300'
-                    }`}
-                  >
-                    {program.is_active ? 'Activ' : 'Inactiv'}
-                  </span>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-bold ${
+                        program.is_active
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-zinc-700 text-zinc-300'
+                      }`}
+                    >
+                      {program.is_active ? 'Activ' : 'Inactiv'}
+                    </span>
+                    {defaultProgramId === program.id && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-sky-300">
+                        <Star className="h-3 w-3 fill-current" />
+                        Implicit
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {onSetDefault && (
+                    <button
+                      type="button"
+                      onClick={() => onSetDefault(program.id)}
+                      disabled={defaultProgramId === program.id}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
+                    >
+                      <Star className="h-3.5 w-3.5" />
+                      {defaultProgramId === program.id ? 'Program implicit' : 'Setează implicit'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => startEdit(program)}

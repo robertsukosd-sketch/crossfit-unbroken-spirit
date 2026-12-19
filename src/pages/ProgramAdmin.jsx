@@ -9,6 +9,7 @@ import AccessManager from '@/components/program/admin/AccessManager';
 import ScheduleManager from '@/components/program/admin/ScheduleManager';
 import ResultsManager from '@/components/program/admin/ResultsManager';
 import ThemeShell from '@/components/program/ThemeShell';
+import { useAuth } from '@/lib/AuthContext';
 
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
@@ -21,6 +22,8 @@ const TABS = [
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
 
 export default function ProgramAdmin() {
+  const { user } = useAuth();
+  const [defaultProgramId, setDefaultProgramId] = useState('');
   const [tab, setTab] = useState('schedule');
   const [programs, setPrograms] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -38,6 +41,15 @@ export default function ProgramAdmin() {
       document.head.removeChild(meta);
     };
   }, []);
+
+  useEffect(() => {
+    setDefaultProgramId(user?.default_program_id || '');
+  }, [user?.default_program_id]);
+
+  const setProgramAsDefault = async (programId) => {
+    await base44.auth.updateMe({ default_program_id: programId });
+    setDefaultProgramId(programId);
+  };
 
   const loadPrograms = useCallback(async () => {
     const res = await base44.entities.TrainingProgram.list({ sort: '-created_date', limit: 200 });
@@ -135,13 +147,20 @@ export default function ProgramAdmin() {
         <div className="mt-6">
           {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
           {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
-          {!loading && tab === 'schedule' && <ScheduleManager programs={programs} />}
+          {!loading && tab === 'schedule' && (
+            <ScheduleManager programs={programs} defaultProgramId={defaultProgramId} />
+          )}
           {!loading && tab === 'access' && (
             <AccessManager requests={requests} programs={programs} onChanged={loadRequests} />
           )}
           {!loading && tab === 'invites' && <InvitesManager invites={invites} onChanged={loadInvites} />}
           {!loading && tab === 'programs' && (
-            <ProgramsManager programs={programs} onChanged={loadPrograms} />
+            <ProgramsManager
+              programs={programs}
+              onChanged={loadPrograms}
+              defaultProgramId={defaultProgramId}
+              onSetDefault={setProgramAsDefault}
+            />
           )}
           {!loading && tab === 'results' && <ResultsManager />}
         </div>

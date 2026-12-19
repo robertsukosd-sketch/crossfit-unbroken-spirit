@@ -15,6 +15,10 @@
     "avatar_uri": {
       "type": "string",
       "description": "Private file URI of the member's profile photo"
+    },
+    "default_program_id": {
+      "type": "string",
+      "description": "Program the administrator selected as their default one for editing and viewing"
     }
   }
 }
