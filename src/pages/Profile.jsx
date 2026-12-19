@@ -100,7 +100,7 @@ export default function Profile() {
           left={
             <Link
               to="/competitor-programming"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+              className="hidden items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300 lg:inline-flex"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to program
@@ -127,7 +127,9 @@ export default function Profile() {
                   Log out
                 </button>
               )}
-              <ThemeToggle />
+              <span className="hidden lg:inline-flex">
+                <ThemeToggle />
+              </span>
             </>
           }
         />
@@ -157,10 +159,17 @@ export default function Profile() {
 
         {!isLoadingAuth && isAuthenticated && user && !isDesktop && (
           <div className="mx-auto mt-5 max-w-xl">
-            <h1 className="mt-1 text-3xl font-black tracking-tight">My profile</h1>
-            <p className="mt-1 text-sm text-gray-400">
-              Your account details and security settings.
-            </p>
+            <div className="mt-1 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h1 className="text-3xl font-black tracking-tight">My profile</h1>
+                <p className="mt-1 text-sm text-gray-400">
+                  Your account details and security settings.
+                </p>
+              </div>
+              <div className="flex-shrink-0">
+                <ThemeToggle />
+              </div>
+            </div>
 
             {user.must_change_password && (
               <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-6 text-amber-200">

@@ -31,7 +31,7 @@ export default function Rezultate() {
             left={
               <Link
                 to="/competitor-programming"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+                className="hidden items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300 lg:inline-flex"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to program
