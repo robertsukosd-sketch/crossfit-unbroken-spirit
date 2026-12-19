@@ -38,8 +38,8 @@ export const MAX_GROUPS = [
   },
   {
     id: 'reps',
-    tab: 'Reps',
-    title: 'Reps (max unbroken)',
+    tab: 'Monostructural',
+    title: 'Monostructural (max unbroken)',
     unit: 'reps',
     items: [
       { key: 'ttb', label: 'Toes To Bar' },
@@ -49,6 +49,25 @@ export const MAX_GROUPS = [
       { key: 'ring_muscle_ups', label: 'Ring Muscle Ups' },
       { key: 'hspu', label: 'Kipping HSPU' },
       { key: 'strict_hspu', label: 'Strict HSPU' },
+    ],
+  },
+  {
+    id: 'wods',
+    tab: 'WODs',
+    title: 'WODs (best time)',
+    unit: 'time',
+    items: [
+      { key: 'wod_fran', label: 'Fran' },
+      { key: 'wod_grace', label: 'Grace' },
+      { key: 'wod_isabel', label: 'Isabel' },
+      { key: 'wod_diane', label: 'Diane' },
+      { key: 'wod_elizabeth', label: 'Elizabeth' },
+      { key: 'wod_helen', label: 'Helen' },
+      { key: 'wod_karen', label: 'Karen' },
+      { key: 'wod_jackie', label: 'Jackie' },
+      { key: 'wod_annie', label: 'Annie' },
+      { key: 'wod_murph', label: 'Murph' },
+      { key: 'wod_dt', label: 'DT' },
     ],
   },
 ];

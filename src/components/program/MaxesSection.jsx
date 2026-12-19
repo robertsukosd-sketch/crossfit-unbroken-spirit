@@ -62,7 +62,7 @@ export default function MaxesSection({ user, onSaved }) {
 
       {open && !loading && !error && (
         <div className="mt-5">
-          <div role="tablist" className="grid grid-cols-3 gap-2">
+          <div role="tablist" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {MAX_GROUPS.map((group) => (
               <button
                 key={group.id}

@@ -40,7 +40,18 @@
         "bar_muscle_ups",
         "ring_muscle_ups",
         "hspu",
-        "strict_hspu"
+        "strict_hspu",
+        "wod_fran",
+        "wod_grace",
+        "wod_isabel",
+        "wod_diane",
+        "wod_elizabeth",
+        "wod_helen",
+        "wod_karen",
+        "wod_jackie",
+        "wod_annie",
+        "wod_murph",
+        "wod_dt"
       ],
       "description": "Movement or benchmark"
     },
