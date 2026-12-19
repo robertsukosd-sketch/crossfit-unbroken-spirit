@@ -67,7 +67,7 @@ export default function AppPromoSection() {
             <div className="flex flex-col items-center gap-3 mb-8 lg:mb-0">
               <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-blue-400/40 shadow-xl shadow-blue-500/20">
                 <img
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/892734e42_logothunderwod.jpeg"
+                  src="/media/892734e42_logothunderwod.jpeg"
                   alt="ThunderWOD"
                   className="w-full h-full object-contain"
                 />

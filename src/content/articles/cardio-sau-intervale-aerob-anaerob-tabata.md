@@ -7,7 +7,7 @@
   "author": "CrossFit Unbroken Spirit",
   "language": "ro",
   "published_date": "2026-09-27",
-  "cover_image": "https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9ec9c2007_p3-fig-00-hero.png",
+  "cover_image": "/media/9ec9c2007_p3-fig-00-hero.png",
   "faq": [
     {
       "question": "Ce este antrenamentul pe intervale?",
@@ -48,7 +48,7 @@
   ]
 }
 -->
-![Cardio, altfel — aerobul, anaerobul și antrenamentul pe intervale](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9ec9c2007_p3-fig-00-hero.png)
+![Cardio, altfel — aerobul, anaerobul și antrenamentul pe intervale](/media/9ec9c2007_p3-fig-00-hero.png)
 
 **Antrenamentul pe intervale — reprize scurte de efort intens, alternate cu pauze cronometrate — îți dă tot beneficiul pentru inimă al efortului de anduranță, fără pierderea de forță, viteză și putere care îl însoțește de obicei.**
 
@@ -99,7 +99,7 @@ Ca să înțelegi de ce, trebuie să vezi mai întâi cum lucrează cele trei si
 
 ## Anaerob și aerob
 
-![Anaerob și aerob: primele două sisteme energetice sunt anaerobe, al treilea e aerob](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/5c31dc787_p3-fig-01-aerob-anaerob.png)
+![Anaerob și aerob: primele două sisteme energetice sunt anaerobe, al treilea e aerob](/media/5c31dc787_p3-fig-01-aerob-anaerob.png)
 
 Dintre cele trei sisteme energetice, primele două — **fosfagenul** și **sistemul glicolitic** — sunt anaerobe. Al treilea, **sistemul oxidativ**, e aerob.
 
@@ -116,7 +116,7 @@ Diferența dintre cele două e cheia oricărui program de condiție fizică.
 
 ## Unde se rupe linia
 
-![Distanțe de atletism: 100–800 m în mare parte anaerobe, 1500–3000 m în mare parte aerobe](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/f142801af_p3-fig-02-distante-atletism.png)
+![Distanțe de atletism: 100–800 m în mare parte anaerobe, 1500–3000 m în mare parte aerobe](/media/f142801af_p3-fig-02-distante-atletism.png)
 
 Se vede cel mai limpede în atletism, unde distanțele sunt fixe și cronometrate. Probele de 100, 200, 400 și 800 de metri sunt în mare parte anaerobe. Cele de 1500 de metri, mila, 2000 și 3000 de metri sunt în mare parte aerobe.
 
@@ -129,7 +129,7 @@ La fel în alte sporturi:
 
 ## Ce îți dă aerobul și ce îți ia
 
-![Ce îți dă efortul aerob și ce îți ia când domină antrenamentul](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/16bd601d9_p3-fig-03-aerob-ce-da-ce-ia.png)
+![Ce îți dă efortul aerob și ce îți ia când domină antrenamentul](/media/16bd601d9_p3-fig-03-aerob-ce-da-ce-ia.png)
 
 Efortul aerob are beneficii reale. Îmbunătățește funcția cardiovasculară, scade grăsimea corporală și îți permite să susții eficient eforturi lungi de intensitate mică. Pentru multe sporturi, asta e esențial.
 
@@ -141,7 +141,7 @@ Mai mult: efortul aerob tinde să scadă capacitatea anaerobă. Nu e o veste bun
 
 ## Maratonistul care nu poate sări
 
-![Comparație ilustrativă între un sprinter și un fondist](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/060063ed5_p3-fig-04-sprinter-fondist.png)
+![Comparație ilustrativă între un sprinter și un fondist](/media/060063ed5_p3-fig-04-sprinter-fondist.png)
 
 Nu e neobișnuit să găsești maratoniști cu o săritură pe verticală de doar câțiva centimetri. Sunt oameni extraordinar de antrenați care abia se desprind de la sol.
 
@@ -183,7 +183,7 @@ Recomandarea lui Glassman e limpede: **cea mai mare parte a antrenamentului meta
 
 ## Tabelul intervalelor
 
-![Tabelul intervalelor: durata lucrului, a pauzei și raportul pentru fiecare sistem energetic](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/afd3600e3_p3-fig-05-tabel-intervale.png)
+![Tabelul intervalelor: durata lucrului, a pauzei și raportul pentru fiecare sistem energetic](/media/afd3600e3_p3-fig-05-tabel-intervale.png)
 
 Raportul dintre lucru și pauză decide ce sistem energetic antrenezi.
 
@@ -199,7 +199,7 @@ Observă tiparul: cu cât repriza e mai scurtă și mai intensă, cu atât pauza
 
 ## Protocolul Tabata
 
-![Protocolul Tabata: 20 de secunde de efort, 10 de pauză, de opt ori](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/1571ff16f_p3-fig-06-tabata.png)
+![Protocolul Tabata: 20 de secunde de efort, 10 de pauză, de opt ori](/media/1571ff16f_p3-fig-06-tabata.png)
 
 Unul dintre intervalele folosite constant în CrossFit e protocolul Tabata: **20 de secunde de efort maxim, urmate de 10 secunde de pauză, repetate de opt ori.** Patru minute în total.
 
@@ -211,7 +211,7 @@ Scurt nu înseamnă ușor: fiecare dintre cele opt reprize se face la maximum.
 
 ## Cele trei valuri de adaptare
 
-![Cele trei valuri de adaptare descrise de Stephen Seiler](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/ca5a897df_p3-fig-07-valurile-seiler.png)
+![Cele trei valuri de adaptare descrise de Stephen Seiler](/media/ca5a897df_p3-fig-07-valurile-seiler.png)
 
 Unele dintre cele mai bune resurse despre antrenamentul pe intervale vin de la doctorul Stephen Seiler. Munca lui arată că adaptarea la efortul de anduranță vine în trei valuri succesive:
 

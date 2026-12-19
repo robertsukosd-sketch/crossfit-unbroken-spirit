@@ -8,7 +8,7 @@
   "language": "ro",
   "status": "published",
   "published_date": "2026-08-13",
-  "cover_image": "https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/282b0cc65_p2-fig-00-hero.png",
+  "cover_image": "/media/282b0cc65_p2-fig-00-hero.png",
   "faq": [
     {
       "question": "Ce înseamnă să fii în formă?",
@@ -51,7 +51,7 @@
 -->
 # Ce înseamnă să fii în formă? Definiția lui Greg Glassman
 
-![Cine e cu adevărat în formă — definiția fitness-ului](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/282b0cc65_p2-fig-00-hero.png)
+![Cine e cu adevărat în formă — definiția fitness-ului](/media/282b0cc65_p2-fig-00-hero.png)
 
 **A fi în formă înseamnă să te descurci bine la orice sarcină fizică, nu doar la una anume.** Se măsoară prin trei standarde: competența în zece calități fizice, capacitatea de a duce la capăt o sarcină aleasă la întâmplare și pregătirea în toate cele trei sisteme energetice.
 
@@ -92,7 +92,7 @@ Acesta e al doilea articol din seria în care parcurgem textele fondatoare ale C
 <a id="carligul"></a>
 ## Cel mai în formă om de pe Pământ
 
-![Comparație între triatlonistul Mark Allen și decatlonistul Simon Poelman](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/ca5ac4162_p2-fig-01-allen-poelman.png)
+![Comparație între triatlonistul Mark Allen și decatlonistul Simon Poelman](/media/ca5ac4162_p2-fig-01-allen-poelman.png)
 
 În 1997, revista *Outside* i-a acordat lui Mark Allen titlul de „cel mai în formă om de pe Pământ". Allen era triatlonist, de șase ori câștigător al IronMan. O alegere care pare rezonabilă.
 
@@ -148,7 +148,7 @@ De ce trei și nu unul singur? Pentru că fiecare, luat separat, poate fi păcă
 <a id="calitati"></a>
 ## Cele zece calități fizice
 
-![Cele zece calități fizice, fiecare cu definiția ei](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9ee7fc704_p2-fig-02-cele-10-calitati.png)
+![Cele zece calități fizice, fiecare cu definiția ei](/media/9ee7fc704_p2-fig-02-cele-10-calitati.png)
 
 Ești în formă exact în măsura în care ești competent la fiecare dintre ele. Iar un program dezvoltă fitness-ul în măsura în care le îmbunătățește pe toate zece.
 
@@ -172,7 +172,7 @@ Observă a cincea calitate. **Puterea nu e același lucru cu forța.** Forța e 
 <a id="antrenament"></a>
 ## Antrenament sau practică?
 
-![Împărțirea celor zece calități: patru prin antrenament, patru prin practică, două prin ambele](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/e0aa4257e_p2-fig-03-antrenament-practica.png)
+![Împărțirea celor zece calități: patru prin antrenament, patru prin practică, două prin ambele](/media/e0aa4257e_p2-fig-03-antrenament-practica.png)
 
 Aici apare una dintre cele mai utile distincții din tot articolul, iar majoritatea oamenilor nu o cunosc.
 
@@ -197,7 +197,7 @@ De asta o oră de antrenament conține și efort greu, și repetare tehnică. Ș
 <a id="palnia"></a>
 ## Modelul pâlniei — *The Hopper*
 
-![The Hopper — pâlnia cu sarcini fizice, din care se extrage una la întâmplare](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/03c77c0cd_p2-fig-04-palnia.png)
+![The Hopper — pâlnia cu sarcini fizice, din care se extrage una la întâmplare](/media/03c77c0cd_p2-fig-04-palnia.png)
 
 Al doilea model pornește de la ideea că fitness-ul înseamnă să te descurci bine la orice sarcină imaginabilă.
 
@@ -229,7 +229,7 @@ Natura oferă frecvent provocări în mare parte imprevizibile. Pentru ele te an
 <a id="sisteme"></a>
 ## Cele trei sisteme energetice
 
-![Cele trei sisteme energetice: fosfagen, glicolitic, oxidativ](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9f8079b8f_p2-fig-06-sisteme-energetice.png)
+![Cele trei sisteme energetice: fosfagen, glicolitic, oxidativ](/media/9f8079b8f_p2-fig-06-sisteme-energetice.png)
 
 Trei căi metabolice furnizează energia pentru orice activitate omenească.
 
@@ -259,7 +259,7 @@ A doua e cea mai des trecută cu vederea. Despre cum se rezolvă, prin antrename
 <a id="teren-comun"></a>
 ## Teren comun
 
-![Trei modele care converg către un fitness cuprinzător](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/efed44e40_p2-fig-05-trei-modele.png)
+![Trei modele care converg către un fitness cuprinzător](/media/efed44e40_p2-fig-05-trei-modele.png)
 
 Motivația celor trei standarde e simplă: să asigure fitness-ul cel mai larg și mai general posibil.
 

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pencil, Check, X, Ban, Trash2, Send, Link2, Euro, Shield, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
+import { SITE_URL } from '@/components/config';
 import TableActionButton from './TableActionButton';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -89,7 +90,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
           status: 'active',
         });
       }
-      const url = `${window.location.origin}/competitor-programming?invite=${invite.token}`;
+      const url = `${SITE_URL}/competitor-programming?invite=${invite.token}`;
       await navigator.clipboard.writeText(url);
       setCopiedId(request.id);
       setTimeout(() => setCopiedId(''), 1800);

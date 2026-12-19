@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../LanguageProvider';
 
-const OG_IMAGE = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/b2dc11465_CrossFit_US-058.jpg';
+const OG_IMAGE = 'https://www.unbrokenspirit.ro/media/b2dc11465_CrossFit_US-058.jpg';
 const SITE_URL = 'https://www.unbrokenspirit.ro';
 
 const WEBSITE_SCHEMA = {
@@ -108,7 +108,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   "name": "CrossFit Unbroken Spirit",
   "description": "Cea mai nouă sală de CrossFit din București. Antrenamente de grup, clase de fitness, personal training și open gym. Echipamente Rogue, rower, assault bike, ski erg. Prima clasă gratuită.",
   "url": "https://www.unbrokenspirit.ro",
-  "logo": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/6f20a4dfe_image.png",
+  "logo": "https://www.unbrokenspirit.ro/media/6f20a4dfe_image.png",
   "image": OG_IMAGE,
   "telephone": "+40748838767",
   "amenityFeature": [
@@ -173,7 +173,7 @@ const COACHES_SCHEMA = {
         "worksFor": { "@type": "SportsActivityLocation", "name": "CrossFit Unbroken Spirit" },
         "description": "8 ani în CrossFit. Medaliat național la înot, campion național la handbal, 4 ani Head Judge la OMBC Throwdown, Strength & Conditioning specialist.",
         "knowsAbout": ["CrossFit", "Strength & Conditioning", "Swimming", "Handball"],
-        "image": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/18d3ab544_CrossFit_US-148A.jpg"
+        "image": "https://www.unbrokenspirit.ro/media/18d3ab544_CrossFit_US-148A.jpg"
       }
     },
     {
@@ -186,7 +186,7 @@ const COACHES_SCHEMA = {
         "worksFor": { "@type": "SportsActivityLocation", "name": "CrossFit Unbroken Spirit" },
         "description": "7 ani în CrossFit competitiv. Specialist în Weightlifting, Gymnastics și Competition training.",
         "knowsAbout": ["CrossFit", "Weightlifting", "Gymnastics", "Competition Training"],
-        "image": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/9884b0a50_CrossFit_US-138M.jpg"
+        "image": "https://www.unbrokenspirit.ro/media/9884b0a50_CrossFit_US-138M.jpg"
       }
     },
     {
@@ -200,7 +200,7 @@ const COACHES_SCHEMA = {
         "description": "13 ani în CrossFit. CrossFit Level 2 Trainer, The Gymnastics Course Level 1, Movement Specialist.",
         "hasCredential": ["CrossFit Level 2 Trainer", "The Gymnastics Course Level 1"],
         "knowsAbout": ["CrossFit", "Gymnastics", "Movement", "Mobility"],
-        "image": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/02fa5e0e6_CrossFit_US-140R.jpg"
+        "image": "https://www.unbrokenspirit.ro/media/02fa5e0e6_CrossFit_US-140R.jpg"
       }
     }
   ]
@@ -435,19 +435,19 @@ const GALLERY_SCHEMA = {
   "associatedMedia": [
     {
       "@type": "ImageObject",
-      "contentUrl": "https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/74846832a__STX0680.jpg",
+      "contentUrl": "https://www.unbrokenspirit.ro/media/74846832a__STX0680.jpg",
       "name": "Echipamente CrossFit Unbroken Spirit București",
       "caption": "Echipamente Rogue, ski erg, rig și zona de antrenament la CrossFit Unbroken Spirit București."
     },
     {
       "@type": "ImageObject",
-      "contentUrl": "https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/41e836c8c__STX0573.jpg",
+      "contentUrl": "https://www.unbrokenspirit.ro/media/41e836c8c__STX0573.jpg",
       "name": "Vestiare CrossFit Unbroken Spirit București",
       "caption": "Vestiare moderne cu dulapuri și dușuri pentru membrii CrossFit Unbroken Spirit."
     },
     {
       "@type": "ImageObject",
-      "contentUrl": "https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/8c76452a3__STX0705.jpg",
+      "contentUrl": "https://www.unbrokenspirit.ro/media/8c76452a3__STX0705.jpg",
       "name": "Exterior CrossFit Unbroken Spirit București",
       "caption": "Acces exterior către sala CrossFit Unbroken Spirit de pe Splaiul Unirii 257-259."
     }

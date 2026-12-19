@@ -1,3 +1,4 @@
+export const SITE_URL = 'https://www.unbrokenspirit.ro';
 export const CONTACT_EMAIL = 'train@unbrokenspirit.ro';
 export const PHONE_1 = '+40 748 838 767';
 export const PHONE_2 = '+40 740 269 769';

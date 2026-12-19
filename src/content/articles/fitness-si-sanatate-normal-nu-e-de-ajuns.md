@@ -7,7 +7,7 @@
   "author": "CrossFit Unbroken Spirit",
   "language": "ro",
   "published_date": "2026-10-24",
-  "cover_image": "https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/f2d617ece_p5-fig-00-hero.png",
+  "cover_image": "/media/f2d617ece_p5-fig-00-hero.png",
   "faq": [
     {
       "question": "Care e diferența dintre sănătate și fitness?",
@@ -55,7 +55,7 @@
 
 # Fitness și sănătate: de ce „normal” nu e de ajuns
 
-![„Normal” nu e de ajuns: boala, sănătatea și fitness-ul pe aceeași scară](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/f2d617ece_p5-fig-00-hero.png)
+![„Normal” nu e de ajuns: boala, sănătatea și fitness-ul pe aceeași scară](/media/f2d617ece_p5-fig-00-hero.png)
 
 **Pentru Greg Glassman, boala, sănătatea și fitness-ul nu sunt trei lucruri diferite, ci trei puncte pe aceeași scară. Tensiunea, grăsimea corporală, densitatea oaselor sau colesterolul trec toate, în aceeași ordine, de la boală la normal și, mai departe, la fitness. De aceea, un antrenament bun nu se oprește la „normal”: te duce dincolo de el.**
 
@@ -101,7 +101,7 @@ Glassman a pornit de la o observație simplă: **aproape orice valoare a sănăt
 
 Două exemple date chiar de el:
 
-![Tensiunea arterială și grăsimea corporală, pe aceeași scară: boală, normal, fitness](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/83fa214b6_p5-fig-01-doua-exemple.png)
+![Tensiunea arterială și grăsimea corporală, pe aceeași scară: boală, normal, fitness](/media/83fa214b6_p5-fig-01-doua-exemple.png)
 
 |   | Boală | Normal | Fitness |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Glassman merge și mai departe. Deși e mai greu de măsurat, pune pe aceeași s
 
 Dacă boala, sănătatea și fitness-ul sunt puncte pe aceeași scară, concluzia vine de la sine. Pentru Glassman, **fitness-ul este și trebuie să fie o sănătate peste normal.** Boala, sănătatea și fitness-ul sunt măsuri ale aceluiași lucru.
 
-![Între normal și fitness: marja de protecție](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/d14beac10_p5-fig-02-marja-de-protectie.png)
+![Între normal și fitness: marja de protecție](/media/d14beac10_p5-fig-02-marja-de-protectie.png)
 
 Spațiul dintre „normal” și fitness nu e un moft. **Făcut corect, fitness-ul îți dă o marjă mare de protecție împotriva timpului și a bolilor.** Cu alte cuvinte, „normal” înseamnă doar că nu ești bolnav. Fitness-ul înseamnă că ai rezerve.
 
@@ -150,7 +150,7 @@ Concluzia lui: **când fitness-ul pare să nu protejeze, verifici programul de a
 
 Glassman descrie dezvoltarea unui sportiv ca pe o piramidă, în care fiecare nivel se sprijină pe cel de dedesubt:
 
-![Piramida de dezvoltare a sportivului: alimentația, condiția metabolică, gimnastica, halterele și aruncările, sportul](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/f1eba0cde_p5-fig-03-piramida.png)
+![Piramida de dezvoltare a sportivului: alimentația, condiția metabolică, gimnastica, halterele și aruncările, sportul](/media/f1eba0cde_p5-fig-03-piramida.png)
 
 1. **Alimentația**: baza, din ce e construit corpul.
 2. **Condiția metabolică**: o inimă și niște plămâni care fac față efortului.
@@ -171,7 +171,7 @@ Am prezentat piramida și în [primul articol al seriei](https://www.unbrokenspi
 
 **Alimentația îți poate amplifica sau anula efectul antrenamentului.** Pentru Glassman, rolul ei e decisiv.
 
-![Ce pui în farfurie: da, cu măsură, puțin, deloc; proporțiile din caloriile zilnice](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/550ad02a0_p5-fig-04-farfuria.png)
+![Ce pui în farfurie: da, cu măsură, puțin, deloc; proporțiile din caloriile zilnice](/media/550ad02a0_p5-fig-04-farfuria.png)
 
 În cele 100 de cuvinte, rețeta lui arată așa:
 
@@ -203,7 +203,7 @@ E recomandarea lui de atunci, pe care o prezentăm ca atare. Dacă vrei să-ți 
 
 Glassman și-a rezumat toată metoda în câteva rânduri, cunoscute ca „fitness de nivel mondial în 100 de cuvinte”. Alimentația am văzut-o mai sus. Restul spune ce antrenezi și cum le combini.
 
-![Ce antrenezi: ridicările mari, bazele gimnasticii, condiția metabolică; cum le combini](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/e5ce39707_p5-fig-05-ce-antrenezi.png)
+![Ce antrenezi: ridicările mari, bazele gimnasticii, condiția metabolică; cum le combini](/media/e5ce39707_p5-fig-05-ce-antrenezi.png)
 
 ### Ce antrenezi
 
@@ -234,7 +234,7 @@ Exemplul lui e simplu:
 - **Faci doar repetări puține, cu greutăți mari?** Construiești forță și putere, dar nu-ți dezvolți rezistența mușchilor la efort repetat.
 - **Faci doar repetări multe?** Construiești rezistență, dar nu ajungi la aceeași forță și putere.
 
-![Variază tot ce poți controla: greutatea, repetările, ritmul, pauzele, ordinea](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/36c4ec0b8_p5-fig-06-variaza.png)
+![Variază tot ce poți controla: greutatea, repetările, ritmul, pauzele, ordinea](/media/36c4ec0b8_p5-fig-06-variaza.png)
 
 La fel stau lucrurile cu tot restul: lucrezi lent sau rapid, cu greutăți mari sau mici, faci „cardio” înainte sau după. Fiecare variantă are plusuri și minusuri.
 
@@ -265,7 +265,7 @@ O întrebare apare mereu: e un astfel de program potrivit pentru oameni în vâr
 
 Răspunsul lui Glassman: **nevoile unui sportiv olimpic și ale bunicilor noștri diferă ca doză, nu ca fel.** Unul vrea să exceleze, ceilalți vor să se descurce singuri. Iar corpul ajunge la ambele prin exact aceleași mecanisme.
 
-![Aceeași genuflexiune: bunicii, fără greutate, pe scaun; sportivul, cu bara pe spate](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/4d933de08_p5-fig-07-bunici-campioni.png)
+![Aceeași genuflexiune: bunicii, fără greutate, pe scaun; sportivul, cu bara pe spate](/media/4d933de08_p5-fig-07-bunici-campioni.png)
 
 Glassman a folosit **aceleași antrenamente pentru vârstnici cu boli de inimă și pentru luptători de MMA aflați cu o lună înaintea unui meci televizat.** Diferența nu era programul, ci doza: **se ajustează încărcătura și intensitatea, nu programul.**
 
@@ -289,7 +289,7 @@ Pentru fitness-ul general, programul rămâne același. Glassman dă exemple foa
 <a id="seria"></a>
 ## Seria, pe scurt
 
-![Cinci părți, o singură idee: seria despre bazele CrossFitului](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/7a8335e5f_p5-fig-08-seria.png)
+![Cinci părți, o singură idee: seria despre bazele CrossFitului](/media/7a8335e5f_p5-fig-08-seria.png)
 
 1. **[Bazele CrossFitului](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman)**: mișcări funcționale, variate constant, făcute intens.
 2. **[Cine e în formă?](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness)**: zece calități fizice, trei sisteme energetice și prima definiție măsurabilă a fitness-ului.

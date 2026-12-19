@@ -409,14 +409,14 @@ export default function FAQSection({ onBookSession }) {
                 {renderAnswer(faq)}
                 {faq.aParking && (
                   <img
-                    src="https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/c3e5ef236_new_map_how_to.png"
+                    src="/media/c3e5ef236_new_map_how_to.png"
                     alt={language === 'ro' ? 'Hartă traseu spre sală' : 'Map route to the gym'}
                     className="w-full rounded-xl border border-zinc-700 mt-3"
                   />
                 )}
                 {faq.aImage && (
                   <img
-                    src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/c02900e79_image.png"
+                    src="/media/c02900e79_image.png"
                     alt={language === 'ro' ? 'CrossFit - Fitness în 100 de cuvinte' : 'CrossFit - Fitness in 100 words'}
                     className="w-full rounded-xl border border-zinc-700 mt-3"
                   />
@@ -461,14 +461,14 @@ export default function FAQSection({ onBookSession }) {
                             {renderAnswer(faq)}
                             {faq.aParking && (
                               <img
-                                src="https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/c3e5ef236_new_map_how_to.png"
+                                src="/media/c3e5ef236_new_map_how_to.png"
                                 alt={language === 'ro' ? 'Hartă traseu spre sală' : 'Map route to the gym'}
                                 className="w-full rounded-xl border border-zinc-700 mt-3"
                               />
                             )}
                             {faq.aImage && (
                               <img
-                                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/c02900e79_image.png"
+                                src="/media/c02900e79_image.png"
                                 alt={language === 'ro' ? 'CrossFit - Fitness în 100 de cuvinte' : 'CrossFit - Fitness in 100 words'}
                                 className="w-full rounded-xl border border-zinc-700 mt-3"
                               />

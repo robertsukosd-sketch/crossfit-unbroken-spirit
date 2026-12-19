@@ -7,7 +7,7 @@
   "author": "CrossFit Unbroken Spirit",
   "language": "ro",
   "published_date": "2026-08-13",
-  "cover_image": "https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/5619eabad_fig-00-hero.png",
+  "cover_image": "/media/5619eabad_fig-00-hero.png",
   "faq": [
     { "question": "Ce este CrossFit?", "answer": "CrossFit este un program de forță și condiție fizică bazat pe mișcări funcționale, variate constant, executate la intensitate mare. Urmărește competența în zece calități fizice — rezistență cardio-respiratorie, anduranță, forță, flexibilitate, putere, viteză, coordonare, agilitate, echilibru și precizie — nu excelența într-una singură." },
     { "question": "CrossFit e potrivit pentru începători?", "answer": "Da. Metoda a fost testată atât pe sportivi olimpici, cât și pe persoane sedentare, supraponderale sau vârstnice. Se ajustează încărcătura și intensitatea, nu programul. Nu ai nevoie de experiență ca să începi." },
@@ -62,7 +62,7 @@ Nu întâmplător, exact acest tip de pregătire e cerut militarilor, polițișt
 
 ## Cele zece calități fizice
 
-![Radar cu cele zece calități fizice](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/0159bb9e4_fig-01-cele-10-calitati.png)
+![Radar cu cele zece calități fizice](/media/0159bb9e4_fig-01-cele-10-calitati.png)
 
 Ești cu adevărat în formă doar când le dezvolți pe toate zece:
 
@@ -82,7 +82,7 @@ Diferența se vede când apare neprevăzutul: o cursă pe scări, o mutare, un c
 
 ## Ce înseamnă „core" și de ce contează șoldul
 
-![De la trunchi spre extremități](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/0503aef9d_fig-09-core-extremitati.png)
+![De la trunchi spre extremități](/media/0503aef9d_fig-09-core-extremitati.png)
 
 CrossFit se numește „program de bază" (*core*) în două sensuri diferite, iar amândouă contează.
 
@@ -96,7 +96,7 @@ Aici stă una dintre cele mai puternice observații ale lui Glassman: **extensia
 
 ## Mișcări compuse, nu izolări
 
-![Mișcări compuse vs izolări](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/e683641ed_fig-02-compus-vs-izolat.png)
+![Mișcări compuse vs izolări](/media/e683641ed_fig-02-compus-vs-izolat.png)
 
 În sălile obișnuite, antrenamentul tipic înseamnă mișcări de izolare plus douăzeci-patruzeci de minute pe bicicletă sau bandă. Barele și greutatea propriului corp te obligă să coordonezi, să stabilizezi și să produci forță din pământ în sus.
 
@@ -112,7 +112,7 @@ Mișcările funcționale au două avantaje: sunt corecte mecanic, deci sigure, �
 
 ## Intensitate, nu durată
 
-![Intensitate vs durată](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/39d87beb9_fig-03-intensitate-vs-durata.png)
+![Intensitate vs durată](/media/39d87beb9_fig-03-intensitate-vs-durata.png)
 
 Un efort scurt și intens schimbă corpul mai mult decât orele întregi petrecute pe bandă la ritm constant.
 
@@ -124,7 +124,7 @@ Intensitatea e relativă: „greu și repede" înseamnă altceva pentru fiecare.
 
 ## Cele trei sisteme energetice
 
-![Cele trei sisteme energetice](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/b2c5c856e_fig-10-sisteme-energetice.png)
+![Cele trei sisteme energetice](/media/b2c5c856e_fig-10-sisteme-energetice.png)
 
 | Sistem | Durată | Tip |
 |---|---|---|
@@ -150,7 +150,7 @@ Sportivul de anduranță s-a antrenat cu mult peste pragul de la care mai exist�
 
 ## De la vârstnic la campion
 
-![Scalarea antrenamentului](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/2e66f2e9b_fig-04-scalare.png)
+![Scalarea antrenamentului](/media/2e66f2e9b_fig-04-scalare.png)
 
 Nevoile unui om obișnuit și ale unui campion olimpic diferă doar ca ordin de mărime, nu ca esență. **Se schimbă greutatea, nu exercițiul.**
 
@@ -170,13 +170,13 @@ Definiția CrossFit: **o persoană antrenată în forță, putere, echilibru, ag
 
 ## Fitness-ul și sănătatea, pe aceeași axă
 
-![Continuum sănătate–fitness](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/cab637d98_fig-05-continuum-sanatate.png)
+![Continuum sănătate–fitness](/media/cab637d98_fig-05-continuum-sanatate.png)
 
 Starea de boală, starea normală și forma bună sunt măsuri ale aceluiași lucru: sănătatea ta. Medicina se ocupă să te scoată din boală și să te aducă la „normal". Antrenamentul e singurul lucru care te duce de la normal spre capătul bun al axei.
 
 ### Corpul antrenat îmbătrânește mult mai bine
 
-![Forța raportată la vârstă](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/a3859fcaf_fig-06-forta-si-varsta.png)
+![Forța raportată la vârstă](/media/a3859fcaf_fig-06-forta-si-varsta.png)
 
 **Un om antrenat la 80 de ani poate fi mai puternic decât un sedentar la 25.**
 
@@ -186,7 +186,7 @@ Tocmai pierderea forței îi duce pe oameni în aziluri. Cei antrenați au oase 
 
 ## Ierarhia dezvoltării
 
-![Piramida ierarhiei](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/7546f70d6_fig-07-piramida.png)
+![Piramida ierarhiei](/media/7546f70d6_fig-07-piramida.png)
 
 Metoda CrossFit așază efortul într-o ierarhie cu cinci trepte:
 
@@ -234,7 +234,7 @@ Valoarea extraordinară a gimnasticii vine din faptul că folosește doar greuta
 
 ## Nutriția
 
-![Macronutrienți](https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/8c0d7a311_fig-08-macronutrienti.png)
+![Macronutrienți](/media/8c0d7a311_fig-08-macronutrienti.png)
 
 Prescripția e simplă:
 

@@ -41,19 +41,19 @@ export default function StartHereSection() {
       title: language === 'ro' ? 'CrossFit.com' : 'CrossFit.com',
       description: language === 'ro' ? 'Site-ul oficial al CrossFit' : 'Official CrossFit website',
       url: 'https://www.crossfit.com',
-      image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/d43e8e0de_image.png'
+      image: '/media/d43e8e0de_image.png'
     },
     {
       title: language === 'ro' ? 'CrossFit Games' : 'CrossFit Games',
       description: language === 'ro' ? 'Competiția globală de CrossFit' : 'CrossFit World Championship',
       url: 'https://games.crossfit.com',
-      image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/180621105_image.png'
+      image: '/media/180621105_image.png'
     },
     {
       title: language === 'ro' ? 'Jurnale și Publicații' : 'Journals & Publications',
       description: language === 'ro' ? 'Cercetări și articole științifice' : 'Scientific research and articles',
       url: 'https://journal.crossfit.com/',
-      image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/0b875ae07_image.png'
+      image: '/media/0b875ae07_image.png'
     }
   ], [language]);
 
@@ -153,7 +153,7 @@ export default function StartHereSection() {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="aspect-video bg-zinc-800 rounded-xl overflow-hidden border border-zinc-700">
                         <img 
-                          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/0c659a90e_image.png" 
+                          src="/media/0c659a90e_image.png" 
                           alt="Traditional gym vs CrossFit methodology comparison" 
                           loading="lazy"
                           decoding="async"
@@ -162,7 +162,7 @@ export default function StartHereSection() {
                       </div>
                       <div className="aspect-video bg-zinc-800 rounded-xl overflow-hidden border border-zinc-700">
                         <img 
-                          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/9238a1398_image.png" 
+                          src="/media/9238a1398_image.png" 
                           alt="Running vs CrossFit training comparison" 
                           loading="lazy"
                           decoding="async"
@@ -183,7 +183,7 @@ export default function StartHereSection() {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="aspect-video bg-zinc-800 rounded-xl overflow-hidden border border-zinc-700">
                         <img 
-                          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/268d0195a_image.png" 
+                          src="/media/268d0195a_image.png" 
                           alt="CrossFit workout movements comparison"
                           loading="lazy"
                           decoding="async"
@@ -192,7 +192,7 @@ export default function StartHereSection() {
                       </div>
                       <div className="aspect-video bg-zinc-800 rounded-xl overflow-hidden border border-zinc-700">
                         <img 
-                          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/9966cf2d9_image.png" 
+                          src="/media/9966cf2d9_image.png" 
                           alt="Running vs CrossFit training comparison" 
                           loading="lazy"
                           decoding="async"

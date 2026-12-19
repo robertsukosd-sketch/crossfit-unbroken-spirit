@@ -5,14 +5,14 @@ const MEMBER_PATHS = ['/competitor-programming', '/profil', '/program'];
 
 export const THEME_BACKGROUNDS = {
   dark: [
-    'https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9d6b4c986fa1070ccc10fa5f19602464_mobileNavy.jpg',
-    'https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/0c8fd7223732d9354d2184ef31d7f185_tabletNavy.jpg',
-    'https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/11593d33ae28fbc79acb6447081c7bdf_desktopNavy.jpg',
+    '/media/9d6b4c986fa1070ccc10fa5f19602464_mobileNavy.jpg',
+    '/media/0c8fd7223732d9354d2184ef31d7f185_tabletNavy.jpg',
+    '/media/11593d33ae28fbc79acb6447081c7bdf_desktopNavy.jpg',
   ],
   light: [
-    'https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/04e6d2f41513de2945e7104a12448c9e_mobileCream.jpg',
-    'https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/91f79d66cf787aa4601738ad3dafa14d_tabletCream.jpg',
-    'https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/57f58ac58a785341f304d7bfb5d16143_desktopCream.jpg',
+    '/media/04e6d2f41513de2945e7104a12448c9e_mobileCream.jpg',
+    '/media/91f79d66cf787aa4601738ad3dafa14d_tabletCream.jpg',
+    '/media/57f58ac58a785341f304d7bfb5d16143_desktopCream.jpg',
   ],
 };
 

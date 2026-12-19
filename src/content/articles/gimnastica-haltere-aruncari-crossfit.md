@@ -7,7 +7,7 @@
   "author": "CrossFit Unbroken Spirit",
   "language": "ro",
   "published_date": "2026-10-11",
-  "cover_image": "https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/17f4c1e76_p4-fig-00-hero.png",
+  "cover_image": "/media/17f4c1e76_p4-fig-00-hero.png",
   "faq": [
     {"question": "Ce înseamnă gimnastică în CrossFit?", "answer": "În CrossFit, gimnastica înseamnă orice activitate în care îți controlezi propriul corp: exercițiile cu greutatea corpului, cățăratul, yoga, dansul, nu doar gimnastica sportivă. Prin ea dezvolți forța brațelor și a trunchiului, flexibilitatea, coordonarea, echilibrul, agilitatea și precizia."},
     {"question": "Câte tracțiuni ar trebui să pot face?", "answer": "Greg Glassman propune trei obiective succesive: 20, apoi 25, apoi 30 de tracțiuni. Pentru flotări, obiectivele sunt 50, 75 și 100, iar pentru dips 20, 30, 40 și 50. Sunt obiective spre care tinzi, pas cu pas, nu condiții ca să începi."},
@@ -26,7 +26,7 @@
 
 # Gimnastică, haltere și aruncări: cele trei unelte pentru forță și control în CrossFit
 
-![Trei unelte pentru forță și control: gimnastică, haltere și aruncări în CrossFit](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/17f4c1e76_p4-fig-00-hero.png)
+![Trei unelte pentru forță și control: gimnastică, haltere și aruncări în CrossFit](/media/17f4c1e76_p4-fig-00-hero.png)
 
 **În CrossFit, forța și controlul se construiesc cu trei unelte: gimnastica, care te învață să-ți controlezi propriul corp; halterele, care îți dau forță, viteză și putere; și aruncările cu mingea medicinală, care adaugă încă un stimul pentru aceleași calități. Împreună cu condiția metabolică, ele formează antrenamentul.**
 
@@ -73,7 +73,7 @@ Acesta e al patrulea articol din seria despre bazele CrossFitului. Primele trei 
 <a id="formula"></a>
 ## Parte gimnast, parte halterofil, parte sprinter
 
-![Formula CrossFit: gimnastul, halterofilul și sprinterul](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/43c26f589_p4-fig-01-formula.png)
+![Formula CrossFit: gimnastul, halterofilul și sprinterul](/media/43c26f589_p4-fig-01-formula.png)
 
 Glassman descrie fitness-ul CrossFit printr-o formulă simplă: oameni care sunt, în egală măsură, **gimnaști, halterofili și sprinteri**. Sprinter în sens larg: cineva care poate da tot ce are, pe durate scurte, alergând, vâslind, pe bicicletă sau înotând.
 
@@ -114,7 +114,7 @@ Primul pas în gimnastică e reprezentat de exercițiile clasice: **tracțiunile
 
 Pentru fiecare exercițiu, Glassman propune mai multe obiective: atingi primul număr, apoi treci la următorul.
 
-![Obiectivele de gimnastică: de la primul obiectiv la obiectivul final](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/f3e676842_p4-fig-02-obiective-gimnastica.png)
+![Obiectivele de gimnastică: de la primul obiectiv la obiectivul final](/media/f3e676842_p4-fig-02-obiective-gimnastica.png)
 
 | Exercițiu | Obiectivele, în ordine |
 |---|---|
@@ -134,7 +134,7 @@ Pentru fiecare exercițiu, Glassman propune mai multe obiective: atingi primul n
 <a id="muscle-up"></a>
 ## Muscle-up: tracțiune plus dip
 
-![Muscle-up-ul în patru momente: atârnat, tracțiune, tranziție, sprijin](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9cceb45b1_p4-fig-03-muscle-up.png)
+![Muscle-up-ul în patru momente: atârnat, tracțiune, tranziție, sprijin](/media/9cceb45b1_p4-fig-03-muscle-up.png)
 
 *Muscle-up*-ul e mișcarea prin care treci din atârnat, sub inele, în sprijin deasupra lor, cu brațele întinse. E o **tracțiune legată de un *dip***. Partea grea e tranziția: momentul în care îți treci pieptul peste inele.
 
@@ -149,7 +149,7 @@ Pentru fiecare exercițiu, Glassman propune mai multe obiective: atingi primul n
 
 În timp ce îți construiești forța cu tracțiuni, flotări, *dip* și frânghie, statul în mâini îți dezvoltă mult **echilibrul și precizia**. Se învață în mai mulți pași, în ordinea asta:
 
-![Drumul spre statul în mâini, în șase pași](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/2a9bb8075_p4-fig-04-stat-in-maini.png)
+![Drumul spre statul în mâini, în șase pași](/media/2a9bb8075_p4-fig-04-stat-in-maini.png)
 
 1. **Stat în cap, la perete**, până te obișnuiești cu capul în jos.
 2. **Stat în mâini, la perete.** Te pui cu avânt din picioare.
@@ -167,7 +167,7 @@ Când stăpânești statul în mâini, urmează ***press to handstand***: urci �
 
 Există o întreagă familie de astfel de mișcări, care diferă prin trei lucruri: brațele, corpul (îndoit sau întins din șold) și picioarele. Prima variantă e la îndemâna oricărui gimnast începător. Ultima o reușesc doar gimnaștii de nivel național.
 
-![Cele cinci variante de press to handstand, de la cea mai ușoară la cea mai grea](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/a17983be2_p4-fig-05-press-to-handstand.png)
+![Cele cinci variante de press to handstand, de la cea mai ușoară la cea mai grea](/media/a17983be2_p4-fig-05-press-to-handstand.png)
 
 | Nr. | Brațe | Corp | Picioare |
 |---|---|---|---|
@@ -188,7 +188,7 @@ Exercițiile de trunchi din gimnastică nu seamănă cu nimic din ce vezi în al
 
 Baza o formează abdomenele clasice și **poziția L** (*L-sit*): stai sprijinit pe brațele întinse, cu mâinile pe o bancă, pe sol sau pe bare paralele. Trunchiul e drept, șoldurile la 90 de grade, iar picioarele sunt întinse în față.
 
-![Poziția L și obiectivele ei, din 30 în 30 de secunde, până la trei minute](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/f146e8669_p4-fig-06-l-sit.png)
+![Poziția L și obiectivele ei, din 30 în 30 de secunde, până la trei minute](/media/f146e8669_p4-fig-06-l-sit.png)
 
 **Ținta e să ții trei minute.** Ajungi acolo din 30 în 30 de secunde: 30, 60, 90, 120, 150 și 180 de secunde. Când ții trei minute, spune Glassman, tot ce făceai înainte pentru abdomen o să ți se pară floare la ureche.
 
@@ -232,7 +232,7 @@ Beneficiile nu se opresc aici. Ambele probe dezvoltă serios coordonarea, agilit
 <a id="patru-ridicari"></a>
 ## Cele patru ridicări pentru o viață
 
-![Cele patru ridicări de bază: îndreptări, clean, genuflexiuni și jerk](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/8ef78f598_p4-fig-07-patru-ridicari.png)
+![Cele patru ridicări de bază: îndreptări, clean, genuflexiuni și jerk](/media/8ef78f598_p4-fig-07-patru-ridicari.png)
 
 Probele olimpice se bazează pe patru mișcări mai simple:
 
@@ -258,7 +258,7 @@ Glassman mai face o observație practică: o mare parte din cel mai bun material
 
 Flexiile pentru biceps, ridicările laterale, extensiile și flexiile de picioare, fluturările și celelalte mișcări de culturism **n-au ce căuta într-un program serios de forță și condiție fizică.** Glassman le numește chiar mișcări aproape fără valoare și dă trei motive:
 
-![Izolările comparate cu cele patru ridicări de bază](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/24899dc4e_p4-fig-08-izolari-vs-ridicari.png)
+![Izolările comparate cu cele patru ridicări de bază](/media/24899dc4e_p4-fig-08-izolari-vs-ridicari.png)
 
 - **Corpul răspunde slab.** Răspunsul hormonal și nervos e mult mai mic decât la ridicările care solicită tot corpul.
 - **Nu le faci nicăieri în viața reală.** Nimic din ce faci zilnic nu seamănă cu o extensie de picioare la aparat.
@@ -310,7 +310,7 @@ Câteva repere din experiența lui:
 - **Perechi de gimnastică și haltere**, care împreună devin o provocare metabolică serioasă. De exemplu: 5 genuflexiuni cu bara pe spate, cu o greutate destul de mare, urmate imediat de tracțiuni, cât de multe poți. Repeți de 3–5 ori.
 - **Un singur circuit** cu cinci sau șase elemente, echilibrate între haltere, condiție metabolică și gimnastică, parcurs de trei ori fără pauză.
 
-![Un exemplu de antrenament: ridicare de bază, circuit de gimnastică, condiție metabolică](https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9b173111b_p4-fig-09-exemplu-antrenament.png)
+![Un exemplu de antrenament: ridicare de bază, circuit de gimnastică, condiție metabolică](/media/9b173111b_p4-fig-09-exemplu-antrenament.png)
 
 Glassman avertizează că niciun tipar nu e bătut în cuie: **magia stă în mișcări, nu în rutină.** Fii creativ.
 

@@ -207,7 +207,7 @@ const PARTNERS = [
   {
     id: 'sanopass',
     name: 'SanoPass FIT',
-    logo: 'https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/f9c38259e_image.png',
+    logo: '/media/f9c38259e_image.png',
     fallbackInitials: 'SP',
     fallbackColor: 'from-orange-600 to-orange-500',
     logoStyle: 'contain',
@@ -222,7 +222,7 @@ const PARTNERS = [
   {
     id: 'wellhub',
     name: '7Card by Wellhub',
-    logo: 'https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/ba1690e6f_image.png',
+    logo: '/media/ba1690e6f_image.png',
     fallbackInitials: '7C',
     fallbackColor: 'from-pink-500 to-rose-400',
     logoStyle: 'cover',
@@ -237,7 +237,7 @@ const PARTNERS = [
   {
     id: 'edenred',
     name: 'Edenred Benefit',
-    logo: 'https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/ffda322b0_image.png',
+    logo: '/media/ffda322b0_image.png',
     fallbackInitials: 'ER',
     fallbackColor: 'from-red-600 to-rose-500',
     logoStyle: 'contain',

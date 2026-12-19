@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Copy, MessageCircle, Plus, Check, Ticket, ChevronDown, ChevronUp } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { SITE_URL } from '@/components/config';
 
 function inviteUrl(token) {
-  return `${window.location.origin}/competitor-programming?invite=${token}`;
+  return `${SITE_URL}/competitor-programming?invite=${token}`;
 }
 
 function newInviteToken() {

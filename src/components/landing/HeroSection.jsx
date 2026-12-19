@@ -13,7 +13,7 @@ export default function HeroSection({ onOpenFreeClass }) {
     <section id="hero" className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
       {/* Background with overlay */}
       <img
-        src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/b2dc11465_CrossFit_US-058.jpg"
+        src="/media/b2dc11465_CrossFit_US-058.jpg"
         alt=""
         aria-hidden="true"
         fetchpriority="high"
@@ -26,7 +26,7 @@ export default function HeroSection({ onOpenFreeClass }) {
       {/* Logo overlay */}
       <div className="absolute inset-0 flex items-center justify-center opacity-20 hidden">
         <img 
-          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69948c0d6b8aa61f49f0a23d/6f20a4dfe_image.png"
+          src="/media/6f20a4dfe_image.png"
           alt="CrossFit Unbroken Spirit"
           width={500}
           height={500}
@@ -109,9 +109,9 @@ export default function HeroSection({ onOpenFreeClass }) {
               className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 shadow-2xl shadow-blue-500/20 backdrop-blur-md transition-transform duration-300 hover:scale-105 hover:shadow-blue-500/35"
             >
               {[
-                { name: 'SanoPass', logo: 'https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/f9c38259e_image.png' },
-                { name: '7Card by Wellhub', logo: 'https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/ba1690e6f_image.png' },
-                { name: 'Edenred Benefit', logo: 'https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/ffda322b0_image.png' },
+                { name: 'SanoPass', logo: '/media/f9c38259e_image.png' },
+                { name: '7Card by Wellhub', logo: '/media/ba1690e6f_image.png' },
+                { name: 'Edenred Benefit', logo: '/media/ffda322b0_image.png' },
               ].map((p) => (
                 <img
                   key={p.name}
