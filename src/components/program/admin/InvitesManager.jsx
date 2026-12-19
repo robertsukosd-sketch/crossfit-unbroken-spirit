@@ -3,7 +3,7 @@ import { Copy, MessageCircle, Plus, Ban, Check, Trash2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 function inviteUrl(token) {
-  return `${window.location.origin}/program?invite=${token}`;
+  return `${window.location.origin}/competitor-programming?invite=${token}`;
 }
 
 function newInviteToken() {

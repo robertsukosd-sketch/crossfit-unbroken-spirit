@@ -76,7 +76,7 @@ export default async function (req) {
         status: 'active',
       });
     }
-    const programUrl = `${origin}/program?invite=${invite.token}`;
+    const programUrl = `${origin}/competitor-programming?invite=${invite.token}`;
 
     const sendResult = await base44.asServiceRole.integrations.Core.SendEmail({
       to: email,

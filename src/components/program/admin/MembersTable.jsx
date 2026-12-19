@@ -88,7 +88,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
           status: 'active',
         });
       }
-      const url = `${window.location.origin}/program?invite=${invite.token}`;
+      const url = `${window.location.origin}/competitor-programming?invite=${invite.token}`;
       await navigator.clipboard.writeText(url);
       setCopiedId(request.id);
       setTimeout(() => setCopiedId(''), 1800);

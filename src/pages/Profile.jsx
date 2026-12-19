@@ -96,7 +96,7 @@ export default function Profile() {
         <MemberTopBar
           left={
             <Link
-              to="/program"
+              to="/competitor-programming"
               className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
             >
               <ArrowLeft className="h-4 w-4" />

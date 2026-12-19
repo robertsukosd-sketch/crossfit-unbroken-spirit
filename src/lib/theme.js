@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'cfus-theme-mode';
-const MEMBER_PATHS = ['/program', '/profil'];
+const MEMBER_PATHS = ['/competitor-programming', '/profil', '/program'];
 
 export const THEME_BACKGROUNDS = {
   dark: [

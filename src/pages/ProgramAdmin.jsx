@@ -88,7 +88,7 @@ export default function ProgramAdmin() {
         <div className="mx-auto flex max-w-5xl items-center justify-end px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
-              to="/program"
+              to="/competitor-programming"
               title="View as member"
               className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-xs font-bold text-sky-300 hover:border-blue-500"
             >

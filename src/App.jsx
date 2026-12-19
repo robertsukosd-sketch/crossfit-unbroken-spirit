@@ -4,7 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import EventsAdminPage from './pages/EventsAdmin';
 import About from './pages/About';
@@ -54,6 +54,11 @@ const EncodedHashRedirect = () => {
   return null;
 };
 
+const LegacyProgramRedirect = () => {
+  const location = useLocation();
+  return <Navigate to={`/competitor-programming${location.search || ''}`} replace />;
+};
+
 const LoginRedirect = ({ navigateToLogin }) => {
   useEffect(() => {
     navigateToLogin();
@@ -101,7 +106,8 @@ const AuthenticatedApp = () => {
       <Route path="/articole/:slug" element={<ArticleDetail />} />
       <Route path="/articles-admin-x7k2-art" element={<AdminRoute><ArticlesAdmin /></AdminRoute>} />
       <Route path="/antrenament-de-grup-bucuresti" element={<AntrenamentDeGrup />} />
-      <Route path="/program" element={<Program />} />
+      <Route path="/program" element={<LegacyProgramRedirect />} />
+      <Route path="/competitor-programming" element={<Program />} />
       <Route path="/profil" element={<Profile />} />
       <Route path="/rezultate" element={<Rezultate />} />
       <Route path="/program-admin-x7k2-9pqr" element={<AdminRoute><ProgramAdmin /></AdminRoute>} />

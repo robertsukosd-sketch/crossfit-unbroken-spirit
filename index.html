@@ -11,7 +11,7 @@
       (function () {
         try {
           var path = window.location.pathname || '';
-          var isMember = ['/program', '/profil'].some(function (p) {
+          var isMember = ['/competitor-programming', '/profil', '/program'].some(function (p) {
             return path.indexOf(p) === 0;
           });
           var light = isMember && localStorage.getItem('cfus-theme-mode') === 'light';
