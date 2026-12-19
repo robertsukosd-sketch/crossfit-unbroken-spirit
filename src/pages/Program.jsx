@@ -16,6 +16,7 @@ import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
+import MembershipRenewalPopup from '@/components/program/MembershipRenewalPopup';
 
 function StatusScreen({ icon: Icon, title, children, action }) {
   return (
@@ -353,6 +354,9 @@ export default function Program() {
         )}
       </div>
       {isAuthenticated && <MemberMobileNav />}
+      {isAuthenticated && !isAdmin && (
+        <MembershipRenewalPopup userId={user?.id} validUntil={state.access?.valid_until} />
+      )}
     </main>
     </ThemeShell>
   );

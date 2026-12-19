@@ -22,6 +22,7 @@ import AvatarEditor from '@/components/profile/AvatarEditor';
 import EditProfileDialog from '@/components/profile/EditProfileDialog';
 import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
+import MembershipRenewalPopup from '@/components/program/MembershipRenewalPopup';
 import CollapsibleCard from '@/components/profile/CollapsibleCard';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 import { membershipEnd } from '@/lib/membership';
@@ -293,6 +294,12 @@ export default function Profile() {
         )}
       </div>
       {isAuthenticated && <MemberMobileNav />}
+      {isAuthenticated && !isAdmin && (
+        <MembershipRenewalPopup
+          userId={user?.id}
+          validUntil={access?.approved_date ? membershipEnd(access) : ''}
+        />
+      )}
     </main>
     </ThemeShell>
   );
