@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pencil, Check, X, Ban, Trash2, Send, Link2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
+import { formatMembershipDate, membershipEnd } from '@/lib/membership';
 import TableActionButton from './TableActionButton';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -260,7 +260,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
               const approval = approvalsMap[(request.user_email || '').trim().toLowerCase()];
               const canSendCredentials = Boolean(approval?.temporary_password);
               const created = memberUser?.created_date;
-              const validity = addCalendarMonth(request.approved_date);
+              const validity = membershipEnd(request);
               return (
                 <tr key={request.id} className="border-t border-zinc-800 align-middle">
                   <td className="max-w-[150px] px-1.5 py-2.5 font-bold text-white">
@@ -308,9 +308,6 @@ export default function MembersTable({ requests, programs, onChanged }) {
                     )}
                   </td>
                   <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
-                    {formatMembershipDate(validity)}
-                  </td>
-                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
                     {editing ? (
                       <input
                         type="date"
@@ -318,11 +315,15 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         onChange={(e) =>
                           setDraft((prev) => ({ ...prev, next_payment_date: e.target.value }))
                         }
+                        aria-label="Valid until"
                         className="rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
                       />
                     ) : (
-                      formatMembershipDate(membershipEnd(request))
+                      formatMembershipDate(validity)
                     )}
+                  </td>
+                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
+                    {formatMembershipDate(editing ? draft.next_payment_date : validity)}
                   </td>
                   <td className="whitespace-nowrap px-1.5 py-2.5">
                     {memberUser ? (
