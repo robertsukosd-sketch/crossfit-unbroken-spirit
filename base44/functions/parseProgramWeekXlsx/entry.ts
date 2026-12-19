@@ -1,0 +1,261 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { unzipSync, strFromU8 } from 'npm:fflate@0.8.2';
+import { MAX_CONTENT_CHARS, decodeXml, extractLinks, isoFromParts } from '../../shared/programXlsx.ts';
+
+const MAX_SECTIONS = 80;
+const MAX_SHEETS = 16;
+const SKIP_SHEET = /^(instructiuni|informatii|info|ajutor)$/;
+
+function attr(tag, name) {
+  const match = tag.match(new RegExp(`${name}="([^"]*)"`));
+  return match ? match[1] : '';
+}
+
+function normText(value) {
+  return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function colLettersToIndex(letters) {
+  let n = 0;
+  for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+}
+
+function parseWorkbook(xml) {
+  const sheets = [];
+  const sheetRegex = /<sheet\b([^>]*)\/>/g;
+  let match;
+  while ((match = sheetRegex.exec(xml)) !== null) {
+    sheets.push({ name: decodeXml(attr(match[1], 'name')), rid: attr(match[1], 'r:id') });
+  }
+  return sheets;
+}
+
+function parseRels(xml) {
+  const map = {};
+  const relRegex = /<Relationship\b([^>]*)\/>/g;
+  let match;
+  while ((match = relRegex.exec(xml)) !== null) {
+    const id = attr(match[1], 'Id');
+    const target = attr(match[1], 'Target');
+    if (id && target) map[id] = target;
+  }
+  return map;
+}
+
+function parseSharedStrings(xml) {
+  const items = [];
+  const siRegex = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
+  let match;
+  while ((match = siRegex.exec(xml)) !== null) {
+    const inner = match[1].replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+    let text = '';
+    const tRegex = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+    let t;
+    while ((t = tRegex.exec(inner)) !== null) text += decodeXml(t[1]);
+    items.push(text.replace(/_x000D_/g, ''));
+  }
+  return items;
+}
+
+/** Reads only columns A and B of every row into a row-number -> {0,1} map. */
+function parseSheetCells(xml, shared) {
+  const rows = new Map();
+  const rowRegex = /<row\b([^>]*)>([\s\S]*?)<\/row>/g;
+  let rm;
+  let autoRow = 0;
+  while ((rm = rowRegex.exec(xml)) !== null) {
+    const rowNum = parseInt(attr(rm[1], 'r'), 10) || autoRow + 1;
+    autoRow = rowNum;
+    const row = rows.get(rowNum) || {};
+    const cellRegex = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+    let cm;
+    let autoCol = -1;
+    while ((cm = cellRegex.exec(rm[2])) !== null) {
+      const cellAttrs = cm[1] || '';
+      const ref = attr(cellAttrs, 'r');
+      let col = autoCol + 1;
+      const colMatch = ref.match(/^([A-Z]+)\d+$/);
+      if (colMatch) col = colLettersToIndex(colMatch[1]);
+      autoCol = col;
+      if (col > 1) continue;
+      const body = cm[2] || '';
+      const type = attr(cellAttrs, 't');
+      let text = '';
+      if (type === 's') {
+        const v = body.match(/<v\b[^>]*>([\s\S]*?)<\/v>/);
+        const idx = v ? parseInt(v[1], 10) : -1;
+        text = idx >= 0 && idx < shared.length ? shared[idx] : '';
+      } else if (type === 'inlineStr') {
+        const tRegex = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+        let t;
+        while ((t = tRegex.exec(body)) !== null) text += decodeXml(t[1]);
+      } else {
+        const v = body.match(/<v\b[^>]*>([\s\S]*?)<\/v>/);
+        text = v ? decodeXml(v[1]) : '';
+      }
+      row[col] = text.replace(/_x000D_/g, '');
+    }
+    rows.set(rowNum, row);
+  }
+  return rows;
+}
+
+function dateFromText(text) {
+  const value = String(text || '').trim();
+  if (!value) return '';
+  let match = value.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
+  if (match) return isoFromParts(match[3], match[2], match[1]);
+  match = value.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (match) return isoFromParts(match[1], match[2], match[3]);
+  if (/^\d{5}(\.\d+)?$/.test(value)) {
+    const serial = Math.round(Number(value));
+    if (serial > 20000 && serial < 80000) {
+      const dt = new Date(Date.UTC(1899, 11, 30) + serial * 86400000);
+      return isoFromParts(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    }
+  }
+  return '';
+}
+
+function buildDay(sheetName, cells) {
+  const rowNums = [...cells.keys()].sort((a, b) => a - b);
+  const hasContent = rowNums.some((num) => {
+    const row = cells.get(num) || {};
+    return String(row[0] || '').trim() || String(row[1] || '').trim();
+  });
+
+  let date = '';
+  let dateRow = 0;
+  for (const num of rowNums.filter((n) => n <= 6)) {
+    const row = cells.get(num) || {};
+    date = dateFromText(row[0]) || dateFromText(row[1]);
+    if (date) {
+      dateRow = num;
+      break;
+    }
+  }
+  if (!date) return { sheet: sheetName, date: '', sections: [], empty: !hasContent };
+
+  let headerRow = 0;
+  for (const num of rowNums) {
+    if (num <= dateRow) continue;
+    const row = cells.get(num) || {};
+    if (normText(row[0]).includes('sectiune') || normText(row[1]).includes('continut')) {
+      headerRow = num;
+      break;
+    }
+  }
+  const startRow = headerRow || dateRow;
+  const sections = [];
+  for (const num of rowNums) {
+    if (num <= startRow) continue;
+    if (sections.length >= MAX_SECTIONS) break;
+    const row = cells.get(num) || {};
+    const title = String(row[0] || '').replace(/\s+/g, ' ').trim();
+    const content = String(row[1] || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+    if (!title && !content) continue;
+    if (normText(title) === 'sectiune' || (!title && normText(content) === 'continut')) continue;
+    if (!title && sections.length) {
+      const prev = sections[sections.length - 1];
+      prev.content = `${prev.content}\n${content}`.trim().slice(0, MAX_CONTENT_CHARS);
+      continue;
+    }
+    if (!title) continue;
+    sections.push({ title, content: content.slice(0, MAX_CONTENT_CHARS) });
+  }
+
+  const result = sections
+    .map((section) => {
+      const { content, youtube_links } = extractLinks(section.content.split('\n'));
+      return { title: section.title, content, youtube_links };
+    })
+    .filter((section) => section.title || section.content || section.youtube_links.length);
+  return { sheet: sheetName, date, sections: result, empty: false };
+}
+
+export default async function (req) {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+
+    const body = await req.json().catch(() => ({}));
+    const fileUri = typeof body.file_uri === 'string' ? body.file_uri.trim() : '';
+    if (!fileUri || fileUri.length > 500) {
+      return Response.json({ error: 'file_uri is required' }, { status: 400 });
+    }
+
+    const signed = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
+      file_uri: fileUri,
+      expires_in: 120,
+    });
+    if (!signed?.signed_url) {
+      return Response.json({ error: 'Could not read uploaded file' }, { status: 400 });
+    }
+
+    const fileRes = await fetch(signed.signed_url, { signal: AbortSignal.timeout(15000) });
+    if (!fileRes.ok) {
+      return Response.json({ error: 'Could not download uploaded file' }, { status: 400 });
+    }
+    const buffer = await fileRes.arrayBuffer();
+    if (buffer.byteLength > 8 * 1024 * 1024) {
+      return Response.json({ error: 'Fișierul este prea mare (maxim 8 MB).' }, { status: 400 });
+    }
+
+    let zip;
+    try {
+      zip = unzipSync(new Uint8Array(buffer), {
+        filter: (file) =>
+          (file.name === 'xl/workbook.xml' ||
+            file.name === 'xl/_rels/workbook.xml.rels' ||
+            file.name === 'xl/sharedStrings.xml' ||
+            /^xl\/worksheets\/sheet\d+\.xml$/.test(file.name)) &&
+          file.originalSize <= 4 * 1024 * 1024,
+      });
+    } catch {
+      return Response.json({ error: 'Fișierul nu este un document Excel (.xlsx) valid' }, { status: 400 });
+    }
+    const workbookFile = zip['xl/workbook.xml'];
+    if (!workbookFile) {
+      return Response.json({ error: 'Fișierul nu este un document Excel (.xlsx) valid' }, { status: 400 });
+    }
+
+    const sheets = parseWorkbook(strFromU8(workbookFile)).slice(0, MAX_SHEETS);
+    const rels = parseRels(zip['xl/_rels/workbook.xml.rels'] ? strFromU8(zip['xl/_rels/workbook.xml.rels']) : '');
+    const shared = zip['xl/sharedStrings.xml'] ? parseSharedStrings(strFromU8(zip['xl/sharedStrings.xml'])) : [];
+
+    const days = [];
+    const warnings = [];
+    for (const sheet of sheets) {
+      if (SKIP_SHEET.test(normText(sheet.name))) continue;
+      const target = rels[sheet.rid] || '';
+      const path = target.startsWith('/') ? target.slice(1) : target.startsWith('xl/') ? target : `xl/${target}`;
+      const file = zip[path];
+      if (!file) {
+        warnings.push(`Foaia „${sheet.name}” nu a putut fi citită.`);
+        continue;
+      }
+      const day = buildDay(sheet.name, parseSheetCells(strFromU8(file), shared));
+      if (!day.date) {
+        if (!day.empty) {
+          warnings.push(`Foaia „${sheet.name}” nu are o dată în celula A1 (ex. 21.12.2026) și a fost ignorată.`);
+        }
+        continue;
+      }
+      if (!day.sections.length) continue;
+      const duplicate = days.find((existing) => existing.date === day.date);
+      if (duplicate) {
+        warnings.push(`Data ${day.date} apare pe mai multe foi; a fost păstrată foaia „${duplicate.sheet}”.`);
+        continue;
+      }
+      days.push({ sheet: day.sheet, date: day.date, sections: day.sections });
+    }
+
+    days.sort((a, b) => a.date.localeCompare(b.date));
+    return Response.json({ days, warnings });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+}

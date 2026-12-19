@@ -1,19 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { unzipSync, strFromU8 } from 'npm:fflate@0.8.2';
+import { decodeXml, extractLinks } from '../../shared/programXlsx.ts';
 
 const MAX_SECTIONS = 80;
-const MAX_CONTENT_CHARS = 12000;
-const YT_REGEX =
-  /https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^\s]*v=[^\s&]+[^\s]*|shorts\/[^\s]+|live\/[^\s]+|embed\/[^\s]+)|youtu\.be\/[^\s]+)/gi;
-
-function decodeXml(value) {
-  return value
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, '&');
-}
 
 const JARGON_ACRONYMS = new Set([
   'TTB', 'T2B', 'C2B', 'CJ', 'DB', 'KB', 'BB', 'DU', 'SU', 'HSPU', 'GHD', 'SDHP', 'SDLHP',
@@ -113,27 +102,6 @@ function buildSections(items) {
   }
 
   return { title, sections };
-}
-
-function extractLinks(lines) {
-  const urls = [];
-  const keptLines = [];
-  for (const line of lines) {
-    const found = line.match(YT_REGEX) || [];
-    for (const raw of found) {
-      const url = raw.replace(/[)\].,;]+$/, '');
-      if (!urls.includes(url)) urls.push(url);
-    }
-    const without = line.replace(YT_REGEX, '').replace(/\s{2,}/g, ' ').trim();
-    const stripped = without.replace(/^[-–•*]\s*$/, '').trim();
-    if (!stripped) continue;
-    if (/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)/i.test(stripped)) continue;
-    keptLines.push(without);
-  }
-  return {
-    content: keptLines.join('\n').slice(0, MAX_CONTENT_CHARS),
-    youtube_links: urls.map((url) => ({ url, label: '' })),
-  };
 }
 
 export default async function (req) {
