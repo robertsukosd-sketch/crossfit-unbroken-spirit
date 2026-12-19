@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { addDays, format, parseISO, startOfWeek } from 'date-fns';
 import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
@@ -48,11 +48,26 @@ export default function Program() {
     };
   }, []);
 
-  const loadMaxes = async () => {
+  const loadMaxes = useCallback(async () => {
     if (!user?.id) return;
     const records = await fetchMemberMaxRecords(user.id);
     setMaxes(maxValues(records));
-  };
+  }, [user?.id]);
+
+  // Keep weight suggestions current whenever the member returns to the page
+  // (for example after updating a max in another tab or on the profile page).
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) return;
+    const refresh = () => {
+      if (document.visibilityState === 'visible') loadMaxes().catch(() => {});
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [isAuthenticated, user?.id, loadMaxes]);
 
   useEffect(() => {
     if (isLoadingAuth) return;

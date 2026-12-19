@@ -50,7 +50,11 @@ const MOVEMENT_PATTERNS = [
   { key: 'snatch', regex: /\bsnatch(?:es)?\b/gi },
 ];
 
-const PCT_REGEX = /(\d{1,3}(?:[.,]\d+)?)(?:\s*[-–—]\s*(\d{1,3}(?:[.,]\d+)?))?\s*%/g;
+const PCT_REGEX =
+  /(\d{1,3}(?:[.,]\d+)?)(?:\s*(?:[-–—]|to)\s*(\d{1,3}(?:[.,]\d+)?))?\s*%/gi;
+
+// Percentages on dumbbell / kettlebell work are not derived from barbell maxes.
+const NON_BARBELL_REGEX = /\b(?:dbs?|dumbbells?|kettlebells?|kbs?)\b/i;
 
 function bestMatch(text) {
   if (!text) return null;
@@ -70,13 +74,15 @@ function bestMatch(text) {
   return best;
 }
 
-function findMovement(line, start, end, sectionTitle) {
+function findMovement(line, start, end, sectionTitle, previousLine) {
   const before = bestMatch(line.slice(0, start));
   if (before) return before.key;
   const after = bestMatch(line.slice(end));
   if (after) return after.key;
   const title = bestMatch(sectionTitle);
-  return title ? title.key : null;
+  if (title) return title.key;
+  const previous = bestMatch(previousLine);
+  return previous ? previous.key : null;
 }
 
 function formatValue(value, unit) {
@@ -108,16 +114,18 @@ export function annotatePercentages(content, sectionTitle, maxes) {
 
   const out = [];
   const lines = content.split('\n');
+  let previousLine = '';
 
   lines.forEach((line, lineIndex) => {
     if (lineIndex > 0) out.push({ text: '\n' });
+    const skipLine = NON_BARBELL_REGEX.test(line);
     let cursor = 0;
     PCT_REGEX.lastIndex = 0;
     let match;
-    while ((match = PCT_REGEX.exec(line)) !== null) {
+    while (!skipLine && (match = PCT_REGEX.exec(line)) !== null) {
       const start = match.index;
       const end = start + match[0].length;
-      const key = findMovement(line, start, end, sectionTitle);
+      const key = findMovement(line, start, end, sectionTitle, previousLine);
       const max = key ? maxes[key] : undefined;
       if (!key || !max) continue;
 
@@ -138,6 +146,7 @@ export function annotatePercentages(content, sectionTitle, maxes) {
       cursor = end;
     }
     out.push({ text: line.slice(cursor) });
+    if (line.trim()) previousLine = line;
   });
 
   return out;
