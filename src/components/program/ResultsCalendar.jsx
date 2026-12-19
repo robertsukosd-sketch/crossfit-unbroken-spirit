@@ -23,6 +23,8 @@ export default function ResultsCalendar({
   dates,
   selectedDate,
   onSelect,
+  minDate,
+  maxDate,
   title = 'Calendar rezultate',
   hint = 'Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu rezultate.',
 }) {
@@ -31,24 +33,22 @@ export default function ResultsCalendar({
   const dateSet = useMemo(() => new Set((dates || []).filter(Boolean)), [dates]);
 
   const weeks = useMemo(() => {
-    const offsets = (dates || [])
-      .filter(Boolean)
-      .map((value) =>
-        differenceInCalendarWeeks(
-          startOfWeek(parseISO(value), { weekStartsOn: 1 }),
-          currentWeekStart,
-          { weekStartsOn: 1 }
-        )
+    const offsetOf = (value) =>
+      differenceInCalendarWeeks(
+        startOfWeek(parseISO(value), { weekStartsOn: 1 }),
+        currentWeekStart,
+        { weekStartsOn: 1 }
       );
-    const minOffset = Math.min(0, ...offsets);
-    const maxOffset = Math.max(0, ...offsets);
+    const offsets = (dates || []).filter(Boolean).map(offsetOf);
+    const minOffset = minDate ? offsetOf(minDate) : Math.min(0, ...offsets);
+    const maxOffset = maxDate ? Math.max(offsetOf(maxDate), 0) : Math.max(0, ...offsets);
     const list = [];
     for (let offset = minOffset; offset <= maxOffset; offset += 1) {
       const start = addDays(currentWeekStart, offset * 7);
       list.push({ offset, start, end: addDays(start, 6) });
     }
     return list;
-  }, [dates, currentWeekStart]);
+  }, [dates, currentWeekStart, minDate, maxDate]);
 
   const currentIndex = Math.max(0, weeks.findIndex((w) => w.offset === 0));
   const selectedIndex = useMemo(() => {
@@ -148,7 +148,8 @@ export default function ResultsCalendar({
             {Array.from({ length: 7 }, (_, dayIndex) => addDays(week.start, dayIndex)).map(
               (date, dayIndex) => {
                 const key = toISO(date);
-                const hasDay = dateSet.has(key);
+                const isBeforeStart = Boolean(minDate && key < minDate);
+                const hasDay = dateSet.has(key) && !isBeforeStart;
                 const selected = key === selectedDate;
                 const isToday = isSameDay(date, today);
                 return (
@@ -156,12 +157,15 @@ export default function ResultsCalendar({
                     key={key}
                     type="button"
                     onClick={() => onSelect(key)}
+                    disabled={isBeforeStart}
                     className={`relative rounded-lg border px-1 py-1.5 text-center transition ${
-                      selected
-                        ? 'border-sky-300 bg-sky-500 text-white'
-                        : hasDay
-                          ? 'border-sky-400 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40'
-                          : 'border-zinc-700 bg-zinc-800/60 text-gray-200 hover:border-zinc-500 hover:bg-zinc-800'
+                      isBeforeStart
+                        ? 'cursor-not-allowed border-zinc-800 bg-zinc-900/60 text-gray-600'
+                        : selected
+                          ? 'border-sky-300 bg-sky-500 text-white'
+                          : hasDay
+                            ? 'border-sky-400 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40'
+                            : 'border-zinc-700 bg-zinc-800/60 text-gray-200 hover:border-zinc-500 hover:bg-zinc-800'
                     }`}
                   >
                     <span className="block text-[10px] font-bold uppercase tracking-wide opacity-80">

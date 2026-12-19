@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { addDays, format, parseISO, startOfWeek } from 'date-fns';
 import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
@@ -92,10 +93,21 @@ export default function Program() {
     };
   }, [isAuthenticated, isLoadingAuth, inviteToken]);
 
+  const memberSince = state.access?.member_since || null;
+  const endOfNextWeek = useMemo(
+    () => format(addDays(startOfWeek(parseISO(todayISO()), { weekStartsOn: 1 }), 13), 'yyyy-MM-dd'),
+    []
+  );
   const days = state.access?.days || [];
   const sortedDays = useMemo(
-    () => [...days].sort((a, b) => String(a.date).localeCompare(String(b.date))),
-    [days]
+    () =>
+      [...days]
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+        .filter((day) => {
+          if (!memberSince) return true;
+          return day.date >= memberSince && day.date <= endOfNextWeek;
+        }),
+    [days, memberSince, endOfNextWeek]
   );
 
   useEffect(() => {
@@ -263,6 +275,8 @@ export default function Program() {
                     dates={sortedDays.map((day) => day.date)}
                     selectedDate={selectedDate}
                     onSelect={setSelectedDate}
+                    minDate={memberSince || undefined}
+                    maxDate={memberSince ? endOfNextWeek : undefined}
                     title="Calendar program"
                     hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu program publicat."
                   />

@@ -42,10 +42,13 @@ export default async function (req) {
       { sort: 'date', limit: 400 }
     );
 
+    const memberSince = String(access.approved_date || access.created_date || '').slice(0, 10);
+
     return Response.json({
       status: 'approved',
       program,
       days: daysPage.items || [],
+      member_since: memberSince || null,
     });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });

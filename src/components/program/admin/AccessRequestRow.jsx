@@ -40,7 +40,11 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
       setError('Alege un program mai întâi.');
       return;
     }
-    update({ status: 'approved', program_id: programId });
+    update({
+      status: 'approved',
+      program_id: programId,
+      approved_date: new Date().toISOString().slice(0, 10),
+    });
   };
 
   const changeProgram = async (value) => {

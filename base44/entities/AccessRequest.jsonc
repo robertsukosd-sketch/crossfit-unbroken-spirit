@@ -35,6 +35,11 @@
     "invite_label": {
       "type": "string",
       "description": "Label of the invite link used"
+    },
+    "approved_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when program access was approved (membership start)"
     }
   },
   "required": [

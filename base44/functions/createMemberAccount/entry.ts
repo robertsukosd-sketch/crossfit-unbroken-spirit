@@ -84,6 +84,7 @@ export default async function (req) {
       user_name: fullName || email,
       status: 'approved',
       invite_label: 'Cont creat de administrator',
+      approved_date: new Date().toISOString().slice(0, 10),
       ...(programId ? { program_id: programId } : {}),
     };
     const existingRequests = toItems(
