@@ -22,6 +22,7 @@ import ThemeToggle from '@/components/profile/ThemeToggle';
 import AvatarEditor from '@/components/profile/AvatarEditor';
 import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
+import CollapsibleCard from '@/components/profile/CollapsibleCard';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -190,20 +191,20 @@ export default function Profile() {
             <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
               Securitate
             </p>
-            <section className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5">
-              <div className="flex items-center gap-3">
+            <CollapsibleCard
+              icon={
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-sky-400">
                   <KeyRound className="h-5 w-5" />
                 </div>
-                <div>
-                  <h2 className="text-base font-black text-white">Schimbă parola</h2>
-                  <p className="text-xs text-gray-400">
-                    Introdu parola actuală și alege una nouă, de minimum 8 caractere.
-                  </p>
-                </div>
-              </div>
+              }
+              title="Schimbă parola"
+              subtitle="Introdu parola actuală și alege una nouă, de minimum 8 caractere."
+              titleClassName="text-base font-black text-white"
+              subtitleClassName="text-xs text-gray-400"
+              className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5"
+            >
               <ChangePasswordForm variant="mobile" />
-            </section>
+            </CollapsibleCard>
 
             <div className="-mx-1">
               <MaxesSection user={user} />
@@ -268,18 +269,14 @@ export default function Profile() {
               </dl>
             </section>
 
-            <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
-                <div>
-                  <h2 className="text-xl font-black sm:text-2xl">Schimbă parola</h2>
-                  <p className="mt-1 text-sm text-gray-400">
-                    Introdu parola actuală și alege una nouă, de minimum 8 caractere.
-                  </p>
-                </div>
-              </div>
+            <CollapsibleCard
+              icon={<KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />}
+              title="Schimbă parola"
+              subtitle="Introdu parola actuală și alege una nouă, de minimum 8 caractere."
+              className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6"
+            >
               <ChangePasswordForm />
-            </section>
+            </CollapsibleCard>
 
             <MaxesSection user={user} />
           </div>
