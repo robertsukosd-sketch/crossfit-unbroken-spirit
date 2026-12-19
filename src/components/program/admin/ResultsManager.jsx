@@ -11,6 +11,7 @@ export default function ResultsManager() {
   const [selectedDate, setSelectedDate] = useState(todayISO());
   const [results, setResults] = useState([]);
   const [members, setMembers] = useState([]);
+  const [programs, setPrograms] = useState([]);
   const [sections, setSections] = useState([]);
   const [expandedKey, setExpandedKey] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -21,16 +22,21 @@ export default function ResultsManager() {
     let active = true;
     (async () => {
       try {
-        const [dateRes, reqRes] = await Promise.all([
+        const [dateRes, reqRes, progRes] = await Promise.all([
           base44.entities.ProgramResult.list({ distinct: 'date' }),
           base44.entities.AccessRequest.filter({ status: 'approved' }, { limit: 500 }),
+          base44.entities.TrainingProgram.list({ limit: 200 }),
         ]);
         if (!active) return;
+        const programList = toItems(progRes);
+        setPrograms(programList);
+        const programName = (id) => programList.find((p) => p.id === id)?.name || '';
         setDates(toItems(dateRes).filter(Boolean));
         setMembers(
           toItems(reqRes).map((r) => ({
             id: r.user_id,
             name: r.user_name || r.user_email || '—',
+            program: programName(r.program_id),
           }))
         );
       } catch (e) {
@@ -98,14 +104,19 @@ export default function ResultsManager() {
 
   const rows = useMemo(() => {
     const map = new Map();
-    members.forEach((m) => map.set(m.id, { id: m.id, name: m.name }));
+    members.forEach((m) => map.set(m.id, { id: m.id, name: m.name, program: m.program }));
+    const programName = (id) => programs.find((p) => p.id === id)?.name || '';
     results.forEach((r) => {
       if (!map.has(r.user_id)) {
-        map.set(r.user_id, { id: r.user_id, name: r.user_name || '—' });
+        map.set(r.user_id, {
+          id: r.user_id,
+          name: r.user_name || '—',
+          program: programName(r.program_id),
+        });
       }
     });
     return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'ro'));
-  }, [members, results]);
+  }, [members, programs, results]);
 
   const resultFor = (userId, sectionIndex) =>
     results.find((r) => r.user_id === userId && r.section_index === sectionIndex)?.result || '';
@@ -168,7 +179,12 @@ export default function ResultsManager() {
               )}
               {rows.map((row) => (
                 <tr key={row.id} className="border-t border-zinc-800 align-top">
-                  <td className="px-3 py-3 font-bold text-white">{row.name}</td>
+                  <td className="px-3 py-3">
+                    <p className="font-bold text-white">{row.name}</p>
+                    {row.program && (
+                      <p className="mt-0.5 text-xs font-medium text-gray-400">{row.program}</p>
+                    )}
+                  </td>
                   <td className="px-3 py-3">
                     {sections.length === 0 ? (
                       <span className="text-gray-500">—</span>
