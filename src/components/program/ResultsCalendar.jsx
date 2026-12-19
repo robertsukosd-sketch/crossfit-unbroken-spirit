@@ -105,6 +105,29 @@ export default function ResultsCalendar({
 
   const activeWeek = weeks[weekIndex] || weeks[initialIndex];
 
+  const arrows = (
+    <>
+      <button
+        type="button"
+        onClick={() => goToWeek(weekIndex - 1)}
+        disabled={weekIndex <= 0}
+        aria-label="Previous week"
+        className="rounded-full border border-zinc-700 p-1 text-gray-100 transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-30 disabled:hover:border-zinc-700 disabled:hover:text-gray-100"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => goToWeek(weekIndex + 1)}
+        disabled={weekIndex >= weeks.length - 1}
+        aria-label="Next week"
+        className="rounded-full border border-zinc-700 p-1 text-gray-100 transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-30 disabled:hover:border-zinc-700 disabled:hover:text-gray-100"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </>
+  );
+
   return (
     <div className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3 sm:p-4">
       <div className="flex items-center gap-2">
@@ -133,26 +156,7 @@ export default function ResultsCalendar({
               )}`
             : ''}
         </span>
-        <div className="flex flex-shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => goToWeek(weekIndex - 1)}
-            disabled={weekIndex <= 0}
-            aria-label="Previous week"
-            className="rounded-full border border-zinc-700 p-1 text-gray-100 transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-30 disabled:hover:border-zinc-700 disabled:hover:text-gray-100"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => goToWeek(weekIndex + 1)}
-            disabled={weekIndex >= weeks.length - 1}
-            aria-label="Next week"
-            className="rounded-full border border-zinc-700 p-1 text-gray-100 transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-30 disabled:hover:border-zinc-700 disabled:hover:text-gray-100"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+        <div className="hidden flex-shrink-0 items-center gap-2 sm:flex">{arrows}</div>
       </div>
 
       <div
@@ -215,6 +219,7 @@ export default function ResultsCalendar({
         ))}
       </div>
       <p className="mt-1 text-[10px] text-gray-500">{hint}</p>
+      <div className="mt-2 flex items-center justify-end gap-2 sm:hidden">{arrows}</div>
 
       {monthPicker && (
         <Dialog open={monthOpen} onOpenChange={setMonthOpen}>
