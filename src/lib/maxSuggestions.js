@@ -110,8 +110,11 @@ function formatValue(value, unit) {
 
 function unitSuffix(unit) {
   if (unit === 'kg') return ' kg';
+  if (unit === 'lb') return ' lb';
   if (unit === 'reps') return ' reps';
   if (unit === 'cal') return ' cal';
+  if (unit === 'rounds') return ' rounds';
+  if (unit === 'pts') return ' pts';
   return '';
 }
 
