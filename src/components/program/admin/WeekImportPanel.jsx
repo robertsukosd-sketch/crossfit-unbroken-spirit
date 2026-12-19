@@ -1,14 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarRange, Upload } from 'lucide-react';
 import { startOfWeek, addDays, format } from 'date-fns';
+import { ro } from 'date-fns/locale';
 import { base44 } from '@/api/base44Client';
 import { formatProgramDate } from '@/lib/programUtils';
 import { syncResultsAfterSectionsChange } from '@/lib/programResultsSync';
 
-const WEEK_OPTIONS = [
-  { id: 'current', label: 'Săptămâna curentă' },
-  { id: 'next', label: 'Săptămâna viitoare' },
-];
+function weekLabel(monday) {
+  const sunday = addDays(monday, 6);
+  const range =
+    monday.getMonth() === sunday.getMonth()
+      ? `${format(monday, 'd')}-${format(sunday, 'd')}`
+      : `${format(monday, 'd MMM', { locale: ro })} – ${format(sunday, 'd MMM', { locale: ro })}`;
+  return `Săptămâna ${range}`;
+}
 
 function errorText(error, fallback) {
   const status = error?.response?.status ?? error?.status;
@@ -27,10 +32,15 @@ export default function WeekImportPanel({ programId, days, onImported }) {
   const [fileName, setFileName] = useState('');
   const [done, setDone] = useState('');
 
-  const monday = useMemo(() => {
-    const base = startOfWeek(new Date(), { weekStartsOn: 1 });
-    return weekChoice === 'next' ? addDays(base, 7) : base;
-  }, [weekChoice]);
+  const currentMonday = useMemo(() => startOfWeek(new Date(), { weekStartsOn: 1 }), []);
+  const weekOptions = useMemo(
+    () => [
+      { id: 'current', label: weekLabel(currentMonday) },
+      { id: 'next', label: weekLabel(addDays(currentMonday, 7)) },
+    ],
+    [currentMonday]
+  );
+  const monday = weekChoice === 'next' ? addDays(currentMonday, 7) : currentMonday;
 
   const dateForDay = (day) =>
     day.weekday !== null && day.weekday !== undefined
@@ -111,7 +121,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {WEEK_OPTIONS.map((option) => {
+        {weekOptions.map((option) => {
           const active = weekChoice === option.id;
           return (
             <button
