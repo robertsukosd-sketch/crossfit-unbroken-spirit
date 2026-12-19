@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pencil, Check, X, Ban, Trash2, Send, Link2 } from 'lucide-react';
+import { Pencil, Check, X, Ban, Trash2, Send, Link2, Euro } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { formatMembershipDate, membershipEnd } from '@/lib/membership';
+import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
 import TableActionButton from './TableActionButton';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -176,6 +176,15 @@ export default function MembersTable({ requests, programs, onChanged }) {
       next_payment_date: draft.next_payment_date,
     });
     if (ok) setEditingId('');
+  };
+
+  const extendMonth = async (request) => {
+    const next = addCalendarMonth(membershipEnd(request));
+    if (!next) {
+      setError('Could not extend the membership.');
+      return;
+    }
+    await update(request.id, { next_payment_date: next });
   };
 
   const revoke = async (request) => {
@@ -396,6 +405,14 @@ export default function MembersTable({ requests, programs, onChanged }) {
                             disabled={busyId === request.id}
                           >
                             <Pencil className="h-3.5 w-3.5" />
+                          </TableActionButton>
+                          <TableActionButton
+                            label="Extend 1 month"
+                            tone="success"
+                            onClick={() => extendMonth(request)}
+                            disabled={busyId === request.id}
+                          >
+                            <Euro className="h-3.5 w-3.5" />
                           </TableActionButton>
                           <TableActionButton
                             label="Revoke access"
