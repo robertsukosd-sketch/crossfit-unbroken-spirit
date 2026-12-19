@@ -37,13 +37,17 @@ export default function ResultsCalendar({
   const dateSet = useMemo(() => new Set((dates || []).filter(Boolean)), [dates]);
 
   const weeks = useMemo(() => {
-    const offsetOf = (value) =>
-      differenceInCalendarWeeks(
-        startOfWeek(parseISO(value), { weekStartsOn: 1 }),
+    const offsetOf = (value) => {
+      const parsed = parseISO(value);
+      if (!value || Number.isNaN(parsed.getTime())) return null;
+      return differenceInCalendarWeeks(
+        startOfWeek(parsed, { weekStartsOn: 1 }),
         currentWeekStart,
         { weekStartsOn: 1 }
       );
-    const offsets = (dates || []).filter(Boolean).map(offsetOf);
+    };
+    // The selected day's week is always reachable, even when it has no program yet.
+    const offsets = [...(dates || []), selectedDate].filter(Boolean).map(offsetOf).filter((n) => n !== null);
     const minOffset = minDate ? offsetOf(minDate) : Math.min(0, ...offsets);
     const maxOffset = maxDate ? Math.max(offsetOf(maxDate), 0) : Math.max(0, ...offsets);
     const list = [];
@@ -52,7 +56,7 @@ export default function ResultsCalendar({
       list.push({ offset, start, end: addDays(start, 6) });
     }
     return list;
-  }, [dates, currentWeekStart, minDate, maxDate]);
+  }, [dates, selectedDate, currentWeekStart, minDate, maxDate]);
 
   const currentIndex = Math.max(0, weeks.findIndex((w) => w.offset === 0));
   const selectedWeekIndex = useMemo(() => {
