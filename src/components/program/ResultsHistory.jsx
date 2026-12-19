@@ -54,7 +54,10 @@ export default function ResultsHistory() {
   );
 
   return (
-    <section className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
+    <section
+      id="istoric-rezultate"
+      className="mt-10 scroll-mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6"
+    >
       <div className="flex items-start gap-3">
         <History className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
         <div>

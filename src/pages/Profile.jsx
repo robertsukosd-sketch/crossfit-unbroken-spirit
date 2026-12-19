@@ -21,6 +21,7 @@ import MobileAccountCard from '@/components/profile/MobileAccountCard';
 import ThemeToggle from '@/components/profile/ThemeToggle';
 import AvatarEditor from '@/components/profile/AvatarEditor';
 import ThemeShell from '@/components/program/ThemeShell';
+import MemberMobileNav from '@/components/program/MemberMobileNav';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -101,31 +102,12 @@ export default function Profile() {
             <span className="text-base font-bold text-white">Profil</span>
             <div className="ml-auto flex items-center gap-1">
               <ThemeToggle />
-              {isAdmin && (
-                <Link
-                  to={ADMIN_PATH}
-                  aria-label="Administrare"
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-gray-300 active:bg-zinc-800"
-                >
-                  <Settings className="h-5 w-5" />
-                </Link>
-              )}
-              {isAuthenticated && (
-                <button
-                  type="button"
-                  onClick={() => base44.auth.logout(window.location.href)}
-                  aria-label="Deconectare"
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-red-300 active:bg-zinc-800"
-                >
-                  <LogOut className="h-5 w-5" />
-                </button>
-              )}
             </div>
           </div>
         </div>
       )}
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-16 pt-5 sm:px-6 lg:py-12">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-28 pt-5 sm:px-6 lg:py-12">
         {/* Desktop header */}
         {isDesktop && (
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -303,6 +285,7 @@ export default function Profile() {
           </div>
         )}
       </div>
+      {isAuthenticated && <MemberMobileNav />}
     </main>
     </ThemeShell>
   );

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { addDays, format, parseISO, startOfWeek } from 'date-fns';
 import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -14,6 +14,7 @@ import { addCalendarMonth, formatMembershipDate } from '@/lib/membership';
 import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 import ThemeShell from '@/components/program/ThemeShell';
+import MemberMobileNav from '@/components/program/MemberMobileNav';
 
 function StatusScreen({ icon: Icon, title, children, action }) {
   return (
@@ -28,6 +29,7 @@ function StatusScreen({ icon: Icon, title, children, action }) {
 
 export default function Program() {
   const { user, isAuthenticated, isLoadingAuth } = useAuth();
+  const location = useLocation();
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
   const [selectedDate, setSelectedDate] = useState(null);
   const [maxes, setMaxes] = useState({});
@@ -153,6 +155,12 @@ export default function Program() {
     });
   }, [sortedDays]);
 
+  useEffect(() => {
+    if (location.hash !== '#rezultate') return;
+    const el = document.getElementById('istoric-rezultate');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [location.hash, state.loading]);
+
   const selectedDay = sortedDays.find((day) => day.date === selectedDate) || null;
   const status = state.access?.status;
   const mustChangePassword = isAuthenticated && !!user?.must_change_password;
@@ -161,7 +169,7 @@ export default function Program() {
     <ThemeShell>
     <main className="min-h-screen">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="relative z-10 mx-auto max-w-4xl px-3 py-6 sm:px-4 sm:py-8 lg:px-6 lg:py-12">
+      <div className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-4 sm:pt-8 lg:px-6 lg:py-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300">
             <ArrowLeft className="h-4 w-4" />
@@ -171,7 +179,7 @@ export default function Program() {
             {isAuthenticated && (
               <Link
                 to="/profil"
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
               >
                 <UserRound className="h-3.5 w-3.5" />
                 Profil
@@ -180,7 +188,7 @@ export default function Program() {
             {isAdmin && (
               <Link
                 to={ADMIN_PATH}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+                className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
               >
                 <Settings className="h-3.5 w-3.5" />
                 Administrare
@@ -190,7 +198,7 @@ export default function Program() {
               <button
                 type="button"
                 onClick={() => base44.auth.logout(window.location.href)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300"
+                className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300 lg:inline-flex"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Deconectare
@@ -340,6 +348,7 @@ export default function Program() {
           </>
         )}
       </div>
+      {isAuthenticated && <MemberMobileNav />}
     </main>
     </ThemeShell>
   );
