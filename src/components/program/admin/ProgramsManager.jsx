@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Power, Pencil, Star } from 'lucide-react';
+import { Plus, Trash2, Power, Pencil, Star, Layers, ChevronDown, ChevronUp } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import TableActionButton from './TableActionButton';
 
 export default function ProgramsManager({ programs, onChanged, defaultProgramId = '', onSetDefault }) {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [busy, setBusy] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const [error, setError] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState('');
@@ -97,8 +99,26 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <h3 className="text-lg font-black">Add program</h3>
+      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
+        <button
+          type="button"
+          onClick={() => setAddOpen((v) => !v)}
+          aria-expanded={addOpen}
+          className="flex w-full items-start gap-3 text-left"
+        >
+          <Layers className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-lg font-black">Add program</h3>
+            <p className="mt-1 text-sm text-gray-400">
+              Create a training program and assign it to members.
+            </p>
+          </div>
+          <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
+            {addOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </span>
+        </button>
+        {addOpen && (
+        <>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <input
             value={name}
@@ -122,62 +142,95 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
           <Plus className="h-4 w-4" />
           {busy ? 'Saving...' : 'Add program'}
         </button>
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
-      </div>
-
-      <div className="space-y-3">
-        {programs.length === 0 && (
-          <p className="text-sm text-gray-400">No programs yet. Create the first one above.</p>
+        </>
         )}
-        {programs.map((program) => (
-          <div
-            key={program.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4"
-          >
-            {editingId === program.id ? (
-              <>
-                <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-                  <input
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    placeholder="Program name"
-                    className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
-                  />
-                  <input
-                    value={editDescription}
-                    onChange={(e) => setEditDescription(e.target.value)}
-                    placeholder="Short description (optional)"
-                    className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
-                  />
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => saveEdit(program)}
-                    disabled={savingEdit}
-                    className="rounded-full bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
-                  >
-                    {savingEdit ? 'Saving...' : 'Save'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={cancelEdit}
-                    className="rounded-full border border-zinc-700 px-4 py-1.5 text-xs font-bold text-gray-200 hover:border-zinc-500"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div>
-                  <p className="font-bold text-white">{program.name}</p>
-                  {program.description && (
-                    <p className="text-sm text-gray-400">{program.description}</p>
-                  )}
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+      </section>
+
+      <div className="overflow-x-auto rounded-2xl border border-zinc-800">
+        <table className="w-full min-w-[640px] border-collapse text-xs">
+          <thead>
+            <tr className="bg-zinc-900/80 text-left">
+              {['Program', 'Status', 'Default', 'Actions'].map((label) => (
+                <th
+                  key={label}
+                  className={`whitespace-nowrap px-2 py-2 text-[11px] font-bold uppercase tracking-wide text-sky-300 ${
+                    label === 'Actions' ? 'text-right' : ''
+                  }`}
+                >
+                  {label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {programs.length === 0 && (
+              <tr>
+                <td colSpan={4} className="px-2 py-4 text-sm text-gray-400">
+                  No programs yet. Create the first one above.
+                </td>
+              </tr>
+            )}
+            {programs.map((program) => {
+              const isDefault = defaultProgramId === program.id;
+              if (editingId === program.id) {
+                return (
+                  <tr key={program.id} className="border-t border-zinc-800">
+                    <td colSpan={4} className="px-2 py-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          value={editName}
+                          onChange={(e) => setEditName(e.target.value)}
+                          placeholder="Program name"
+                          className="min-w-[140px] flex-1 rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                        />
+                        <input
+                          value={editDescription}
+                          onChange={(e) => setEditDescription(e.target.value)}
+                          placeholder="Short description (optional)"
+                          className="min-w-[140px] flex-1 rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => saveEdit(program)}
+                          disabled={savingEdit}
+                          className="rounded-full bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-500 disabled:opacity-50"
+                        >
+                          {savingEdit ? 'Saving...' : 'Save'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={cancelEdit}
+                          className="rounded-full border border-zinc-700 px-3 py-1.5 text-[11px] font-bold text-gray-200 hover:border-zinc-500"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              }
+              return (
+                <tr key={program.id} className="border-t border-zinc-800 align-middle">
+                  <td className="max-w-[220px] px-2 py-2.5">
                     <span
-                      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-bold ${
+                      className="block truncate font-bold text-white"
+                      title={program.name || ''}
+                    >
+                      {program.name}
+                    </span>
+                    {program.description && (
+                      <span
+                        className="block truncate text-[11px] text-gray-400"
+                        title={program.description}
+                      >
+                        {program.description}
+                      </span>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap px-2 py-2.5">
+                    <span
+                      className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-bold ${
                         program.is_active
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : 'bg-zinc-700 text-zinc-300'
@@ -185,55 +238,51 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                     >
                       {program.is_active ? 'Active' : 'Inactive'}
                     </span>
-                    {defaultProgramId === program.id && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-sky-300">
+                  </td>
+                  <td className="whitespace-nowrap px-2 py-2.5">
+                    {isDefault ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-300">
                         <Star className="h-3 w-3 fill-current" />
                         Default
                       </span>
+                    ) : (
+                      <span className="text-gray-600">—</span>
                     )}
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {onSetDefault && (
-                    <button
-                      type="button"
-                      onClick={() => onSetDefault(program.id)}
-                      disabled={defaultProgramId === program.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
-                    >
-                      <Star className="h-3.5 w-3.5" />
-                      {defaultProgramId === program.id ? 'Default program' : 'Set as default'}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => startEdit(program)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggle(program)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
-                  >
-                    <Power className="h-3.5 w-3.5" />
-                    {program.is_active ? 'Deactivate' : 'Activate'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => remove(program)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    Delete
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        ))}
+                  </td>
+                  <td className="px-2 py-2.5">
+                    <div className="flex items-center justify-end gap-1">
+                      {onSetDefault && (
+                        <TableActionButton
+                          label={isDefault ? 'Default' : 'Set default'}
+                          onClick={() => onSetDefault(program.id)}
+                          disabled={isDefault}
+                        >
+                          <Star className="h-3.5 w-3.5" />
+                        </TableActionButton>
+                      )}
+                      <TableActionButton label="Edit" onClick={() => startEdit(program)}>
+                        <Pencil className="h-3.5 w-3.5" />
+                      </TableActionButton>
+                      <TableActionButton
+                        label={program.is_active ? 'Deactivate' : 'Activate'}
+                        onClick={() => toggle(program)}
+                      >
+                        <Power className="h-3.5 w-3.5" />
+                      </TableActionButton>
+                      <TableActionButton
+                        label="Delete"
+                        tone="danger"
+                        onClick={() => remove(program)}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </TableActionButton>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );
