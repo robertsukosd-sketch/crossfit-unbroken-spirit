@@ -11,9 +11,13 @@ const normSection = (section) => ({
   content: section?.content || '',
 });
 
+/** Section indexes for results whose section was deleted are moved past this base. */
+const DELETED_SECTION_BASE = 10000;
+
 /**
  * Keeps member results attached to the right section after sections are
- * added, removed or reordered inside a program day.
+ * added, removed or reordered inside a program day. Results of a removed
+ * section are kept and marked as belonging to a deleted section.
  */
 async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections) {
   const page = await base44.entities.ProgramResult.filter({ day_id: dayId }, { limit: 500 });
@@ -37,11 +41,17 @@ async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections)
   });
 
   const updates = [];
-  const deletes = [];
   for (const record of items) {
+    if (record.section_deleted) continue;
     const target = mapping.get(record.section_index);
     if (target === undefined) {
-      deletes.push(record.id);
+      const prev = prevSections[record.section_index];
+      updates.push({
+        id: record.id,
+        section_index: DELETED_SECTION_BASE + record.section_index,
+        section_title: normSection(prev).title || record.section_title || '',
+        section_deleted: true,
+      });
       continue;
     }
     const title = normSection(nextSections[target]).title;
@@ -50,7 +60,6 @@ async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections)
     }
   }
   if (updates.length) await base44.entities.ProgramResult.bulkUpdate(updates);
-  for (const id of deletes) await base44.entities.ProgramResult.delete(id);
 }
 
 export default function ScheduleManager({ programs }) {
@@ -154,7 +163,7 @@ export default function ScheduleManager({ programs }) {
   };
 
   const deleteSection = async (day, index) => {
-    if (!window.confirm('Ștergi această secțiune din program? Rezultatele membrilor pentru ea vor fi șterse.')) return;
+    if (!window.confirm('Ștergi această secțiune din program? Rezultatele membrilor rămân păstrate.')) return;
     setError('');
     try {
       const prevSections = day.sections || [];
@@ -168,11 +177,10 @@ export default function ScheduleManager({ programs }) {
   };
 
   const removeDay = async (day) => {
-    if (!window.confirm(`Ștergi ziua din ${day.date}? Rezultatele membrilor pentru această zi vor fi șterse.`)) return;
+    if (!window.confirm(`Ștergi ziua din ${day.date}? Rezultatele membrilor pentru această zi rămân păstrate.`)) return;
     setError('');
     try {
       await base44.entities.ProgramDay.delete(day.id);
-      await base44.entities.ProgramResult.deleteMany({ day_id: day.id });
       await loadDays(programId);
     } catch (e) {
       setError(e.message || 'Nu am putut șterge ziua.');

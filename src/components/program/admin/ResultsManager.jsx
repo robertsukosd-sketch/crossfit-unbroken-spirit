@@ -72,26 +72,28 @@ export default function ResultsManager() {
         const day =
           dayItems.find((d) => items[0]?.program_id && d.program_id === items[0].program_id) ||
           dayItems[0];
-        let secs = (day?.sections || []).map((s, i) => ({
+        const secs = (day?.sections || []).map((s, i) => ({
           index: i,
           title: s.title || `Secțiunea ${i + 1}`,
           content: s.content || '',
         }));
-        if (secs.length === 0) {
-          const map = new Map();
-          items.forEach((r) => {
-            if (!map.has(r.section_index)) {
-              map.set(r.section_index, {
-                title: r.section_title || `Secțiunea ${Number(r.section_index) + 1}`,
+        const known = new Set(secs.map((s) => s.index));
+        const extras = new Map();
+        items.forEach((r) => {
+          if (r.section_deleted || !known.has(r.section_index)) {
+            if (!extras.has(r.section_index)) {
+              extras.set(r.section_index, {
+                index: r.section_index,
+                title: r.section_title || 'Secțiune fără titlu',
                 content: '',
+                deleted: Boolean(r.section_deleted),
+                dayGone: !day,
               });
             }
-          });
-          secs = [...map.entries()]
-            .sort((a, b) => a[0] - b[0])
-            .map(([index, info]) => ({ index, ...info }));
-        }
-        setSections(secs);
+          }
+        });
+        const extraSecs = [...extras.values()].sort((a, b) => a.index - b.index);
+        setSections([...secs, ...extraSecs]);
       } catch (e) {
         if (active) setError(e.message || 'Nu am putut încărca ziua.');
       }
@@ -209,6 +211,11 @@ export default function ResultsManager() {
                               <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
                                 {section.title}
                               </p>
+                              {section.deleted && (
+                                <span className="mt-1 inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-300">
+                                  Secțiune ștearsă
+                                </span>
+                              )}
                               <p
                                 className={`mt-0.5 whitespace-pre-line text-sm ${
                                   value ? 'text-gray-200' : 'text-gray-600'
@@ -221,7 +228,15 @@ export default function ResultsManager() {
                                   <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
                                     Programul secțiunii
                                   </p>
-                                  {section.content ? (
+                                  {section.deleted ? (
+                                    <p className="mt-1 text-xs text-gray-500">
+                                      Secțiunea a fost ștearsă din program. Rezultatul membrului a fost păstrat.
+                                    </p>
+                                  ) : section.dayGone ? (
+                                    <p className="mt-1 text-xs text-gray-500">
+                                      Programarea acestei zile a fost ștearsă din program. Rezultatul membrului a fost păstrat.
+                                    </p>
+                                  ) : section.content ? (
                                     <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
                                       {section.content}
                                     </p>

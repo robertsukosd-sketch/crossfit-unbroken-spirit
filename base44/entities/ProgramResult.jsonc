@@ -31,6 +31,11 @@
       "type": "string",
       "description": "Section title"
     },
+    "section_deleted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the section this result belonged to was removed from the program"
+    },
     "result": {
       "type": "string",
       "description": "Member result for this section"
