@@ -76,6 +76,33 @@ export default function ScheduleManager({ programs }) {
     setSaving(false);
   };
 
+  const saveSection = async (day, index, sectionData) => {
+    setError('');
+    try {
+      const sections = (day.sections || []).map((section, i) =>
+        i === index ? sectionData : section
+      );
+      await base44.entities.ProgramDay.update(day.id, { sections });
+      await loadDays(programId);
+      return true;
+    } catch (e) {
+      setError(e.message || 'Nu am putut salva secțiunea.');
+      return false;
+    }
+  };
+
+  const deleteSection = async (day, index) => {
+    if (!window.confirm('Ștergi această secțiune din program?')) return;
+    setError('');
+    try {
+      const sections = (day.sections || []).filter((_, i) => i !== index);
+      await base44.entities.ProgramDay.update(day.id, { sections });
+      await loadDays(programId);
+    } catch (e) {
+      setError(e.message || 'Nu am putut șterge secțiunea.');
+    }
+  };
+
   const removeDay = async (day) => {
     if (!window.confirm(`Ștergi ziua din ${day.date}?`)) return;
     setError('');
@@ -142,6 +169,8 @@ export default function ScheduleManager({ programs }) {
         }
         onEdit={setEditing}
         onDelete={removeDay}
+        onSaveSection={(index, data) => saveSection(selectedDay, index, data)}
+        onDeleteSection={(index) => deleteSection(selectedDay, index)}
       />
 
       {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}

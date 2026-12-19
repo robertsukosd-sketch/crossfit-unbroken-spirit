@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Play } from 'lucide-react';
+import { Play, ExternalLink } from 'lucide-react';
 import { getYouTubeId } from '@/lib/youtube';
 
 export default function YouTubeEmbed({ url, label }) {
@@ -39,7 +39,15 @@ export default function YouTubeEmbed({ url, label }) {
           </button>
         )}
       </div>
-      {label && <p className="px-4 py-2 text-sm text-gray-300">{label}</p>}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-gray-300 transition hover:text-sky-300"
+      >
+        <span className="truncate">{label || 'Vezi pe YouTube'}</span>
+        <ExternalLink className="h-3.5 w-3.5 flex-shrink-0" />
+      </a>
     </div>
   );
 }

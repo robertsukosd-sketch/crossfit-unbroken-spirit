@@ -4,7 +4,15 @@ import DaySections from '@/components/program/DaySections';
 import { formatProgramDate } from '@/lib/programUtils';
 
 /** Program of the day picked in the week calendar, with day actions. */
-export default function SelectedDayProgram({ date, day, onAdd, onEdit, onDelete }) {
+export default function SelectedDayProgram({
+  date,
+  day,
+  onAdd,
+  onEdit,
+  onDelete,
+  onSaveSection,
+  onDeleteSection,
+}) {
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -14,18 +22,20 @@ export default function SelectedDayProgram({ date, day, onAdd, onEdit, onDelete 
             <button
               type="button"
               onClick={() => onEdit(day)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
+              aria-label="Editează ziua"
+              title="Editează ziua"
+              className="rounded-full border border-zinc-700 p-2 text-gray-200 hover:border-blue-500 hover:text-sky-300"
             >
-              <Pencil className="h-3.5 w-3.5" />
-              Editează
+              <Pencil className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => onDelete(day)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
+              aria-label="Șterge ziua"
+              title="Șterge ziua"
+              className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
             >
-              <Trash2 className="h-3.5 w-3.5" />
-              Șterge
+              <Trash2 className="h-4 w-4" />
             </button>
           </div>
         ) : (
@@ -44,7 +54,7 @@ export default function SelectedDayProgram({ date, day, onAdd, onEdit, onDelete 
       {day ? (
         <>
           {day.title && <p className="mt-1 text-sm text-gray-400">{day.title}</p>}
-          <DaySections day={day} />
+          <DaySections day={day} onSaveSection={onSaveSection} onDeleteSection={onDeleteSection} />
         </>
       ) : (
         <p className="mt-2 text-sm text-gray-400">Nu există program publicat pentru această zi.</p>

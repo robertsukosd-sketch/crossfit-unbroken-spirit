@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import YouTubeEmbed from './YouTubeEmbed';
 import SectionResult from './SectionResult';
+import SectionContent from './SectionContent';
 import { formatProgramDate } from '@/lib/programUtils';
-import { annotatePercentages } from '@/lib/maxSuggestions';
 
 export default function ProgramDayCard({ day, maxes, onResultSaved }) {
   const sections = day?.sections || [];
@@ -59,18 +59,12 @@ export default function ProgramDayCard({ day, maxes, onResultSaved }) {
               {!isCollapsed && (
                 <>
                   {section.content && (
-                    <p className="mt-1.5 whitespace-pre-line text-[15px] leading-6 text-gray-200 sm:text-base sm:leading-7 lg:mt-2">
-                      {annotatePercentages(section.content, section.title, maxes).map(
-                        (segment, segIndex) =>
-                          segment.suggestion ? (
-                            <span key={segIndex} className="font-bold text-orange-400">
-                              {segment.text}
-                            </span>
-                          ) : (
-                            <React.Fragment key={segIndex}>{segment.text}</React.Fragment>
-                          )
-                      )}
-                    </p>
+                    <SectionContent
+                      content={section.content}
+                      title={section.title}
+                      maxes={maxes}
+                      className="mt-1.5 whitespace-pre-line text-[15px] leading-6 text-gray-200 sm:text-base sm:leading-7 lg:mt-2"
+                    />
                   )}
                   {(section.youtube_links || []).length > 0 && (
                     <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:mt-4 lg:gap-4">
