@@ -19,6 +19,7 @@ import MaxesSection from '@/components/program/MaxesSection';
 import MobileAccountCard from '@/components/profile/MobileAccountCard';
 import ThemeToggle from '@/components/profile/ThemeToggle';
 import AvatarEditor from '@/components/profile/AvatarEditor';
+import EditProfileDialog from '@/components/profile/EditProfileDialog';
 import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
 import CollapsibleCard from '@/components/profile/CollapsibleCard';
@@ -218,6 +219,7 @@ export default function Profile() {
               <div className="flex items-center gap-3">
                 <AvatarEditor user={user} size={56} />
                 <h2 className="text-xl font-black sm:text-2xl">Account details</h2>
+                <EditProfileDialog user={user} />
               </div>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">

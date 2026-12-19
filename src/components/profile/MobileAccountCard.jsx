@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarClock, CalendarDays, ShieldCheck } from 'lucide-react';
 import AvatarEditor from './AvatarEditor';
+import EditProfileDialog from './EditProfileDialog';
 
 /** Native-app style account card for the mobile / tablet profile page. */
 export default function MobileAccountCard({
@@ -16,8 +17,11 @@ export default function MobileAccountCard({
     <section className="mt-5 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/70">
       <div className="flex items-center gap-4 px-5 py-5">
         <AvatarEditor user={user} size={64} />
-        <div className="min-w-0">
-          <p className="truncate text-lg font-black text-white">{name}</p>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <p className="truncate text-lg font-black text-white">{name}</p>
+            <EditProfileDialog user={user} />
+          </div>
           <p className="truncate text-sm text-gray-400">{user.email}</p>
         </div>
       </div>
