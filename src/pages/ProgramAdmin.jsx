@@ -14,7 +14,7 @@ import ResultsManager from '@/components/program/admin/ResultsManager';
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
   { id: 'maxes', label: 'Maximale', icon: Trophy },
-  { id: 'results', label: 'Rezultate', icon: ClipboardList },
+  { id: 'results', label: 'Rezultate membri', icon: ClipboardList },
   { id: 'access', label: 'Membri', icon: Users },
   { id: 'invites', label: 'Invitații', icon: Ticket },
   { id: 'programs', label: 'Programe', icon: Layers },
@@ -141,7 +141,7 @@ export default function ProgramAdmin() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`flex flex-col items-center gap-0.5 px-1 pb-2 pt-2.5 text-[10px] font-bold transition ${
+                className={`flex flex-col items-center gap-0.5 px-1 pb-2 pt-2.5 text-center text-[10px] font-bold leading-tight transition ${
                   active ? 'text-sky-400' : 'text-gray-400 hover:text-gray-200'
                 }`}
               >
