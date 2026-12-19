@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pencil, Check, X, Ban } from 'lucide-react';
+import { Pencil, Check, X, Ban, Trash2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
 
@@ -108,6 +108,33 @@ export default function MembersTable({ requests, programs, onChanged }) {
     const label = request.user_name || request.user_email;
     if (!window.confirm(`Revoke access for ${label}?`)) return;
     await update(request.id, { status: 'rejected', program_id: '' });
+  };
+
+  const deleteMember = async (request, memberUser) => {
+    const label = request.user_name || request.user_email;
+    if (
+      !window.confirm(
+        `Delete ${label}? This permanently removes the account, email, results and access.`
+      )
+    ) {
+      return;
+    }
+    setBusyId(request.id);
+    setError('');
+    try {
+      await base44.functions.invoke('deleteMember', {
+        user_id: memberUser?.id || request.user_id || '',
+        email: request.user_email || '',
+      });
+      if (memberUser?.id === currentUserId) {
+        base44.auth.logout(window.location.href);
+        return;
+      }
+      await onChanged();
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Could not delete the member.');
+    }
+    setBusyId('');
   };
 
   if (rows.length === 0) {
@@ -268,6 +295,16 @@ export default function MembersTable({ requests, programs, onChanged }) {
                             className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10 disabled:opacity-50"
                           >
                             <Ban className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteMember(request, memberUser)}
+                            disabled={busyId === request.id}
+                            aria-label="Delete member"
+                            title="Delete member and all data"
+                            className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10 disabled:opacity-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </>
                       )}

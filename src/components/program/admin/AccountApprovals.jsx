@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, X, Ban, RotateCcw, Send } from 'lucide-react';
+import { Check, X, Ban, RotateCcw, Send, Trash2 } from 'lucide-react';
 import { format, parseISO, isValid } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { base44 } from '@/api/base44Client';
@@ -11,7 +11,7 @@ function formatSentDate(value) {
   return format(parsed, 'd MMM yyyy, HH:mm', { locale: enUS });
 }
 
-export default function AccountApprovals() {
+export default function AccountApprovals({ onChanged }) {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -77,6 +77,27 @@ export default function AccountApprovals() {
       await load();
     } catch (e) {
       setError(e.message || 'Could not revoke access.');
+    }
+    setBusyId('');
+  };
+
+  const deleteAccount = async (record) => {
+    const label = record.full_name || record.email;
+    if (
+      !window.confirm(
+        `Delete ${label}? This permanently removes the account, email, results and access.`
+      )
+    ) {
+      return;
+    }
+    setBusyId(record.id);
+    setError('');
+    try {
+      await base44.functions.invoke('deleteMember', { email: record.email });
+      await load();
+      if (onChanged) await onChanged();
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Could not delete the member.');
     }
     setBusyId('');
   };
@@ -188,6 +209,15 @@ export default function AccountApprovals() {
                   >
                     <Ban className="h-3.5 w-3.5" />
                     Revoke access
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteAccount(record)}
+                    disabled={busyId === record.id}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
                   </button>
                 </div>
               </div>
