@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, X, Info } from 'lucide-react';
+import { Check, X, Info, Mail } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -53,6 +53,7 @@ export default function EmailChangeRequests({ onChanged }) {
   return (
     <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
       <div className="mb-3 flex items-center gap-2">
+        <Mail className="h-5 w-5 flex-shrink-0 text-sky-400" />
         <h3 className="text-lg font-black">Email change requests ({requests.length})</h3>
         <span
           title="Approving creates a new account with the requested email, moves the member's program, results and benchmarks to it, and emails the new login details. The old account is removed."

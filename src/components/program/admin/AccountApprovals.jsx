@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, X, RotateCcw, Info } from 'lucide-react';
+import { Check, X, RotateCcw, Info, UserCheck, UserX } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { todayISO } from '@/lib/programUtils';
 import { addCalendarMonth } from '@/lib/membership';
@@ -92,6 +92,7 @@ export default function AccountApprovals({ onChanged }) {
     <div className="space-y-8">
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         <div className="mb-3 flex items-center gap-2">
+          <UserCheck className="h-5 w-5 flex-shrink-0 text-sky-400" />
           <h3 className="text-lg font-black">New accounts waiting approval ({pending.length})</h3>
           <span
             title="Anyone who signs up cannot enter the app until you approve their account here."
@@ -140,7 +141,10 @@ export default function AccountApprovals({ onChanged }) {
 
       {!loading && rejected.length > 0 && (
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-          <h3 className="mb-3 text-lg font-black">Revoked / rejected access ({rejected.length})</h3>
+          <h3 className="mb-3 flex items-center gap-2 text-lg font-black">
+            <UserX className="h-5 w-5 flex-shrink-0 text-sky-400" />
+            Revoked / rejected access ({rejected.length})
+          </h3>
           <div className="space-y-3">
             {rejected.map((record) => (
               <div

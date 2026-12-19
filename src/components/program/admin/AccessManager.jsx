@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Clock, Users, UserX } from 'lucide-react';
 import AccessRequestRow from './AccessRequestRow';
 import AccountApprovals from './AccountApprovals';
 import CreateMemberAccount from './CreateMemberAccount';
@@ -35,7 +36,10 @@ export default function AccessManager({ requests, programs, onChanged, onInvites
       )}
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <h3 className="mb-3 text-lg font-black">Pending requests ({pending.length})</h3>
+        <h3 className="mb-3 flex items-center gap-2 text-lg font-black">
+          <Clock className="h-5 w-5 flex-shrink-0 text-sky-400" />
+          Pending requests ({pending.length})
+        </h3>
         <div className="space-y-3">
           {pending.map((request) => (
             <AccessRequestRow
@@ -49,13 +53,19 @@ export default function AccessManager({ requests, programs, onChanged, onInvites
       </section>
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <h3 className="mb-3 text-lg font-black">Approved members ({approved.length})</h3>
+        <h3 className="mb-3 flex items-center gap-2 text-lg font-black">
+          <Users className="h-5 w-5 flex-shrink-0 text-sky-400" />
+          Approved members ({approved.length})
+        </h3>
         <MembersTable requests={approved} programs={programs} onChanged={onChanged} />
       </section>
 
       {rejected.length > 0 && (
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-          <h3 className="mb-3 text-lg font-black">Rejected ({rejected.length})</h3>
+          <h3 className="mb-3 flex items-center gap-2 text-lg font-black">
+            <UserX className="h-5 w-5 flex-shrink-0 text-sky-400" />
+            Rejected ({rejected.length})
+          </h3>
           <div className="space-y-3">
             {rejected.map((request) => (
               <AccessRequestRow
