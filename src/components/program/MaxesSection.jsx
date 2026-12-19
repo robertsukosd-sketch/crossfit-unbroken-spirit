@@ -38,7 +38,7 @@ export default function MaxesSection({ user, onSaved }) {
   };
 
   return (
-    <section className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
+    <section className="mt-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6 lg:mt-6">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
