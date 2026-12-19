@@ -11,17 +11,17 @@ export default async function (req) {
     const newPassword = typeof body.newPassword === 'string' ? body.newPassword : '';
 
     if (!currentPassword) {
-      return Response.json({ error: 'Introdu parola actuală.' }, { status: 400 });
+      return Response.json({ error: 'Enter your current password.' }, { status: 400 });
     }
     if (newPassword.length < 8) {
       return Response.json(
-        { error: 'Parola nouă trebuie să aibă cel puțin 8 caractere.' },
+        { error: 'The new password must be at least 8 characters.' },
         { status: 400 }
       );
     }
     if (newPassword === currentPassword) {
       return Response.json(
-        { error: 'Parola nouă trebuie să fie diferită de parola actuală.' },
+        { error: 'The new password must be different from the current one.' },
         { status: 400 }
       );
     }
@@ -37,7 +37,7 @@ export default async function (req) {
         e?.response?.data?.message ||
         e?.response?.data?.error ||
         e?.message ||
-        'Parola actuală nu este corectă.';
+        'The current password is not correct.';
       return Response.json({ error: msg }, { status: 400 });
     }
 
@@ -56,7 +56,7 @@ export default async function (req) {
     return Response.json({ ok: true });
   } catch (error) {
     return Response.json(
-      { error: error.message || 'Nu am putut schimba parola.' },
+      { error: error.message || 'Could not change the password.' },
       { status: 500 }
     );
   }

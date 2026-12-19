@@ -30,8 +30,11 @@ export default function Home() {
   const [gclid, setGclid] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 300);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => {
+      const next = window.scrollY > 300;
+      setVisible((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);

@@ -10,13 +10,20 @@ export default function MemberMobileNav() {
   const { user } = useAuth();
   const location = useLocation();
   const isAdmin = user?.role === 'admin';
-  const isProgram = location.pathname === '/program';
+  const isProgram =
+    location.pathname === '/competitor-programming' || location.pathname === '/program';
   const isProfile = location.pathname === '/profil';
   const isResults = location.pathname === '/rezultate';
 
   const items = [
     { key: 'profile', label: 'Profile', icon: UserRound, active: isProfile, to: '/profil' },
-    { key: 'program', label: 'Program', icon: CalendarDays, active: isProgram, to: '/program' },
+    {
+      key: 'program',
+      label: 'Program',
+      icon: CalendarDays,
+      active: isProgram,
+      to: '/competitor-programming',
+    },
     { key: 'results', label: 'Results', icon: History, active: isResults, to: '/rezultate' },
   ];
   if (isAdmin) {

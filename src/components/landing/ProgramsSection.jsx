@@ -148,11 +148,7 @@ export default function ProgramsSection({ onBookSession }) {
              whileInView={{ opacity: 1, y: 0 }}
              viewport={{ once: true }}
              onClick={() => {
-               if (onBookSession) {
-                 onBookSession();
-               } else {
-                 console.warn('onBookSession callback not provided to ProgramsSection');
-               }
+               if (onBookSession) onBookSession();
              }}
              className="relative px-8 py-4 rounded-full text-white font-black lg:text-lg overflow-hidden whitespace-nowrap"
              style={{ background: 'linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%)' }}
