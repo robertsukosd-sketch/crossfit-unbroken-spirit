@@ -121,9 +121,6 @@ export default function ProgramAdmin() {
           <ShieldCheck className="h-7 w-7 flex-shrink-0 text-sky-400" />
           <div>
             <h1 className="text-2xl font-black sm:text-4xl">Program admin</h1>
-            <p className="mt-1 text-sm text-gray-400">
-              Approve members, create invites and publish the daily schedule.
-            </p>
           </div>
         </div>
 
