@@ -202,7 +202,7 @@ export default function Profile() {
               title="Change password"
               subtitle="Enter your current password and choose a new one, at least 8 characters."
               titleClassName="text-base font-black text-white"
-              subtitleClassName="text-xs text-gray-400"
+              subtitleClassName="mt-2 text-xs text-gray-400"
               className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5"
             >
               <ChangePasswordForm variant="mobile" />

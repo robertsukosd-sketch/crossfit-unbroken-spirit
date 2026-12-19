@@ -43,18 +43,18 @@ export default function MaxesSection({ user, onSaved }) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-start gap-3 text-left"
+        className="block w-full text-left"
       >
-        <Trophy className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-xl font-black sm:text-2xl">Benchmarks</h2>
-          <p className="mt-1 text-sm text-gray-400">
-            1RM, best times and max reps. Tap the pencil to edit a value.
-          </p>
+        <div className="flex items-center gap-3">
+          <Trophy className="h-6 w-6 flex-shrink-0 text-sky-400" />
+          <h2 className="min-w-0 flex-1 text-xl font-black sm:text-2xl">Benchmarks</h2>
+          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
+            {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </span>
         </div>
-        <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
-          {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-        </span>
+        <p className="mt-2 text-sm text-gray-400">
+          1RM, best times and max reps. Tap the pencil to edit a value.
+        </p>
       </button>
 
       {open && loading && <p className="mt-4 text-sm text-gray-400">Loading...</p>}
