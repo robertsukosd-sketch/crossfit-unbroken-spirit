@@ -3,17 +3,29 @@ import { KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 
-const inputClass =
+const DESKTOP_INPUT =
   'w-full rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
+const MOBILE_INPUT =
+  'w-full rounded-2xl border border-zinc-800 bg-black/50 px-4 py-3.5 text-base text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none';
 
-export default function ChangePasswordForm({ onChanged, submitLabel = 'Schimbă parola' }) {
+export default function ChangePasswordForm({
+  onChanged,
+  submitLabel = 'Schimbă parola',
+  variant = 'desktop',
+}) {
   const { checkAppState } = useAuth();
+  const isMobile = variant === 'mobile';
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  const inputClass = isMobile ? MOBILE_INPUT : DESKTOP_INPUT;
+  const labelClass = isMobile
+    ? 'mb-1.5 block text-xs font-semibold text-gray-400'
+    : 'mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400';
 
   const submit = async (e) => {
     e.preventDefault();
@@ -51,11 +63,9 @@ export default function ChangePasswordForm({ onChanged, submitLabel = 'Schimbă 
   };
 
   return (
-    <form onSubmit={submit} className="mt-4 space-y-3">
+    <form onSubmit={submit} className={isMobile ? 'mt-5 space-y-4' : 'mt-4 space-y-3'}>
       <div>
-        <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">
-          Parola actuală
-        </label>
+        <label className={labelClass}>Parola actuală</label>
         <input
           type="password"
           value={currentPassword}
@@ -65,11 +75,9 @@ export default function ChangePasswordForm({ onChanged, submitLabel = 'Schimbă 
           className={inputClass}
         />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className={isMobile ? 'space-y-4' : 'grid gap-3 sm:grid-cols-2'}>
         <div>
-          <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">
-            Parola nouă
-          </label>
+          <label className={labelClass}>Parola nouă</label>
           <input
             type="password"
             value={newPassword}
@@ -80,9 +88,7 @@ export default function ChangePasswordForm({ onChanged, submitLabel = 'Schimbă 
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">
-            Confirmă parola nouă
-          </label>
+          <label className={labelClass}>Confirmă parola nouă</label>
           <input
             type="password"
             value={confirmPassword}
@@ -98,9 +104,13 @@ export default function ChangePasswordForm({ onChanged, submitLabel = 'Schimbă 
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50"
+        className={
+          isMobile
+            ? 'flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3.5 text-base font-bold text-white transition active:bg-blue-500 disabled:opacity-50'
+            : 'inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50'
+        }
       >
-        <KeyRound className="h-4 w-4" />
+        <KeyRound className={isMobile ? 'h-5 w-5' : 'h-4 w-4'} />
         {busy ? 'Se salvează...' : submitLabel}
       </button>
     </form>

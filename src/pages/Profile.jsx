@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
+  ChevronLeft,
   LogOut,
   Lock,
   Settings,
@@ -17,6 +18,7 @@ import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import MaxesSection from '@/components/program/MaxesSection';
+import MobileAccountCard from '@/components/profile/MobileAccountCard';
 
 const ADMIN_PATH = '/program-admin-x7k2-9pqr';
 
@@ -64,8 +66,45 @@ export default function Profile() {
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="relative z-10 mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+
+      {/* Mobile / tablet app bar */}
+      <div className="sticky top-0 z-30 border-b border-zinc-800/70 bg-black/80 backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-xl items-center gap-1 px-3 py-2">
+          <Link
+            to="/program"
+            aria-label="Înapoi la program"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-sky-400 active:bg-zinc-800"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </Link>
+          <span className="text-base font-bold text-white">Profil</span>
+          <div className="ml-auto flex items-center gap-1">
+            {isAdmin && (
+              <Link
+                to={ADMIN_PATH}
+                aria-label="Administrare"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-gray-300 active:bg-zinc-800"
+              >
+                <Settings className="h-5 w-5" />
+              </Link>
+            )}
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => base44.auth.logout(window.location.href)}
+                aria-label="Deconectare"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-red-300 active:bg-zinc-800"
+              >
+                <LogOut className="h-5 w-5" />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-16 pt-5 sm:px-6 lg:py-12">
+        {/* Desktop header */}
+        <div className="hidden flex-wrap items-center justify-between gap-4 lg:flex">
           <Link
             to="/program"
             className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
@@ -122,75 +161,121 @@ export default function Profile() {
 
         {!isLoadingAuth && isAuthenticated && user && (
           <>
-            <div className="mt-8">
-              <h1 className="text-3xl font-black sm:text-4xl">Profilul meu</h1>
-              <p className="mt-2 text-sm text-gray-400">
-                Datele contului tău, parola și maximalele tale.
+            {/* Mobile / tablet native-app layout */}
+            <div className="mx-auto max-w-xl lg:hidden">
+              <h1 className="mt-1 text-3xl font-black tracking-tight">Profilul meu</h1>
+              <p className="mt-1 text-sm text-gray-400">
+                Datele contului tău și setările de securitate.
               </p>
+
+              {user.must_change_password && (
+                <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-6 text-amber-200">
+                  Contul tău a fost creat de administrator. Schimbă parola temporară primită pe
+                  email pentru a putea folosi programul.
+                </div>
+              )}
+
+              <MobileAccountCard
+                user={user}
+                displayName={displayName}
+                formatCreatedDate={formatCreatedDate}
+              />
+
+              <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
+                Securitate
+              </p>
+              <section className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-5">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-sky-400">
+                    <KeyRound className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-black text-white">Schimbă parola</h2>
+                    <p className="text-xs text-gray-400">
+                      Introdu parola actuală și alege una nouă, de minimum 8 caractere.
+                    </p>
+                  </div>
+                </div>
+                <ChangePasswordForm variant="mobile" />
+              </section>
+
+              <div className="-mx-1">
+                <MaxesSection user={user} />
+              </div>
             </div>
 
-            {user.must_change_password && (
-              <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
-                Contul tău a fost creat de administrator. Schimbă parola temporară primită pe
-                email pentru a putea folosi programul.
+            {/* Desktop layout */}
+            <div className="hidden lg:block">
+              <div className="mt-8">
+                <h1 className="text-3xl font-black sm:text-4xl">Profilul meu</h1>
+                <p className="mt-2 text-sm text-gray-400">
+                  Datele contului tău, parola și maximalele tale.
+                </p>
               </div>
-            )}
 
-            <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <UserRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
-                <h2 className="text-xl font-black sm:text-2xl">Datele contului</h2>
-              </div>
-              <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
-                  <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                    Nume
-                  </dt>
-                  <dd className="mt-1 font-bold text-white">
-                    {displayName || user.full_name || '—'}
-                  </dd>
+              {user.must_change_password && (
+                <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+                  Contul tău a fost creat de administrator. Schimbă parola temporară primită pe
+                  email pentru a putea folosi programul.
                 </div>
-                <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
-                  <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                    Email
-                  </dt>
-                  <dd className="mt-1 break-all font-bold text-white">{user.email}</dd>
-                </div>
-                <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
-                  <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                    Cont creat pe
-                  </dt>
-                  <dd className="mt-1 inline-flex items-center gap-1.5 font-bold text-white">
-                    <CalendarDays className="h-4 w-4 text-sky-400" />
-                    {formatCreatedDate(user.created_date)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
-                  <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                    Mod creare cont
-                  </dt>
-                  <dd className="mt-1 inline-flex items-center gap-1.5 font-bold text-white">
-                    <ShieldCheck className="h-4 w-4 text-sky-400" />
-                    {user.created_by_admin ? 'Cont creat de administrator' : 'Cont creat personal'}
-                  </dd>
-                </div>
-              </dl>
-            </section>
+              )}
 
-            <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
-                <div>
-                  <h2 className="text-xl font-black sm:text-2xl">Schimbă parola</h2>
-                  <p className="mt-1 text-sm text-gray-400">
-                    Introdu parola actuală și alege una nouă, de minimum 8 caractere.
-                  </p>
+              <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                  <UserRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
+                  <h2 className="text-xl font-black sm:text-2xl">Datele contului</h2>
                 </div>
-              </div>
-              <ChangePasswordForm />
-            </section>
+                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
+                    <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      Nume
+                    </dt>
+                    <dd className="mt-1 font-bold text-white">
+                      {displayName || user.full_name || '—'}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
+                    <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      Email
+                    </dt>
+                    <dd className="mt-1 break-all font-bold text-white">{user.email}</dd>
+                  </div>
+                  <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
+                    <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      Cont creat pe
+                    </dt>
+                    <dd className="mt-1 inline-flex items-center gap-1.5 font-bold text-white">
+                      <CalendarDays className="h-4 w-4 text-sky-400" />
+                      {formatCreatedDate(user.created_date)}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
+                    <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      Mod creare cont
+                    </dt>
+                    <dd className="mt-1 inline-flex items-center gap-1.5 font-bold text-white">
+                      <ShieldCheck className="h-4 w-4 text-sky-400" />
+                      {user.created_by_admin ? 'Cont creat de administrator' : 'Cont creat personal'}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
 
-            <MaxesSection user={user} />
+              <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                  <KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
+                  <div>
+                    <h2 className="text-xl font-black sm:text-2xl">Schimbă parola</h2>
+                    <p className="mt-1 text-sm text-gray-400">
+                      Introdu parola actuală și alege una nouă, de minimum 8 caractere.
+                    </p>
+                  </div>
+                </div>
+                <ChangePasswordForm />
+              </section>
+
+              <MaxesSection user={user} />
+            </div>
           </>
         )}
       </div>
