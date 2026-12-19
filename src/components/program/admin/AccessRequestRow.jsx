@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, X, Ban } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { addCalendarMonth } from '@/lib/membership';
 
 const STATUS_STYLES = {
   pending: 'bg-amber-500/20 text-amber-300',
@@ -44,10 +45,12 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
       setError('Alege un program mai întâi.');
       return;
     }
+    const today = new Date().toISOString().slice(0, 10);
     update({
       status: 'approved',
       program_id: programId,
-      approved_date: new Date().toISOString().slice(0, 10),
+      approved_date: today,
+      next_payment_date: addCalendarMonth(today),
     });
   };
 

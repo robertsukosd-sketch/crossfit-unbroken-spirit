@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import AccessRequestRow from './AccessRequestRow';
 import AccountApprovals from './AccountApprovals';
 import CreateMemberAccount from './CreateMemberAccount';
+import MembersTable from './MembersTable';
 
 export default function AccessManager({ requests, programs, onChanged }) {
   const [version, setVersion] = useState(0);
@@ -44,17 +45,7 @@ export default function AccessManager({ requests, programs, onChanged }) {
 
       <section>
         <h3 className="mb-3 text-lg font-black">Membri aprobați ({approved.length})</h3>
-        <div className="space-y-3">
-          {approved.length === 0 && <p className="text-sm text-gray-400">Niciun membru aprobat încă.</p>}
-          {approved.map((request) => (
-            <AccessRequestRow
-              key={request.id}
-              request={request}
-              programs={programs}
-              onChanged={onChanged}
-            />
-          ))}
-        </div>
+        <MembersTable requests={approved} programs={programs} onChanged={onChanged} />
       </section>
 
       {rejected.length > 0 && (

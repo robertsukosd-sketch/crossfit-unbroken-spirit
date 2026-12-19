@@ -10,6 +10,7 @@ import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import ResultsHistory from '@/components/program/ResultsHistory';
 import { todayISO } from '@/lib/programUtils';
+import { addCalendarMonth, formatMembershipDate } from '@/lib/membership';
 import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 import ThemeShell from '@/components/program/ThemeShell';
@@ -90,10 +91,15 @@ export default function Program() {
   }, [isAuthenticated, isLoadingAuth, inviteToken]);
 
   const memberSince = state.access?.member_since || null;
+  const isAdmin = user?.role === 'admin';
+  const validUntil =
+    state.access?.valid_until || (isAdmin ? '' : addCalendarMonth(memberSince || '')) || '';
   const endOfNextWeek = useMemo(
     () => format(addDays(startOfWeek(parseISO(todayISO()), { weekStartsOn: 1 }), 13), 'yyyy-MM-dd'),
     []
   );
+  const maxAllowedDate = validUntil || endOfNextWeek;
+  const isExpired = !isAdmin && Boolean(validUntil) && todayISO() > validUntil;
   const days = state.access?.days || [];
   const earliestProgramDate = useMemo(() => {
     const list = days.map((day) => day.date).filter(Boolean).sort();
@@ -111,9 +117,9 @@ export default function Program() {
         .sort((a, b) => String(a.date).localeCompare(String(b.date)))
         .filter((day) => {
           if (memberSince && day.date < memberSince) return false;
-          return day.date <= endOfNextWeek;
+          return day.date <= maxAllowedDate;
         }),
-    [days, memberSince, endOfNextWeek]
+    [days, memberSince, maxAllowedDate]
   );
 
   useEffect(() => {
@@ -134,7 +140,6 @@ export default function Program() {
 
   const selectedDay = sortedDays.find((day) => day.date === selectedDate) || null;
   const status = state.access?.status;
-  const isAdmin = user?.role === 'admin';
   const mustChangePassword = isAuthenticated && !!user?.must_change_password;
 
   return (
@@ -259,7 +264,16 @@ export default function Program() {
           </StatusScreen>
         )}
 
-        {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && (
+        {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && isExpired && (
+          <StatusScreen icon={ShieldAlert} title="Programul tău a expirat">
+            <p>
+              Accesul la program a fost valabil până la data de {formatMembershipDate(validUntil)}.
+              Contactează-ne la sală pentru a reînnoi abonamentul.
+            </p>
+          </StatusScreen>
+        )}
+
+        {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && !isExpired && (
           <>
             <div className="mt-8">
               <h1 className="text-3xl font-black sm:text-4xl">Programul meu</h1>
@@ -282,7 +296,7 @@ export default function Program() {
                     selectedDate={selectedDate}
                     onSelect={setSelectedDate}
                     minDate={minAllowedDate || undefined}
-                    maxDate={endOfNextWeek}
+                    maxDate={maxAllowedDate}
                     monthPicker
                     title="Calendar program"
                     hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu program publicat."

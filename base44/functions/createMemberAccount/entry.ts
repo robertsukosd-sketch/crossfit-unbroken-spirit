@@ -78,13 +78,20 @@ export default async function (req) {
       await base44.asServiceRole.entities.AccountApproval.create(approvalData);
     }
 
+    const today = new Date().toISOString().slice(0, 10);
+    const [ty, tm, td] = today.split('-').map(Number);
+    const lastDayNext = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+    const nextPayment = new Date(Date.UTC(ty, tm, Math.min(td, lastDayNext)))
+      .toISOString()
+      .slice(0, 10);
     const requestData = {
       user_id: newUser.id,
       user_email: email,
       user_name: fullName || email,
       status: 'approved',
       invite_label: 'Cont creat de administrator',
-      approved_date: new Date().toISOString().slice(0, 10),
+      approved_date: today,
+      next_payment_date: nextPayment,
       ...(programId ? { program_id: programId } : {}),
     };
     const existingRequests = toItems(

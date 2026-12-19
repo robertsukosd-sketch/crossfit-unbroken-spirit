@@ -50,11 +50,24 @@ export default async function (req) {
 
     const memberSince = String(access.approved_date || access.created_date || '').slice(0, 10);
 
+    const addOneMonth = (iso: string) => {
+      const parts = iso.split('-').map(Number);
+      if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return '';
+      const [year, month, day] = parts;
+      const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const clampedDay = Math.min(day, lastDay);
+      return new Date(Date.UTC(year, month, clampedDay)).toISOString().slice(0, 10);
+    };
+
+    const explicitEnd = String(access.next_payment_date || '').slice(0, 10);
+    const validUntil = explicitEnd || addOneMonth(memberSince);
+
     return Response.json({
       status: 'approved',
       program,
       days: daysPage.items || [],
       member_since: memberSince || null,
+      valid_until: validUntil || null,
     });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });

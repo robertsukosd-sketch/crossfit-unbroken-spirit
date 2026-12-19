@@ -40,6 +40,11 @@
       "type": "string",
       "format": "date",
       "description": "Date when program access was approved (membership start)"
+    },
+    "next_payment_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date until which the membership is valid (next payment date)"
     }
   },
   "required": [
