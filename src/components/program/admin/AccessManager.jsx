@@ -3,6 +3,7 @@ import AccessRequestRow from './AccessRequestRow';
 import AccountApprovals from './AccountApprovals';
 import CreateMemberAccount from './CreateMemberAccount';
 import MembersTable from './MembersTable';
+import EmailChangeRequests from './EmailChangeRequests';
 
 export default function AccessManager({ requests, programs, onChanged }) {
   const [version, setVersion] = useState(0);
@@ -21,6 +22,8 @@ export default function AccessManager({ requests, programs, onChanged }) {
       />
 
       <AccountApprovals key={version} onChanged={onChanged} />
+
+      <EmailChangeRequests key={`email-${version}`} onChanged={onChanged} />
 
       {programs.length === 0 && (
         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">

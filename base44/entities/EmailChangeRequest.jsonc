@@ -1,0 +1,74 @@
+{
+  "name": "EmailChangeRequest",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Member user id requesting the change"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Member name"
+    },
+    "old_email": {
+      "type": "string",
+      "description": "Current login email"
+    },
+    "new_email": {
+      "type": "string",
+      "description": "Requested new email address"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "description": "Admin decision on the request"
+    },
+    "processed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When an administrator approved or rejected the request"
+    }
+  },
+  "required": [
+    "user_id",
+    "old_email",
+    "new_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
