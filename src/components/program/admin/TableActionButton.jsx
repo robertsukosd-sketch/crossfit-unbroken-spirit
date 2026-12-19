@@ -16,6 +16,7 @@ export default function TableActionButton({
   onClick,
   disabled = false,
   tone = 'default',
+  labelOnTouch = true,
   children,
 }) {
   return (
@@ -29,7 +30,7 @@ export default function TableActionButton({
       }`}
     >
       {children}
-      <span className="whitespace-nowrap sm:hidden">{label}</span>
+      {labelOnTouch && <span className="whitespace-nowrap sm:hidden">{label}</span>}
       <span className="pointer-events-none absolute right-full top-1/2 z-20 mr-2 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-blue-600 px-2 py-1 text-[11px] font-bold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 sm:block">
         {label}
       </span>

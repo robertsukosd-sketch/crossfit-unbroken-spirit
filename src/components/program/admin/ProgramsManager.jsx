@@ -148,7 +148,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
       </section>
 
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[640px] border-collapse text-xs">
+        <table className="w-full min-w-[520px] border-collapse text-xs">
           <thead>
             <tr className="bg-zinc-900/80 text-left">
               {['Program', 'Status', 'Default', 'Actions'].map((label) => (
@@ -253,19 +253,25 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                     <div className="flex items-center justify-end gap-1">
                       {onSetDefault && (
                         <TableActionButton
-                          label={isDefault ? 'Default' : 'Set default'}
+                          label={isDefault ? 'Default program' : 'Set as default'}
                           onClick={() => onSetDefault(program.id)}
                           disabled={isDefault}
+                          labelOnTouch={false}
                         >
                           <Star className="h-3.5 w-3.5" />
                         </TableActionButton>
                       )}
-                      <TableActionButton label="Edit" onClick={() => startEdit(program)}>
+                      <TableActionButton
+                        label="Edit"
+                        onClick={() => startEdit(program)}
+                        labelOnTouch={false}
+                      >
                         <Pencil className="h-3.5 w-3.5" />
                       </TableActionButton>
                       <TableActionButton
                         label={program.is_active ? 'Deactivate' : 'Activate'}
                         onClick={() => toggle(program)}
+                        labelOnTouch={false}
                       >
                         <Power className="h-3.5 w-3.5" />
                       </TableActionButton>
@@ -273,6 +279,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                         label="Delete"
                         tone="danger"
                         onClick={() => remove(program)}
+                        labelOnTouch={false}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </TableActionButton>
