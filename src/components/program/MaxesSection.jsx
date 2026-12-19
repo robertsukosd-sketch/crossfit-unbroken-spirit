@@ -47,7 +47,7 @@ export default function MaxesSection({ user, onSaved }) {
       >
         <Trophy className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
         <div className="min-w-0 flex-1">
-          <h2 className="text-xl font-black sm:text-2xl">My maxes</h2>
+          <h2 className="text-xl font-black sm:text-2xl">Benchmarks</h2>
           <p className="mt-1 text-sm text-gray-400">
             1RM, best times and max reps. Tap the pencil to edit a value.
           </p>
