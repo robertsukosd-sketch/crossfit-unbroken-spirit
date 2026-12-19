@@ -119,7 +119,7 @@ export default function Program() {
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="relative z-10 mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="relative z-10 mx-auto max-w-4xl px-3 py-6 sm:px-4 sm:py-8 lg:px-6 lg:py-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300">
             <ArrowLeft className="h-4 w-4" />

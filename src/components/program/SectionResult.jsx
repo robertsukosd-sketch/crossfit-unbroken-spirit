@@ -69,7 +69,7 @@ export default function SectionResult({ day, section, index, onSaved }) {
   };
 
   return (
-    <div className="mt-3 border-t border-zinc-800 pt-3">
+    <div className="mt-2.5 border-t border-zinc-800 pt-2.5 lg:mt-3 lg:pt-3">
       {editing ? (
         <div>
           <textarea
