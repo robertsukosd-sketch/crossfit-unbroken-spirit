@@ -317,14 +317,6 @@ export default function Program() {
 
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && !isExpired && (
           <>
-            {state.access?.program?.name && (
-              <div className="mt-8">
-                <p className="text-lg font-black text-sky-300 sm:text-xl">
-                  {state.access.program.name}
-                </p>
-              </div>
-            )}
-
             {!state.access?.program ? (
               <StatusScreen icon={Clock} title="No program assigned yet">
                 <p>An administrator needs to assign you a program.</p>
