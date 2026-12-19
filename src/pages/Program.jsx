@@ -114,19 +114,17 @@ export default function Program() {
     () => format(addDays(startOfWeek(parseISO(todayISO()), { weekStartsOn: 1 }), 13), 'yyyy-MM-dd'),
     []
   );
-  const maxAllowedDate = validUntil || endOfNextWeek;
+  const maxAllowedDate = validUntil && validUntil < endOfNextWeek ? validUntil : endOfNextWeek;
   const isExpired = !isAdmin && Boolean(validUntil) && todayISO() > validUntil;
   const days = state.access?.days || [];
   const earliestProgramDate = useMemo(() => {
     const list = days.map((day) => day.date).filter(Boolean).sort();
     return list[0] || null;
   }, [days]);
-  const minAllowedDate = useMemo(() => {
-    if (memberSince && earliestProgramDate) {
-      return memberSince > earliestProgramDate ? memberSince : earliestProgramDate;
-    }
-    return memberSince || earliestProgramDate || null;
-  }, [memberSince, earliestProgramDate]);
+  const minAllowedDate = useMemo(
+    () => memberSince || earliestProgramDate || null,
+    [memberSince, earliestProgramDate]
+  );
   const sortedDays = useMemo(
     () =>
       [...days]

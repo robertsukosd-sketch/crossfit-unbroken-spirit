@@ -48,8 +48,9 @@ export default function ResultsCalendar({
     };
     // The selected day's week is always reachable, even when it has no program yet.
     const offsets = [...(dates || []), selectedDate].filter(Boolean).map(offsetOf).filter((n) => n !== null);
-    const minOffset = minDate ? offsetOf(minDate) : Math.min(0, ...offsets);
     const maxOffset = maxDate ? Math.max(offsetOf(maxDate), 0) : Math.max(0, ...offsets);
+    const rawMinOffset = minDate ? offsetOf(minDate) : Math.min(0, ...offsets);
+    const minOffset = Math.min(rawMinOffset, maxOffset);
     const list = [];
     for (let offset = minOffset; offset <= maxOffset; offset += 1) {
       const start = addDays(currentWeekStart, offset * 7);
