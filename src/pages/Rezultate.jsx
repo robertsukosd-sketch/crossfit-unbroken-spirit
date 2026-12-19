@@ -4,7 +4,6 @@ import { ArrowLeft, Lock } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import MemberTopBar from '@/components/program/MemberTopBar';
-import ThemeToggle from '@/components/profile/ThemeToggle';
 import ThemeShell from '@/components/program/ThemeShell';
 import ResultsHistory from '@/components/program/ResultsHistory';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
@@ -38,7 +37,6 @@ export default function Rezultate() {
                 Back to program
               </Link>
             }
-            right={<ThemeToggle />}
           />
 
           {isLoadingAuth && (
