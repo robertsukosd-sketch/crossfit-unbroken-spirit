@@ -31,7 +31,23 @@ export default async function (req) {
       );
     }
 
-    const origin = (req.headers.get('X-Base44-App-Url') || FALLBACK_APP_URL).replace(/\/$/, '');
+    // Prefer the site the admin is using (e.g. the custom domain) so the emailed
+    // link matches it; fall back to the platform app URL.
+    let requestOrigin = '';
+    const rawOrigin = req.headers.get('Origin') || req.headers.get('Referer') || '';
+    try {
+      const parsed = new URL(rawOrigin);
+      if (parsed.protocol === 'https:' && !parsed.hostname.includes('localhost')) {
+        requestOrigin = parsed.origin;
+      }
+    } catch {
+      requestOrigin = '';
+    }
+
+    const origin = (requestOrigin || req.headers.get('X-Base44-App-Url') || FALLBACK_APP_URL).replace(
+      /\/$/,
+      ''
+    );
     const programUrl = `${origin}/program`;
 
     const sendResult = await base44.asServiceRole.integrations.Core.SendEmail({
