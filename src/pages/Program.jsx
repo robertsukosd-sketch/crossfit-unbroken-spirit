@@ -104,14 +104,17 @@ export default function Program() {
       [...days]
         .sort((a, b) => String(a.date).localeCompare(String(b.date)))
         .filter((day) => {
-          if (!memberSince) return true;
-          return day.date >= memberSince && day.date <= endOfNextWeek;
+          if (memberSince && day.date < memberSince) return false;
+          return day.date <= endOfNextWeek;
         }),
     [days, memberSince, endOfNextWeek]
   );
 
   useEffect(() => {
-    if (!sortedDays.length) return;
+    if (!sortedDays.length) {
+      setSelectedDate((prev) => prev || todayISO());
+      return;
+    }
     setSelectedDate((prev) => {
       if (prev && sortedDays.some((day) => day.date === prev)) return prev;
       const today = todayISO();
@@ -264,10 +267,6 @@ export default function Program() {
               <StatusScreen icon={Clock} title="Nu ai încă un program alocat">
                 <p>Administratorul trebuie să îți aloce un program.</p>
               </StatusScreen>
-            ) : sortedDays.length === 0 ? (
-              <StatusScreen icon={Clock} title="Programul nu are zile publicate">
-                <p>Programarea pe zile va apărea aici de îndată ce este publicată.</p>
-              </StatusScreen>
             ) : (
               <>
                 <div className="mt-6">
@@ -276,7 +275,7 @@ export default function Program() {
                     selectedDate={selectedDate}
                     onSelect={setSelectedDate}
                     minDate={memberSince || undefined}
-                    maxDate={memberSince ? endOfNextWeek : undefined}
+                    maxDate={endOfNextWeek}
                     title="Calendar program"
                     hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu program publicat."
                   />
