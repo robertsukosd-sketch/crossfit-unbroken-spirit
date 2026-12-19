@@ -1,9 +1,15 @@
 import React from 'react';
-import { CalendarDays, ShieldCheck } from 'lucide-react';
+import { CalendarClock, CalendarDays, ShieldCheck } from 'lucide-react';
 import AvatarEditor from './AvatarEditor';
 
 /** Native-app style account card for the mobile / tablet profile page. */
-export default function MobileAccountCard({ user, displayName, formatCreatedDate }) {
+export default function MobileAccountCard({
+  user,
+  displayName,
+  formatCreatedDate,
+  programStart,
+  validUntil,
+}) {
   const name = displayName || user.full_name || user.email || '';
 
   return (
@@ -40,6 +46,24 @@ export default function MobileAccountCard({ user, displayName, formatCreatedDate
             {user.created_by_admin ? 'Creat de administrator' : 'Creat personal'}
           </span>
         </div>
+        {programStart && (
+          <>
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+              <span className="flex items-center gap-2 text-sm text-gray-400">
+                <CalendarDays className="h-4 w-4 flex-shrink-0 text-sky-400" />
+                Început program
+              </span>
+              <span className="text-right text-sm font-bold text-white">{programStart}</span>
+            </div>
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+              <span className="flex items-center gap-2 text-sm text-gray-400">
+                <CalendarClock className="h-4 w-4 flex-shrink-0 text-sky-400" />
+                Valabil până la
+              </span>
+              <span className="text-right text-sm font-bold text-white">{validUntil}</span>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

@@ -24,6 +24,7 @@ import ThemeShell from '@/components/program/ThemeShell';
 import MemberMobileNav from '@/components/program/MemberMobileNav';
 import CollapsibleCard from '@/components/profile/CollapsibleCard';
 import { ADMIN_PATH } from '@/lib/adminPaths';
+import { membershipEnd } from '@/lib/membership';
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
 
@@ -51,8 +52,9 @@ function useIsDesktop() {
 
 export default function Profile() {
   const { user, isAuthenticated, isLoadingAuth } = useAuth();
-  const [displayName, setDisplayName] = useState('');
+  const [access, setAccess] = useState(null);
   const isDesktop = useIsDesktop();
+  const displayName = access?.user_name || '';
 
   useEffect(() => {
     document.title = 'Profilul meu | CrossFit Unbroken Spirit';
@@ -74,7 +76,7 @@ export default function Profile() {
     )
       .then((res) => {
         const items = Array.isArray(res) ? res : res?.items || [];
-        if (active && items[0]?.user_name) setDisplayName(items[0].user_name);
+        if (active) setAccess(items[0] || null);
       })
       .catch(() => {});
     return () => {
@@ -83,6 +85,8 @@ export default function Profile() {
   }, [user?.id]);
 
   const isAdmin = user?.role === 'admin';
+  const programStart = access?.approved_date ? formatCreatedDate(access.approved_date) : '';
+  const validUntil = access?.approved_date ? formatCreatedDate(membershipEnd(access)) : '';
 
   return (
     <ThemeShell>
@@ -186,6 +190,8 @@ export default function Profile() {
               user={user}
               displayName={displayName}
               formatCreatedDate={formatCreatedDate}
+              programStart={programStart}
+              validUntil={validUntil}
             />
 
             <p className="mb-2 mt-6 px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
@@ -266,6 +272,28 @@ export default function Profile() {
                     {user.created_by_admin ? 'Cont creat de administrator' : 'Cont creat personal'}
                   </dd>
                 </div>
+                {programStart && (
+                  <>
+                    <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
+                      <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                        Început program
+                      </dt>
+                      <dd className="mt-1 inline-flex items-center gap-1.5 font-bold text-white">
+                        <CalendarDays className="h-4 w-4 text-sky-400" />
+                        {programStart}
+                      </dd>
+                    </div>
+                    <div className="rounded-xl border border-zinc-800 bg-black/40 px-4 py-3">
+                      <dt className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                        Valabil până la
+                      </dt>
+                      <dd className="mt-1 inline-flex items-center gap-1.5 font-bold text-white">
+                        <CalendarDays className="h-4 w-4 text-sky-400" />
+                        {validUntil}
+                      </dd>
+                    </div>
+                  </>
+                )}
               </dl>
             </section>
 
