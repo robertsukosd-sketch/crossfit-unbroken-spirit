@@ -7,6 +7,22 @@
     <link rel="icon" type="image/png" sizes="16x16" href="https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/f1cefee80_favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="https://media.base44.com/images/public/69948c0d6b8aa61f49f0a23d/c211dd069_icon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var path = window.location.pathname || '';
+          var isMember = ['/program', '/profil'].some(function (p) {
+            return path.indexOf(p) === 0;
+          });
+          var light = isMember && localStorage.getItem('cfus-theme-mode') === 'light';
+          var bg = isMember ? (light ? '#f5efe0' : '#0b1026') : '#000000';
+          document.documentElement.style.colorScheme = light ? 'light' : 'dark';
+          var style = document.createElement('style');
+          style.textContent = 'html, body { background-color: ' + bg + ' !important; }';
+          document.head.appendChild(style);
+        } catch (e) {}
+      })();
+    </script>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <link rel="manifest" href="/manifest.json" />

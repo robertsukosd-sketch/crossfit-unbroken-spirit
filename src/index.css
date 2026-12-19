@@ -103,10 +103,12 @@
 }
 
 .theme-bg--dark {
+  background-color: #0b1026;
   background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/9d6b4c986fa1070ccc10fa5f19602464_mobileNavy.jpg');
 }
 
 .theme-bg--light {
+  background-color: #f5efe0;
   background-image: url('https://base44.app/api/apps/69948c0d6b8aa61f49f0a23d/files/mp/public/69948c0d6b8aa61f49f0a23d/04e6d2f41513de2945e7104a12448c9e_mobileCream.jpg');
 }
 
