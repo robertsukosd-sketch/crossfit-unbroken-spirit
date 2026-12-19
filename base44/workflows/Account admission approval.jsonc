@@ -40,10 +40,7 @@
           "call": "calculate_field",
           "with": {
             "field": "response",
-            "value": {
-              "allow": "${ .check_admission.allow // false }",
-              "reason": "${ if .check_admission.allow then null else (.check_admission.reason // \"Contul t\u0103u a\u0219teapt\u0103 aprobarea unui administrator.\") end }"
-            }
+            "value": "${ if (.check_admission.allow // false) then {\"allow\": true} else {\"allow\": false, \"reason\": (.check_admission.reason // \"Your account is waiting for an administrator's approval.\")} end }"
           },
           "then": "end",
           "x-base44": {

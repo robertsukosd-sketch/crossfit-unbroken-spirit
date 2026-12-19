@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
-const PENDING_REASON = 'Contul tău așteaptă aprobarea unui administrator.';
-const REJECTED_REASON = 'Cererea de cont a fost respinsă. Contactează sala pentru detalii.';
+const PENDING_REASON = 'Your account is waiting for an administrator\'s approval.';
+const REJECTED_REASON = 'Your account request was rejected. Contact the gym for details.';
 
 export default async function (req) {
   try {
@@ -10,7 +10,7 @@ export default async function (req) {
 
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return Response.json({ allow: false, reason: 'Adresa de email nu este validă.' });
+      return Response.json({ allow: false, reason: 'The email address is not valid.' });
     }
     const fullName = typeof body.full_name === 'string' ? body.full_name.trim().slice(0, 200) : '';
     const authMethod = typeof body.auth_method === 'string' ? body.auth_method.slice(0, 40) : '';
