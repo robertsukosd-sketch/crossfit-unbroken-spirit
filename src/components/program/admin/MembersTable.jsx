@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pencil, Check, X, Ban, Trash2, Send, Link2, Euro } from 'lucide-react';
+import { Pencil, Check, X, Ban, Trash2, Send, Link2, Euro, Shield, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
 import TableActionButton from './TableActionButton';
@@ -356,23 +356,24 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       Admin
                     </span>
                     {memberUser ? (
-                      <button
-                        type="button"
+                      <TableActionButton
+                        label={
+                          memberUser.id === currentUserId
+                            ? 'Cannot change your own role'
+                            : memberUser.role === 'admin'
+                              ? 'Remove admin'
+                              : 'Make admin'
+                        }
                         onClick={() => toggleAdmin(request, memberUser)}
                         disabled={busyId === request.id || memberUser.id === currentUserId}
-                        title={
-                          memberUser.id === currentUserId
-                            ? 'You cannot change your own role'
-                            : 'Toggle administrator access'
-                        }
-                        className={`rounded-full border px-2.5 py-1 text-xs font-bold transition disabled:opacity-40 ${
-                          memberUser.role === 'admin'
-                            ? 'border-sky-400 bg-sky-500/25 text-sky-100 hover:bg-sky-500/40'
-                            : 'border-zinc-700 text-gray-300 hover:border-sky-400 hover:text-sky-200'
-                        }`}
+                        tone={memberUser.role === 'admin' ? 'primary' : 'default'}
                       >
-                        {memberUser.role === 'admin' ? 'Admin' : 'Make admin'}
-                      </button>
+                        {memberUser.role === 'admin' ? (
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                        ) : (
+                          <Shield className="h-3.5 w-3.5" />
+                        )}
+                      </TableActionButton>
                     ) : (
                       <span className="text-xs text-gray-500">—</span>
                     )}
