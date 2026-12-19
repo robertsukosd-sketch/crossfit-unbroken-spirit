@@ -33,7 +33,7 @@ export default function TableActionButton({
       {labelOnTouch && (
         <span className="hidden whitespace-nowrap [@media(hover:none)]:inline">{label}</span>
       )}
-      <span className="pointer-events-none absolute right-full top-1/2 z-20 mr-2 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-blue-600 px-2 py-1 text-[11px] font-bold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 [@media(hover:hover)]:block">
+      <span className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 hidden whitespace-nowrap rounded-full bg-blue-600 px-2 py-1 text-[11px] font-bold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 [@media(hover:hover)]:block">
         {label}
       </span>
     </button>
