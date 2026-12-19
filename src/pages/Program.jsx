@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { addDays, format, parseISO, startOfWeek } from 'date-fns';
 import { ArrowLeft, LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -8,7 +8,6 @@ import Logo from '@/components/landing/Logo';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
-import ResultsHistory from '@/components/program/ResultsHistory';
 import { todayISO } from '@/lib/programUtils';
 import { addCalendarMonth, formatMembershipDate } from '@/lib/membership';
 import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
@@ -29,11 +28,9 @@ function StatusScreen({ icon: Icon, title, children, action }) {
 
 export default function Program() {
   const { user, isAuthenticated, isLoadingAuth } = useAuth();
-  const location = useLocation();
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
   const [selectedDate, setSelectedDate] = useState(null);
   const [maxes, setMaxes] = useState({});
-  const [resultsVersion, setResultsVersion] = useState(0);
   const inviteToken = useMemo(
     () => new URLSearchParams(window.location.search).get('invite'),
     []
@@ -154,12 +151,6 @@ export default function Program() {
       return chosen.date;
     });
   }, [sortedDays]);
-
-  useEffect(() => {
-    if (location.hash !== '#rezultate') return;
-    const el = document.getElementById('istoric-rezultate');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [location.hash, state.loading]);
 
   const selectedDay = sortedDays.find((day) => day.date === selectedDate) || null;
   const status = state.access?.status;
@@ -328,11 +319,7 @@ export default function Program() {
 
                 <div className="mt-4">
                   {selectedDay ? (
-                    <ProgramDayCard
-                      day={selectedDay}
-                      maxes={maxes}
-                      onResultSaved={() => setResultsVersion((v) => v + 1)}
-                    />
+                    <ProgramDayCard day={selectedDay} maxes={maxes} />
                   ) : (
                     <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 text-center text-sm text-gray-400">
                       Nu există program publicat pentru această zi. Alege o zi marcată cu punct albastru.
@@ -341,8 +328,6 @@ export default function Program() {
                 </div>
               </>
             )}
-
-            <ResultsHistory key={resultsVersion} />
           </>
         )}
           </>

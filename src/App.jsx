@@ -15,6 +15,7 @@ import ArticlesAdmin from './pages/ArticlesAdmin';
 import AntrenamentDeGrup from './pages/AntrenamentDeGrup';
 import Program from './pages/Program';
 import Profile from './pages/Profile';
+import Rezultate from './pages/Rezultate';
 import ProgramAdmin from './pages/ProgramAdmin';
 import AdminRoute from '@/components/AdminRoute';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -102,6 +103,7 @@ const AuthenticatedApp = () => {
       <Route path="/antrenament-de-grup-bucuresti" element={<AntrenamentDeGrup />} />
       <Route path="/program" element={<Program />} />
       <Route path="/profil" element={<Profile />} />
+      <Route path="/rezultate" element={<Rezultate />} />
       <Route path="/program-admin-x7k2-9pqr" element={<AdminRoute><ProgramAdmin /></AdminRoute>} />
       {CLEAN_LINK_PATHS.map((path) => (
         <Route

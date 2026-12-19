@@ -1,40 +1,23 @@
 import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { UserRound, CalendarDays, History, Settings, LogOut } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 
-const RESULTS_ID = 'istoric-rezultate';
-
 /** App-style bottom navigation for members on mobile and tablet. */
 export default function MemberMobileNav() {
   const { user } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   const isAdmin = user?.role === 'admin';
   const isProgram = location.pathname === '/program';
   const isProfile = location.pathname === '/profil';
-  const isResults = isProgram && location.hash === '#rezultate';
-
-  const goResults = () => {
-    if (isProgram) {
-      document.getElementById(RESULTS_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      navigate('/program#rezultate');
-    }
-  };
+  const isResults = location.pathname === '/rezultate';
 
   const items = [
     { key: 'profile', label: 'Profil', icon: UserRound, active: isProfile, to: '/profil' },
-    {
-      key: 'program',
-      label: 'Program',
-      icon: CalendarDays,
-      active: isProgram && !isResults,
-      to: '/program',
-    },
-    { key: 'results', label: 'Rezultate', icon: History, active: isResults, onClick: goResults },
+    { key: 'program', label: 'Program', icon: CalendarDays, active: isProgram, to: '/program' },
+    { key: 'results', label: 'Rezultate', icon: History, active: isResults, to: '/rezultate' },
   ];
   if (isAdmin) {
     items.push({
