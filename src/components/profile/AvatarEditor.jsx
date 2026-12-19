@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Camera, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import AvatarCropDialog from './AvatarCropDialog';
 
 /** Round avatar with an edit overlay: uploads a private image and stores its URI on the user. */
 export default function AvatarEditor({ user, size = 64 }) {
@@ -8,6 +9,7 @@ export default function AvatarEditor({ user, size = 64 }) {
   const [signed, setSigned] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [pendingFile, setPendingFile] = useState(null);
   const inputRef = useRef(null);
 
   const name = user?.full_name || user?.email || '';
@@ -37,7 +39,7 @@ export default function AvatarEditor({ user, size = 64 }) {
     };
   }, [uri]);
 
-  const handleFile = async (event) => {
+  const handleFile = (event) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
@@ -45,10 +47,18 @@ export default function AvatarEditor({ user, size = 64 }) {
       setError('Alege o imagine.');
       return;
     }
+    setError('');
+    setPendingFile(file);
+  };
+
+  const saveCropped = async (croppedFile) => {
+    setPendingFile(null);
     setBusy(true);
     setError('');
     try {
-      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({
+        file: croppedFile,
+      });
       await base44.auth.updateMe({ avatar_uri: file_uri });
       setUri(file_uri);
     } catch (e) {
@@ -103,6 +113,12 @@ export default function AvatarEditor({ user, size = 64 }) {
         </button>
       )}
       <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
+      <AvatarCropDialog
+        file={pendingFile}
+        open={Boolean(pendingFile)}
+        onCancel={() => setPendingFile(null)}
+        onConfirm={saveCropped}
+      />
       {error && (
         <p className="absolute left-0 top-full mt-1 w-44 text-xs text-red-400">{error}</p>
       )}
