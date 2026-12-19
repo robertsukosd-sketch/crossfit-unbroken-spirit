@@ -42,7 +42,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
       );
       setDays(res.items || []);
     } catch (e) {
-      setError(e.message || 'Nu am putut încărca zilele.');
+      setError(e.message || 'Could not load the days.');
     }
     setLoading(false);
   }, []);
@@ -61,7 +61,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
         (day) => day.date === draft.date && day.program_id === programId && day.id !== draft.id
       );
       if (duplicate) {
-        setError(`Există deja o zi publicată pentru data ${draft.date}. Editează ziua existentă.`);
+        setError(`A day is already published for ${draft.date}. Edit the existing day.`);
         setSaving(false);
         return;
       }
@@ -92,7 +92,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
       setSelectedDate(draft.date);
       await loadDays(programId);
     } catch (e) {
-      setError(e.message || 'Nu am putut salva ziua.');
+      setError(e.message || 'Could not save the day.');
     }
     setSaving(false);
   };
@@ -109,13 +109,13 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
       await loadDays(programId);
       return true;
     } catch (e) {
-      setError(e.message || 'Nu am putut salva secțiunea.');
+      setError(e.message || 'Could not save the section.');
       return false;
     }
   };
 
   const deleteSection = async (day, index) => {
-    if (!window.confirm('Ștergi această secțiune din program? Rezultatele membrilor rămân păstrate.')) return;
+    if (!window.confirm('Delete this section from the program? Member results are kept.')) return;
     setError('');
     try {
       const prevSections = day.sections || [];
@@ -124,25 +124,25 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
       await syncResultsAfterSectionsChange(day.id, prevSections, sections);
       await loadDays(programId);
     } catch (e) {
-      setError(e.message || 'Nu am putut șterge secțiunea.');
+      setError(e.message || 'Could not delete the section.');
     }
   };
 
   const removeDay = async (day) => {
-    if (!window.confirm(`Ștergi ziua din ${day.date}? Rezultatele membrilor pentru această zi rămân păstrate.`)) return;
+    if (!window.confirm(`Delete the day ${day.date}? Member results for this day are kept.`)) return;
     setError('');
     try {
       await base44.entities.ProgramDay.delete(day.id);
       await loadDays(programId);
     } catch (e) {
-      setError(e.message || 'Nu am putut șterge ziua.');
+      setError(e.message || 'Could not delete the day.');
     }
   };
 
   if (programs.length === 0) {
     return (
       <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
-        Creează mai întâi un program în tabul „Programe”.
+        Create a program first in the "Programs" tab.
       </p>
     );
   }
@@ -159,7 +159,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
           {programs.map((program) => (
             <option key={program.id} value={program.id}>
               {program.name}
-              {program.is_active ? '' : ' (inactiv)'}
+              {program.is_active ? '' : ' (inactive)'}
             </option>
           ))}
         </select>
@@ -190,8 +190,8 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
         selectedDate={selectedDate}
         onSelect={setSelectedDate}
         monthPicker
-        title="Calendar zile"
-        hint="Alege o zi din calendar sau navighează între săptămâni. Punctul albastru marchează zilele cu program publicat."
+        title="Days calendar"
+        hint="Pick a day from the calendar or move between weeks. The blue dot marks days with a published program."
       />
       <SelectedDayProgram
         date={selectedDate}
@@ -205,7 +205,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
         onDeleteSection={(index) => deleteSection(selectedDay, index)}
       />
 
-      {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
+      {loading && <p className="text-sm text-gray-400">Loading...</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
     </div>
   );

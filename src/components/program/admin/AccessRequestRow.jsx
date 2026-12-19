@@ -10,9 +10,9 @@ const STATUS_STYLES = {
 };
 
 const STATUS_LABELS = {
-  pending: 'În așteptare',
-  approved: 'Aprobat',
-  rejected: 'Respins',
+  pending: 'Pending',
+  approved: 'Approved',
+  rejected: 'Rejected',
 };
 
 export default function AccessRequestRow({ request, programs, onChanged }) {
@@ -35,14 +35,14 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
       await base44.entities.AccessRequest.update(request.id, data);
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut salva.');
+      setError(e.message || 'Could not save.');
     }
     setBusy(false);
   };
 
   const approve = () => {
     if (!programId) {
-      setError('Alege un program mai întâi.');
+      setError('Choose a program first.');
       return;
     }
     const today = new Date().toISOString().slice(0, 10);
@@ -69,7 +69,7 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
             <span className={`rounded-full px-2 py-0.5 font-bold ${STATUS_STYLES[request.status]}`}>
               {STATUS_LABELS[request.status]}
             </span>
-            {request.invite_label && <span>Invitație: {request.invite_label}</span>}
+            {request.invite_label && <span>Invite: {request.invite_label}</span>}
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
             disabled={busy}
             className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
           >
-            <option value="">Alege program</option>
+            <option value="">Choose program</option>
             {selectablePrograms.map((program) => (
               <option key={program.id} value={program.id}>
                 {program.name}
@@ -96,7 +96,7 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
               className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
             >
               <Check className="h-3.5 w-3.5" />
-              Aprobă
+              Approve
             </button>
           )}
           {request.status !== 'rejected' && (
@@ -107,7 +107,7 @@ export default function AccessRequestRow({ request, programs, onChanged }) {
               className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-50"
             >
               {request.status === 'approved' ? <Ban className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
-              {request.status === 'approved' ? 'Retrage accesul' : 'Respinge'}
+              {request.status === 'approved' ? 'Revoke access' : 'Reject'}
             </button>
           )}
         </div>

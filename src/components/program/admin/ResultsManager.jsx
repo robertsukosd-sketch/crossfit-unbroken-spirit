@@ -62,7 +62,7 @@ export default function ResultsManager() {
           }))
         );
       } catch (e) {
-        if (active) setError(e.message || 'Nu am putut încărca rezultatele.');
+        if (active) setError(e.message || 'Could not load the results.');
       }
       if (active) setLoading(false);
     })();
@@ -96,7 +96,7 @@ export default function ResultsManager() {
           dayItems[0];
         const secs = (day?.sections || []).map((s, i) => ({
           index: i,
-          title: s.title || `Secțiunea ${i + 1}`,
+          title: s.title || `Section ${i + 1}`,
           content: s.content || '',
         }));
         const known = new Set(secs.map((s) => s.index));
@@ -106,7 +106,7 @@ export default function ResultsManager() {
             if (!extras.has(r.section_index)) {
               extras.set(r.section_index, {
                 index: r.section_index,
-                title: r.section_title || 'Secțiune fără titlu',
+                title: r.section_title || 'Untitled section',
                 content: '',
                 deleted: Boolean(r.section_deleted),
                 dayGone: !day,
@@ -117,7 +117,7 @@ export default function ResultsManager() {
         const extraSecs = [...extras.values()].sort((a, b) => a.index - b.index);
         setSections([...secs, ...extraSecs]);
       } catch (e) {
-        if (active) setError(e.message || 'Nu am putut încărca ziua.');
+        if (active) setError(e.message || 'Could not load the day.');
       }
       if (active) setLoadingDay(false);
     })();
@@ -139,7 +139,7 @@ export default function ResultsManager() {
         });
       }
     });
-    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'ro'));
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
   }, [members, programs, results]);
 
   const resultFor = (userId, sectionIndex) =>
@@ -150,13 +150,13 @@ export default function ResultsManager() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg font-black sm:text-xl">Rezultatele membrilor</h2>
+        <h2 className="text-lg font-black sm:text-xl">Member results</h2>
         <p className="mt-1 text-sm text-gray-400">
-          Rezultatele tuturor membrilor pe fiecare zi de program, pe toată perioada.
+          All members' results for every program day, across the full history.
         </p>
       </div>
 
-      {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
+      {loading && <p className="text-sm text-gray-400">Loading...</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
 
       {!loading && (
@@ -168,15 +168,15 @@ export default function ResultsManager() {
             setSelectedDate(date);
           }}
           monthPicker
-          title="Calendar rezultate"
+          title="Results calendar"
         />
       )}
 
-      {loadingDay && <p className="text-sm text-gray-400">Se încarcă ziua...</p>}
+      {loadingDay && <p className="text-sm text-gray-400">Loading day...</p>}
 
       {!loading && !loadingDay && !hasDayContent && (
         <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-gray-400">
-          Nu există program sau rezultate pentru această zi.
+          No program or results for this day.
         </p>
       )}
 
@@ -186,10 +186,10 @@ export default function ResultsManager() {
             <thead>
               <tr className="bg-zinc-900/80 text-left">
                 <th className="w-56 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
-                  Membru
+                  Member
                 </th>
                 <th className="px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
-                  Rezultate
+                  Results
                 </th>
               </tr>
             </thead>
@@ -197,7 +197,7 @@ export default function ResultsManager() {
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={2} className="px-3 py-4 text-sm text-gray-400">
-                    Niciun membru pentru această zi.
+                    No members for this day.
                   </td>
                 </tr>
               )}
@@ -248,7 +248,7 @@ export default function ResultsManager() {
                               </p>
                               {section.deleted && (
                                 <span className="mt-1 inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-300">
-                                  Secțiune ștearsă
+                                  Deleted section
                                 </span>
                               )}
                               <p
@@ -261,15 +261,15 @@ export default function ResultsManager() {
                               {expanded && (
                                 <div className="mt-2 border-t border-zinc-700/80 pt-2">
                                   <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                                    Programul secțiunii
+                                    Section program
                                   </p>
                                   {section.deleted ? (
                                     <p className="mt-1 text-xs text-gray-500">
-                                      Secțiunea a fost ștearsă din program. Rezultatul membrului a fost păstrat.
+                                      The section was removed from the program. The member's result was kept.
                                     </p>
                                   ) : section.dayGone ? (
                                     <p className="mt-1 text-xs text-gray-500">
-                                      Programarea acestei zile a fost ștearsă din program. Rezultatul membrului a fost păstrat.
+                                      The schedule for this day was removed from the program. The member's result was kept.
                                     </p>
                                   ) : section.content ? (
                                     <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
@@ -277,7 +277,7 @@ export default function ResultsManager() {
                                     </p>
                                   ) : (
                                     <p className="mt-1 text-xs text-gray-500">
-                                      Secțiunea nu are conținut în program.
+                                      The section has no content in the program.
                                     </p>
                                   )}
                                 </div>

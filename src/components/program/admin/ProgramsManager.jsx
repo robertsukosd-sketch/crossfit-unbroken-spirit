@@ -28,7 +28,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
   const saveEdit = async (program) => {
     const trimmed = editName.trim();
     if (!trimmed) {
-      setError('Introdu numele programului.');
+      setError('Enter the program name.');
       return;
     }
     setSavingEdit(true);
@@ -41,7 +41,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
       cancelEdit();
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut salva programul.');
+      setError(e.message || 'Could not save the program.');
     }
     setSavingEdit(false);
   };
@@ -49,7 +49,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
   const create = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      setError('Introdu numele programului.');
+      setError('Enter the program name.');
       return;
     }
     setBusy(true);
@@ -64,7 +64,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
       setDescription('');
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut salva programul.');
+      setError(e.message || 'Could not save the program.');
     }
     setBusy(false);
   };
@@ -75,12 +75,12 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
       await base44.entities.TrainingProgram.update(program.id, { is_active: !program.is_active });
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut actualiza programul.');
+      setError(e.message || 'Could not update the program.');
     }
   };
 
   const remove = async (program) => {
-    if (!window.confirm(`Ștergi programul „${program.name}”?`)) return;
+    if (!window.confirm(`Delete the program "${program.name}"?`)) return;
     setError('');
     try {
       await base44.entities.TrainingProgram.delete(program.id);
@@ -91,25 +91,25 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
       );
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut șterge programul.');
+      setError(e.message || 'Could not delete the program.');
     }
   };
 
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <h3 className="text-lg font-black">Adaugă program</h3>
+        <h3 className="text-lg font-black">Add program</h3>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Nume program (ex. Program Forță)"
+            placeholder="Program name (e.g. Strength Program)"
             className="rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
           />
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Descriere scurtă (opțional)"
+            placeholder="Short description (optional)"
             className="rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
@@ -120,14 +120,14 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
           className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50"
         >
           <Plus className="h-4 w-4" />
-          {busy ? 'Se salvează...' : 'Adaugă program'}
+          {busy ? 'Saving...' : 'Add program'}
         </button>
         {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
       </div>
 
       <div className="space-y-3">
         {programs.length === 0 && (
-          <p className="text-sm text-gray-400">Nu există programe încă. Creează primul program mai sus.</p>
+          <p className="text-sm text-gray-400">No programs yet. Create the first one above.</p>
         )}
         {programs.map((program) => (
           <div
@@ -140,13 +140,13 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                   <input
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    placeholder="Nume program"
+                    placeholder="Program name"
                     className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                   <input
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    placeholder="Descriere scurtă (opțional)"
+                    placeholder="Short description (optional)"
                     className="rounded-xl border border-zinc-700 bg-black px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
@@ -157,14 +157,14 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                     disabled={savingEdit}
                     className="rounded-full bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
                   >
-                    {savingEdit ? 'Se salvează...' : 'Salvează'}
+                    {savingEdit ? 'Saving...' : 'Save'}
                   </button>
                   <button
                     type="button"
                     onClick={cancelEdit}
                     className="rounded-full border border-zinc-700 px-4 py-1.5 text-xs font-bold text-gray-200 hover:border-zinc-500"
                   >
-                    Anulează
+                    Cancel
                   </button>
                 </div>
               </>
@@ -183,12 +183,12 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                           : 'bg-zinc-700 text-zinc-300'
                       }`}
                     >
-                      {program.is_active ? 'Activ' : 'Inactiv'}
+                      {program.is_active ? 'Active' : 'Inactive'}
                     </span>
                     {defaultProgramId === program.id && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-sky-300">
                         <Star className="h-3 w-3 fill-current" />
-                        Implicit
+                        Default
                       </span>
                     )}
                   </div>
@@ -202,7 +202,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                       className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
                     >
                       <Star className="h-3.5 w-3.5" />
-                      {defaultProgramId === program.id ? 'Program implicit' : 'Setează implicit'}
+                      {defaultProgramId === program.id ? 'Default program' : 'Set as default'}
                     </button>
                   )}
                   <button
@@ -211,7 +211,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                     className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
                   >
                     <Pencil className="h-3.5 w-3.5" />
-                    Editează
+                    Edit
                   </button>
                   <button
                     type="button"
@@ -219,7 +219,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                     className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
                   >
                     <Power className="h-3.5 w-3.5" />
-                    {program.is_active ? 'Dezactivează' : 'Activează'}
+                    {program.is_active ? 'Deactivate' : 'Activate'}
                   </button>
                   <button
                     type="button"
@@ -227,7 +227,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                     className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    Șterge
+                    Delete
                   </button>
                 </div>
               </>

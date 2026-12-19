@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarRange, Upload } from 'lucide-react';
 import { startOfWeek, addDays, format } from 'date-fns';
-import { ro } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 import { base44 } from '@/api/base44Client';
 import { formatProgramDate } from '@/lib/programUtils';
 import { syncResultsAfterSectionsChange } from '@/lib/programResultsSync';
@@ -11,14 +11,14 @@ function weekLabel(monday) {
   const range =
     monday.getMonth() === sunday.getMonth()
       ? `${format(monday, 'd')}-${format(sunday, 'd')}`
-      : `${format(monday, 'd MMM', { locale: ro })} – ${format(sunday, 'd MMM', { locale: ro })}`;
-  return `Săptămâna ${range}`;
+      : `${format(monday, 'd MMM', { locale: enUS })} – ${format(sunday, 'd MMM', { locale: enUS })}`;
+  return `Week ${range}`;
 }
 
 function errorText(error, fallback) {
   const status = error?.response?.status ?? error?.status;
   if (status === 401 || error?.response?.data?.error === 'Unauthorized') {
-    return 'Sesiunea ta a expirat. Autentifică-te din nou și reîncearcă.';
+    return 'Your session expired. Log in again and retry.';
   }
   return error?.response?.data?.error || error?.message || fallback;
 }
@@ -62,7 +62,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
       setResult({ days: data.days || [], warnings: data.warnings || [] });
       setFileName(file.name);
     } catch (e) {
-      setError(errorText(e, 'Nu am putut citi fișierul Excel.'));
+      setError(errorText(e, 'Could not read the Excel file.'));
     }
     setParsing(false);
   };
@@ -103,12 +103,12 @@ export default function WeekImportPanel({ programId, days, onImported }) {
           created += 1;
         }
       }
-      setDone(`Import finalizat: ${created} zile noi, ${updated} zile actualizate.`);
+      setDone(`Import complete: ${created} new days, ${updated} updated days.`);
       setResult(null);
       setFileName('');
       await onImported(dateForDay(parsedDays[0]));
     } catch (e) {
-      setError(errorText(e, 'Nu am putut salva programarea.'));
+      setError(errorText(e, 'Could not save the schedule.'));
     }
     setImporting(false);
   };
@@ -117,7 +117,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
       <p className="flex items-center gap-2 font-bold text-white">
         <CalendarRange className="h-4 w-4 text-sky-400" />
-        Import săptămână din Excel
+        Import week from Excel
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -144,7 +144,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
           <Upload className="h-4 w-4" />
-          {parsing ? 'Se citește...' : 'Importă fișier .xlsx'}
+          {parsing ? 'Reading...' : 'Import .xlsx file'}
           <input
             type="file"
             accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -163,7 +163,7 @@ export default function WeekImportPanel({ programId, days, onImported }) {
           {fileName && <p className="text-xs text-gray-400">{fileName}</p>}
           {result.days.length === 0 && (
             <p className="text-sm text-amber-200">
-              Nu am găsit nicio zi cu dată și secțiuni în fișier.
+              No day with a date and sections was found in the file.
             </p>
           )}
           {result.days.map((day) => {
@@ -176,14 +176,14 @@ export default function WeekImportPanel({ programId, days, onImported }) {
               >
                 <span className="text-sm font-bold text-white">{formatProgramDate(date)}</span>
                 <span className="text-xs text-gray-400">
-                  {day.sections.length} {day.sections.length === 1 ? 'secțiune' : 'secțiuni'}
+                  {day.sections.length} {day.sections.length === 1 ? 'section' : 'sections'}
                 </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                     exists ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-300'
                   }`}
                 >
-                  {exists ? 'Înlocuiește ziua existentă' : 'Zi nouă'}
+                  {exists ? 'Replaces existing day' : 'New day'}
                 </span>
               </div>
             );
@@ -201,8 +201,8 @@ export default function WeekImportPanel({ programId, days, onImported }) {
               className="mt-2 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500 disabled:opacity-50"
             >
               {importing
-                ? 'Se importă...'
-                : `Importă ${result.days.length} ${result.days.length === 1 ? 'zi' : 'zile'}`}
+                ? 'Importing...'
+                : `Import ${result.days.length} ${result.days.length === 1 ? 'day' : 'days'}`}
             </button>
           )}
         </div>

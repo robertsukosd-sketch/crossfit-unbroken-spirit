@@ -3,7 +3,7 @@ import { Plus, Pencil, Check, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 
-/** "Adaugă rezultat" for one section of a program day, with a single editable field. */
+/** "Add result" for one section of a program day, with a single editable field. */
 export default function SectionResult({ day, section, index, onSaved }) {
   const { user } = useAuth();
   const [record, setRecord] = useState(null);

@@ -20,12 +20,12 @@ export default function SectionEditor({ section, saving, onSave, onCancel }) {
     const title = draft.title.trim();
     const cleaned = draft.youtube_links.filter((link) => link.url.trim());
     if (!title && !draft.content.trim() && cleaned.length === 0) {
-      setError('Completează titlul sau conținutul secțiunii.');
+      setError('Fill in the section title or content.');
       return;
     }
     for (const link of cleaned) {
       if (!isYouTubeUrl(link.url.trim())) {
-        setError(`Linkul „${link.url.trim()}” nu este un link YouTube valid.`);
+        setError(`"${link.url.trim()}" is not a valid YouTube link.`);
         return;
       }
     }
@@ -49,7 +49,7 @@ export default function SectionEditor({ section, saving, onSave, onCancel }) {
           className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
         >
           <Check className="h-3.5 w-3.5" />
-          {saving ? 'Se salvează...' : 'Salvează'}
+          {saving ? 'Saving...' : 'Save'}
         </button>
         <button
           type="button"
@@ -57,7 +57,7 @@ export default function SectionEditor({ section, saving, onSave, onCancel }) {
           disabled={saving}
           className="rounded-full border border-zinc-700 px-4 py-1.5 text-xs font-bold text-gray-200 hover:border-zinc-500"
         >
-          Anulează
+          Cancel
         </button>
       </div>
     </div>

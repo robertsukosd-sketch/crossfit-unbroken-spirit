@@ -33,7 +33,7 @@ export default function SectionFields({ section, onChange, onRemove }) {
         <input
           value={section.title || ''}
           onChange={(e) => onChange({ title: e.target.value })}
-          placeholder="Titlu secțiune (ex. Încălzire, Forță, WOD)"
+          placeholder="Section title (e.g. Warm-up, Strength, WOD)"
           className={`${inputClass} font-bold`}
         />
         {onRemove && (
@@ -41,7 +41,7 @@ export default function SectionFields({ section, onChange, onRemove }) {
             type="button"
             onClick={onRemove}
             className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
-            aria-label="Șterge secțiunea"
+            aria-label="Delete section"
           >
             <X className="h-4 w-4" />
           </button>
@@ -52,7 +52,7 @@ export default function SectionFields({ section, onChange, onRemove }) {
         value={section.content || ''}
         onChange={(e) => onChange({ content: e.target.value })}
         rows={5}
-        placeholder="Conținutul secțiunii"
+        placeholder="Section content"
         className={`${inputClass} mt-2`}
       />
 
@@ -64,7 +64,7 @@ export default function SectionFields({ section, onChange, onRemove }) {
               <input
                 value={link.label}
                 onChange={(e) => updateLink(index, { label: e.target.value })}
-                placeholder="Titlu video (opțional)"
+                placeholder="Video title (optional)"
                 className={`${inputClass} sm:w-40`}
               />
               <input
@@ -77,7 +77,7 @@ export default function SectionFields({ section, onChange, onRemove }) {
                 type="button"
                 onClick={() => removeLink(index)}
                 className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-red-500/50 hover:text-red-300"
-                aria-label="Șterge linkul"
+                aria-label="Delete link"
               >
                 <X className="h-4 w-4" />
               </button>

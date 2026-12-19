@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { format, parseISO, isValid } from 'date-fns';
-import { ro } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
@@ -18,7 +18,7 @@ export default function DatePickerField({ value, onChange }) {
           className="flex w-full items-center justify-between gap-2 rounded-xl border border-zinc-700 bg-black px-3 py-2 text-left text-sm text-white focus:border-blue-500 focus:outline-none"
         >
           <span className={selected ? '' : 'text-zinc-500'}>
-            {selected ? format(selected, 'EEEE, d MMMM yyyy', { locale: ro }) : 'Alege data'}
+            {selected ? format(selected, 'EEEE, d MMMM yyyy', { locale: enUS }) : 'Pick a date'}
           </span>
           <CalendarIcon className="h-4 w-4 flex-shrink-0 text-sky-400" />
         </button>
@@ -32,7 +32,7 @@ export default function DatePickerField({ value, onChange }) {
             onChange(date ? format(date, 'yyyy-MM-dd') : '');
             setOpen(false);
           }}
-          locale={ro}
+          locale={enUS}
           initialFocus
         />
       </PopoverContent>

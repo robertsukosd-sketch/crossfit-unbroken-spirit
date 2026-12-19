@@ -28,25 +28,25 @@ export default function InvitesManager({ invites, onChanged }) {
       const token = newInviteToken();
       await base44.entities.InviteLink.create({
         token,
-        label: label.trim() || 'Membru',
+        label: label.trim() || 'Member',
         status: 'active',
       });
       setLabel('');
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut crea invitația.');
+      setError(e.message || 'Could not create the invite.');
     }
     setBusy(false);
   };
 
   const revoke = async (invite) => {
-    if (!window.confirm('Revoci această invitație? Linkul nu va mai funcționa.')) return;
+    if (!window.confirm('Revoke this invite? The link will stop working.')) return;
     setError('');
     try {
       await base44.entities.InviteLink.update(invite.id, { status: 'revoked' });
       await onChanged();
     } catch (e) {
-      setError(e.message || 'Nu am putut revoca invitația.');
+      setError(e.message || 'Could not revoke the invite.');
     }
   };
 
@@ -56,27 +56,27 @@ export default function InvitesManager({ invites, onChanged }) {
       setCopiedId(invite.id);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {
-      setError('Nu am putut copia automat. Selectează linkul și copiază-l manual.');
+      setError('Could not copy automatically. Select the link and copy it manually.');
     }
   };
 
   const shareWhatsApp = (invite) => {
-    const text = `Salut! Ai fost invitat(ă) la programul de antrenament CrossFit Unbroken Spirit. Creează-ți cont aici: ${inviteUrl(invite.token)}`;
+    const text = `Hi! You have been invited to the CrossFit Unbroken Spirit training program. Create your account here: ${inviteUrl(invite.token)}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <h3 className="text-lg font-black">Creează link de invitație</h3>
+        <h3 className="text-lg font-black">Create invite link</h3>
         <p className="mt-1 text-sm text-gray-400">
-          Linkul poate fi trimis pe WhatsApp. Persoana se autentifică sau își creează cont, apoi cererea ajunge la tine spre aprobare.
+          The link can be sent on WhatsApp. The person logs in or creates an account, then the request comes to you for approval.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <input
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            placeholder="Pentru cine (ex. Andrei, grupa 7:00)"
+            placeholder="For who (e.g. Andrei, 7:00 class)"
             className="min-w-[220px] flex-1 rounded-xl border border-zinc-700 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
           />
           <button
@@ -86,7 +86,7 @@ export default function InvitesManager({ invites, onChanged }) {
             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
-            {busy ? 'Se creează...' : 'Generează link'}
+            {busy ? 'Creating...' : 'Generate link'}
           </button>
         </div>
         {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
@@ -94,7 +94,7 @@ export default function InvitesManager({ invites, onChanged }) {
 
       <div className="space-y-3">
         {invites.length === 0 && (
-          <p className="text-sm text-gray-400">Nu există invitații încă.</p>
+          <p className="text-sm text-gray-400">No invites yet.</p>
         )}
         {invites.map((invite) => {
           const active = invite.status === 'active';
@@ -105,7 +105,7 @@ export default function InvitesManager({ invites, onChanged }) {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <p className="font-bold text-white">{invite.label || 'Membru'}</p>
+                  <p className="font-bold text-white">{invite.label || 'Member'}</p>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                       active
@@ -113,7 +113,7 @@ export default function InvitesManager({ invites, onChanged }) {
                         : 'bg-zinc-700 text-zinc-300'
                     }`}
                   >
-                    {active ? 'Activ' : 'Revocat'}
+                    {active ? 'Active' : 'Revoked'}
                   </span>
                 </div>
                 {active && (
@@ -126,12 +126,12 @@ export default function InvitesManager({ invites, onChanged }) {
                       {copiedId === invite.id ? (
                         <>
                           <Check className="h-3.5 w-3.5" />
-                          Copiat
+                          Copied
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          Copiază
+                          Copy
                         </>
                       )}
                     </button>
@@ -141,7 +141,7 @@ export default function InvitesManager({ invites, onChanged }) {
                       className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
-                      Trimite pe WhatsApp
+                      Send on WhatsApp
                     </button>
                     <button
                       type="button"
@@ -149,7 +149,7 @@ export default function InvitesManager({ invites, onChanged }) {
                       className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10"
                     >
                       <Ban className="h-3.5 w-3.5" />
-                      Revocă
+                      Revoke
                     </button>
                   </div>
                 )}

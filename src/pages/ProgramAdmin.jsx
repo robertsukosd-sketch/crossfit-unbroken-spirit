@@ -12,11 +12,11 @@ import ThemeShell from '@/components/program/ThemeShell';
 import { useAuth } from '@/lib/AuthContext';
 
 const TABS = [
-  { id: 'schedule', label: 'Programare', icon: CalendarDays },
-  { id: 'results', label: 'Rezultate', icon: ClipboardList },
-  { id: 'access', label: 'Membri', icon: Users },
-  { id: 'invites', label: 'Invitații', icon: Ticket },
-  { id: 'programs', label: 'Programe', icon: Layers },
+  { id: 'schedule', label: 'Schedule', icon: CalendarDays },
+  { id: 'results', label: 'Results', icon: ClipboardList },
+  { id: 'access', label: 'Members', icon: Users },
+  { id: 'invites', label: 'Invites', icon: Ticket },
+  { id: 'programs', label: 'Programs', icon: Layers },
 ];
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -32,7 +32,7 @@ export default function ProgramAdmin() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = 'Administrare program | CrossFit Unbroken Spirit';
+    document.title = 'Program admin | CrossFit Unbroken Spirit';
     const meta = document.createElement('meta');
     meta.name = 'robots';
     meta.content = 'noindex, nofollow';
@@ -72,7 +72,7 @@ export default function ProgramAdmin() {
       try {
         await Promise.all([loadPrograms(), loadRequests(), loadInvites()]);
       } catch (e) {
-        if (active) setError(e.message || 'Nu am putut încărca datele.');
+        if (active) setError(e.message || 'Could not load the data.');
       }
       if (active) setLoading(false);
     })();
@@ -89,24 +89,24 @@ export default function ProgramAdmin() {
           <div className="flex items-center gap-3">
             <Link
               to="/program"
-              title="Vezi ca membru"
+              title="View as member"
               className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-xs font-bold text-sky-300 hover:border-blue-500"
             >
               <Eye className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Vezi ca membru</span>
+              <span className="hidden sm:inline">View as member</span>
             </Link>
             <Link
               to="/profil"
               className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
             >
               <UserRound className="h-3.5 w-3.5" />
-              Profil
+              Profile
             </Link>
             <button
               type="button"
               onClick={() => base44.auth.logout(window.location.href)}
-              aria-label="Deconectare"
-              title="Deconectare"
+              aria-label="Log out"
+              title="Log out"
               className="inline-flex items-center justify-center rounded-full border border-zinc-700 p-2 text-red-300 hover:border-red-500/50"
             >
               <LogOut className="h-3.5 w-3.5" />
@@ -120,9 +120,9 @@ export default function ProgramAdmin() {
         <div className="flex items-center gap-3">
           <ShieldCheck className="h-7 w-7 flex-shrink-0 text-sky-400" />
           <div>
-            <h1 className="text-2xl font-black sm:text-4xl">Administrare program</h1>
+            <h1 className="text-2xl font-black sm:text-4xl">Program admin</h1>
             <p className="mt-1 text-sm text-gray-400">
-              Aprobă membri, generează invitațiile și publică programarea pe zile.
+              Approve members, create invites and publish the daily schedule.
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function ProgramAdmin() {
         </div>
 
         <div className="mt-6">
-          {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
+          {loading && <p className="text-sm text-gray-400">Loading...</p>}
           {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
           {!loading && tab === 'schedule' && (
             <ScheduleManager programs={programs} defaultProgramId={defaultProgramId} />

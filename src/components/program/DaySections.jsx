@@ -78,8 +78,8 @@ export default function DaySections({ day, onSaveSection, onDeleteSection }) {
                           <button
                             type="button"
                             onClick={() => setEditingIndex(index)}
-                            aria-label="Editează secțiunea"
-                            title="Editează secțiunea"
+                            aria-label="Edit section"
+                            title="Edit section"
                             className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-blue-500 hover:text-sky-300"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -89,8 +89,8 @@ export default function DaySections({ day, onSaveSection, onDeleteSection }) {
                           <button
                             type="button"
                             onClick={() => onDeleteSection(index)}
-                            aria-label="Șterge secțiunea"
-                            title="Șterge secțiunea"
+                            aria-label="Delete section"
+                            title="Delete section"
                             className="rounded-full border border-red-500/40 p-1.5 text-red-300 hover:bg-red-500/10"
                           >
                             <Trash2 className="h-3.5 w-3.5" />

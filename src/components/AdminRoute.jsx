@@ -38,16 +38,16 @@ export default function AdminRoute({ children }) {
       <main className="min-h-screen bg-black text-white flex items-center justify-center px-6">
         <div className="max-w-sm text-center">
           <ShieldAlert className="mx-auto mb-4 h-10 w-10 text-sky-400" />
-          <h1 className="text-xl font-black">Acces restricționat</h1>
+          <h1 className="text-xl font-black">Restricted access</h1>
           <p className="mt-2 text-sm text-gray-400">
-            Această pagină este disponibilă doar administratorilor.
+            This page is available to administrators only.
           </p>
           <button
             type="button"
             onClick={() => base44.auth.redirectToLogin(window.location.href)}
             className="mt-6 inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-500"
           >
-            Autentificare
+            Log in
           </button>
         </div>
       </main>

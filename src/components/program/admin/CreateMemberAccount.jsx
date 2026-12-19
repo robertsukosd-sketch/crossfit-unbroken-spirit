@@ -26,11 +26,11 @@ export default function CreateMemberAccount({ programs, onCreated }) {
     setError('');
     setSuccess('');
     if (!email.trim()) {
-      setError('Introdu adresa de email.');
+      setError('Enter the email address.');
       return;
     }
     if (password.length < 8) {
-      setError('Parola trebuie să aibă cel puțin 8 caractere.');
+      setError('The password must be at least 8 characters.');
       return;
     }
     setBusy(true);
@@ -43,7 +43,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
       });
       const createdEmail = res.data?.email || email.trim();
       setSuccess(
-        `Cont creat pentru ${createdEmail}. Trimite-i datele de acces cu butonul „Trimite datele pe email” din lista „Conturi aprobate” de mai jos.`
+        `Account created for ${createdEmail}. Send the access details with the "Email access details" button in the "Approved accounts" list below.`
       );
       setFullName('');
       setEmail('');
@@ -51,7 +51,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
       setProgramId('');
       if (onCreated) await onCreated();
     } catch (err) {
-      setError(err?.response?.data?.error || err?.message || 'Nu am putut crea contul.');
+      setError(err?.response?.data?.error || err?.message || 'Could not create the account.');
     }
     setBusy(false);
   };
@@ -61,10 +61,10 @@ export default function CreateMemberAccount({ programs, onCreated }) {
       <div className="flex items-start gap-3">
         <UserPlus className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
         <div>
-          <h3 className="text-lg font-black">Creează cont de membru</h3>
+          <h3 className="text-lg font-black">Create member account</h3>
           <p className="mt-1 text-sm text-gray-400">
-            Creează un cont cu email și parolă temporară. Membrul va trebui să schimbe parola la
-            prima autentificare.
+            Create an account with an email and a temporary password. The member will have to
+            change the password at first login.
           </p>
         </div>
       </div>
@@ -73,12 +73,12 @@ export default function CreateMemberAccount({ programs, onCreated }) {
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">
-              Nume complet
+              Full name
             </label>
             <input
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="Ex. Andrei Popescu"
+              placeholder="e.g. Andrei Popescu"
               className={inputClass}
             />
           </div>
@@ -96,36 +96,36 @@ export default function CreateMemberAccount({ programs, onCreated }) {
           </div>
           <div>
             <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">
-              Parolă temporară
+              Temporary password
             </label>
             <div className="flex gap-2">
               <input
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minim 8 caractere"
+                placeholder="At least 8 characters"
                 className={inputClass}
               />
               <button
                 type="button"
                 onClick={() => setPassword(generatePassword())}
-                title="Generează o parolă"
+                title="Generate a password"
                 className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-xl border border-zinc-700 px-3 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300"
               >
                 <Wand2 className="h-3.5 w-3.5" />
-                Generează
+                Generate
               </button>
             </div>
           </div>
           <div>
             <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">
-              Program (opțional)
+              Program (optional)
             </label>
             <select
               value={programId}
               onChange={(e) => setProgramId(e.target.value)}
               className={inputClass}
             >
-              <option value="">Fără program alocat</option>
+              <option value="">No program assigned</option>
               {programs.filter((p) => p.is_active).map((program) => (
                 <option key={program.id} value={program.id}>
                   {program.name}
@@ -144,7 +144,7 @@ export default function CreateMemberAccount({ programs, onCreated }) {
           className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500 disabled:opacity-50"
         >
           <UserPlus className="h-4 w-4" />
-          {busy ? 'Se creează...' : 'Creează contul'}
+          {busy ? 'Creating...' : 'Create account'}
         </button>
       </form>
     </section>

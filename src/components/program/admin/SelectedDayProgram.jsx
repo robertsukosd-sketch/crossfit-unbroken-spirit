@@ -22,8 +22,8 @@ export default function SelectedDayProgram({
             <button
               type="button"
               onClick={() => onEdit(day)}
-              aria-label="Editează ziua"
-              title="Editează ziua"
+              aria-label="Edit day"
+              title="Edit day"
               className="rounded-full border border-zinc-700 p-2 text-gray-200 hover:border-blue-500 hover:text-sky-300"
             >
               <Pencil className="h-4 w-4" />
@@ -31,8 +31,8 @@ export default function SelectedDayProgram({
             <button
               type="button"
               onClick={() => onDelete(day)}
-              aria-label="Șterge ziua"
-              title="Șterge ziua"
+              aria-label="Delete day"
+              title="Delete day"
               className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10"
             >
               <Trash2 className="h-4 w-4" />
@@ -46,7 +46,7 @@ export default function SelectedDayProgram({
               className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500"
             >
               <Plus className="h-4 w-4" />
-              Adaugă program
+              Add program
             </button>
           )
         )}
@@ -57,7 +57,7 @@ export default function SelectedDayProgram({
           <DaySections day={day} onSaveSection={onSaveSection} onDeleteSection={onDeleteSection} />
         </>
       ) : (
-        <p className="mt-2 text-sm text-gray-400">Nu există program publicat pentru această zi.</p>
+        <p className="mt-2 text-sm text-gray-400">No program published for this day.</p>
       )}
     </div>
   );

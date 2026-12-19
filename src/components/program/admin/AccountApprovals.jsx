@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, X, Ban, RotateCcw, Send } from 'lucide-react';
 import { format, parseISO, isValid } from 'date-fns';
-import { ro } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 import { base44 } from '@/api/base44Client';
 
 function formatSentDate(value) {
   if (!value) return '';
   const parsed = parseISO(value);
   if (!isValid(parsed)) return value;
-  return format(parsed, 'd MMM yyyy, HH:mm', { locale: ro });
+  return format(parsed, 'd MMM yyyy, HH:mm', { locale: enUS });
 }
 
 export default function AccountApprovals() {
@@ -29,7 +29,7 @@ export default function AccountApprovals() {
       try {
         await load();
       } catch (e) {
-        if (active) setError(e.message || 'Nu am putut încărca conturile.');
+        if (active) setError(e.message || 'Could not load accounts.');
       }
       if (active) setLoading(false);
     })();
@@ -45,13 +45,13 @@ export default function AccountApprovals() {
       await base44.entities.AccountApproval.update(record.id, { status });
       await load();
     } catch (e) {
-      setError(e.message || 'Nu am putut salva.');
+      setError(e.message || 'Could not save.');
     }
     setBusyId('');
   };
 
   const revoke = async (record) => {
-    if (!window.confirm(`Revoci accesul pentru ${record.email}?`)) return;
+    if (!window.confirm(`Revoke access for ${record.email}?`)) return;
     setBusyId(record.id);
     setError('');
     try {
@@ -59,7 +59,7 @@ export default function AccountApprovals() {
       const list = Array.isArray(users) ? users : users?.items || [];
       const match = list.find((u) => (u.email || '').toLowerCase() === record.email);
       if (match?.role === 'admin') {
-        setError('Nu poți revoca accesul unui administrator.');
+        setError("You cannot revoke an administrator's access.");
         setBusyId('');
         return;
       }
@@ -76,7 +76,7 @@ export default function AccountApprovals() {
       );
       await load();
     } catch (e) {
-      setError(e.message || 'Nu am putut revoca accesul.');
+      setError(e.message || 'Could not revoke access.');
     }
     setBusyId('');
   };
@@ -88,7 +88,7 @@ export default function AccountApprovals() {
       await base44.functions.invoke('sendMemberCredentials', { email: record.email });
       await load();
     } catch (e) {
-      setError(e?.response?.data?.error || e.message || 'Nu am putut trimite datele de acces.');
+      setError(e?.response?.data?.error || e.message || 'Could not send the access details.');
     }
     setSendingId('');
   };
@@ -100,14 +100,14 @@ export default function AccountApprovals() {
   return (
     <div className="space-y-8">
       <section>
-        <h3 className="mb-2 text-lg font-black">Conturi noi în așteptare ({pending.length})</h3>
+        <h3 className="mb-2 text-lg font-black">New accounts waiting approval ({pending.length})</h3>
         <p className="mb-3 text-sm text-gray-400">
-          Cine își creează cont nu poate intra în aplicație până nu aprobi contul aici.
+          Anyone who signs up cannot enter the app until you approve their account here.
         </p>
-        {loading && <p className="text-sm text-gray-400">Se încarcă...</p>}
+        {loading && <p className="text-sm text-gray-400">Loading...</p>}
         {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
         {!loading && pending.length === 0 && (
-          <p className="text-sm text-gray-400">Nicio cerere de cont în așteptare.</p>
+          <p className="text-sm text-gray-400">No pending account requests.</p>
         )}
         <div className="space-y-3">
           {pending.map((record) => (
@@ -127,7 +127,7 @@ export default function AccountApprovals() {
                   className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
                 >
                   <Check className="h-3.5 w-3.5" />
-                  Aprobă
+                  Approve
                 </button>
                 <button
                   type="button"
@@ -136,7 +136,7 @@ export default function AccountApprovals() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-50"
                 >
                   <X className="h-3.5 w-3.5" />
-                  Respinge
+                  Reject
                 </button>
               </div>
             </div>
@@ -146,7 +146,7 @@ export default function AccountApprovals() {
 
       {!loading && approved.length > 0 && (
         <section>
-          <h3 className="mb-3 text-lg font-black">Conturi aprobate ({approved.length})</h3>
+          <h3 className="mb-3 text-lg font-black">Approved accounts ({approved.length})</h3>
           <div className="space-y-3">
             {approved.map((record) => (
               <div
@@ -159,8 +159,8 @@ export default function AccountApprovals() {
                   {record.temporary_password && (
                     <p className="mt-1 text-xs text-emerald-300">
                       {record.credentials_sent && record.credentials_sent_date
-                        ? `Date de acces trimise pe ${formatSentDate(record.credentials_sent_date)}`
-                        : 'Cont creat de administrator. Datele de acces nu au fost încă trimise.'}
+                        ? `Access details sent on ${formatSentDate(record.credentials_sent_date)}`
+                        : 'Account created by an administrator. Access details have not been sent yet.'}
                     </p>
                   )}
                 </div>
@@ -174,10 +174,10 @@ export default function AccountApprovals() {
                     >
                       <Send className="h-3.5 w-3.5" />
                       {sendingId === record.id
-                        ? 'Se trimite...'
+                        ? 'Sending...'
                         : record.credentials_sent
-                          ? 'Trimite din nou datele'
-                          : 'Trimite datele pe email'}
+                          ? 'Resend details'
+                          : 'Email access details'}
                     </button>
                   )}
                   <button
@@ -187,7 +187,7 @@ export default function AccountApprovals() {
                     className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-50"
                   >
                     <Ban className="h-3.5 w-3.5" />
-                    Revocă accesul
+                    Revoke access
                   </button>
                 </div>
               </div>
@@ -198,7 +198,7 @@ export default function AccountApprovals() {
 
       {!loading && rejected.length > 0 && (
         <section>
-          <h3 className="mb-3 text-lg font-black">Acces revocat / respins ({rejected.length})</h3>
+          <h3 className="mb-3 text-lg font-black">Revoked / rejected access ({rejected.length})</h3>
           <div className="space-y-3">
             {rejected.map((record) => (
               <div
@@ -216,7 +216,7 @@ export default function AccountApprovals() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  Re-aprobă
+                  Approve again
                 </button>
               </div>
             ))}

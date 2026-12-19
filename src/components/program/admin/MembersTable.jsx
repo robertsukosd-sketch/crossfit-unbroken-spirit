@@ -33,7 +33,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
   const rows = useMemo(
     () =>
       [...requests].sort((a, b) =>
-        (a.user_name || a.user_email || '').localeCompare(b.user_name || b.user_email || '', 'ro')
+        (a.user_name || a.user_email || '').localeCompare(b.user_name || b.user_email || '', 'en')
       ),
     [requests]
   );
@@ -47,7 +47,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
       setBusyId('');
       return true;
     } catch (e) {
-      setError(e.message || 'Nu am putut salva.');
+      setError(e.message || 'Could not save.');
       setBusyId('');
       return false;
     }
@@ -72,12 +72,12 @@ export default function MembersTable({ requests, programs, onChanged }) {
 
   const revoke = async (request) => {
     const label = request.user_name || request.user_email;
-    if (!window.confirm(`Retragi accesul pentru ${label}?`)) return;
+    if (!window.confirm(`Revoke access for ${label}?`)) return;
     await update(request.id, { status: 'rejected', program_id: '' });
   };
 
   if (rows.length === 0) {
-    return <p className="text-sm text-gray-400">Niciun membru aprobat încă.</p>;
+    return <p className="text-sm text-gray-400">No approved members yet.</p>;
   }
 
   return (
@@ -88,13 +88,13 @@ export default function MembersTable({ requests, programs, onChanged }) {
           <thead>
             <tr className="bg-zinc-900/80 text-left">
               {[
-                'Membru',
+                'Member',
                 'Email',
-                'Cont creat',
+                'Account created',
                 'Program',
-                'Început programare',
-                'Valabil până la',
-                'Următoarea plată',
+                'Program start',
+                'Valid until',
+                'Next payment',
                 '',
               ].map((label) => (
                 <th
@@ -125,7 +125,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       disabled={busyId === request.id}
                       className="rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
                     >
-                      <option value="">Fără program</option>
+                      <option value="">No program</option>
                       {programs
                         .filter((p) => p.is_active || p.id === request.program_id)
                         .map((program) => (
@@ -172,8 +172,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                             type="button"
                             onClick={() => saveEdit(request)}
                             disabled={busyId === request.id}
-                            aria-label="Salvează datele"
-                            title="Salvează"
+                            aria-label="Save dates"
+                            title="Save"
                             className="rounded-full bg-blue-600 p-2 text-white hover:bg-blue-500 disabled:opacity-50"
                           >
                             <Check className="h-3.5 w-3.5" />
@@ -181,8 +181,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                           <button
                             type="button"
                             onClick={() => setEditingId('')}
-                            aria-label="Anulează"
-                            title="Anulează"
+                            aria-label="Cancel"
+                            title="Cancel"
                             className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-zinc-500"
                           >
                             <X className="h-3.5 w-3.5" />
@@ -194,8 +194,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                             type="button"
                             onClick={() => startEdit(request)}
                             disabled={busyId === request.id}
-                            aria-label="Editează datele"
-                            title="Editează datele"
+                            aria-label="Edit dates"
+                            title="Edit dates"
                             className="rounded-full border border-zinc-700 p-2 text-gray-300 hover:border-blue-500 hover:text-sky-300 disabled:opacity-50"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -204,8 +204,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                             type="button"
                             onClick={() => revoke(request)}
                             disabled={busyId === request.id}
-                            aria-label="Retrage accesul"
-                            title="Retrage accesul"
+                            aria-label="Revoke access"
+                            title="Revoke access"
                             className="rounded-full border border-red-500/40 p-2 text-red-300 hover:bg-red-500/10 disabled:opacity-50"
                           >
                             <Ban className="h-3.5 w-3.5" />

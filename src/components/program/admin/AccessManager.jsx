@@ -24,14 +24,14 @@ export default function AccessManager({ requests, programs, onChanged }) {
 
       {programs.length === 0 && (
         <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
-          Nu există niciun program. Creează un program în tabul „Programe” înainte de a aproba cereri.
+          No program exists. Create a program in the "Programs" tab before approving requests.
         </p>
       )}
 
       <section>
-        <h3 className="mb-3 text-lg font-black">Cereri în așteptare ({pending.length})</h3>
+        <h3 className="mb-3 text-lg font-black">Pending requests ({pending.length})</h3>
         <div className="space-y-3">
-          {pending.length === 0 && <p className="text-sm text-gray-400">Nicio cerere în așteptare.</p>}
+          {pending.length === 0 && <p className="text-sm text-gray-400">No pending requests.</p>}
           {pending.map((request) => (
             <AccessRequestRow
               key={request.id}
@@ -44,13 +44,13 @@ export default function AccessManager({ requests, programs, onChanged }) {
       </section>
 
       <section>
-        <h3 className="mb-3 text-lg font-black">Membri aprobați ({approved.length})</h3>
+        <h3 className="mb-3 text-lg font-black">Approved members ({approved.length})</h3>
         <MembersTable requests={approved} programs={programs} onChanged={onChanged} />
       </section>
 
       {rejected.length > 0 && (
         <section>
-          <h3 className="mb-3 text-lg font-black">Respinși ({rejected.length})</h3>
+          <h3 className="mb-3 text-lg font-black">Rejected ({rejected.length})</h3>
           <div className="space-y-3">
             {rejected.map((request) => (
               <AccessRequestRow
