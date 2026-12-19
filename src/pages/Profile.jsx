@@ -95,7 +95,7 @@ export default function Profile() {
     <main className="min-h-screen">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-28 pt-5 sm:px-6 lg:py-12">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 pb-20 pt-5 sm:px-6 lg:py-12">
         <MemberTopBar
           left={
             <Link
