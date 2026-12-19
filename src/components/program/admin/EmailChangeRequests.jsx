@@ -54,7 +54,7 @@ export default function EmailChangeRequests({ onChanged }) {
     <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
       <div className="mb-3 flex items-center gap-2">
         <Mail className="h-5 w-5 flex-shrink-0 text-sky-400" />
-        <h3 className="text-lg font-black">Email change requests ({requests.length})</h3>
+        <h3 className="text-lg font-black">E-mail change req. ({requests.length})</h3>
         <span
           title="Approving creates a new account with the requested email, moves the member's program, results and benchmarks to it, and emails the new login details. The old account is removed."
           aria-label="Approving creates a new account with the requested email, moves the member's program, results and benchmarks to it, and emails the new login details. The old account is removed."

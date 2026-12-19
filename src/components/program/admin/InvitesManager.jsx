@@ -77,7 +77,7 @@ export default function InvitesManager({ programs = [], onChanged }) {
         className="flex w-full items-center gap-3 text-left"
       >
         <Ticket className="h-5 w-5 flex-shrink-0 text-sky-400" />
-        <h3 className="min-w-0 flex-1 text-lg font-black">Invite member</h3>
+        <h3 className="min-w-0 flex-1 text-lg font-black">Send invite</h3>
         <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
           {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </span>

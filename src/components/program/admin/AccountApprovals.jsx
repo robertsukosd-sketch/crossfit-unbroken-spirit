@@ -93,7 +93,7 @@ export default function AccountApprovals({ onChanged }) {
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         <div className="mb-3 flex items-center gap-2">
           <UserCheck className="h-5 w-5 flex-shrink-0 text-sky-400" />
-          <h3 className="text-lg font-black">New accounts waiting approval ({pending.length})</h3>
+          <h3 className="text-lg font-black">Accounts waiting for approval ({pending.length})</h3>
           <span
             title="Anyone who signs up cannot enter the app until you approve their account here."
             aria-label="Anyone who signs up cannot enter the app until you approve their account here."
