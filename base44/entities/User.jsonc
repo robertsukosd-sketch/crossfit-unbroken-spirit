@@ -11,6 +11,10 @@
       "type": "boolean",
       "default": false,
       "description": "True when an administrator created this account"
+    },
+    "avatar_uri": {
+      "type": "string",
+      "description": "Private file URI of the member's profile photo"
     }
   }
 }

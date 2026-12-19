@@ -20,6 +20,7 @@ import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import MaxesSection from '@/components/program/MaxesSection';
 import MobileAccountCard from '@/components/profile/MobileAccountCard';
 import ThemeToggle from '@/components/profile/ThemeToggle';
+import ProfilePhoto from '@/components/profile/ProfilePhoto';
 import ThemeShell from '@/components/program/ThemeShell';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 
@@ -203,6 +204,10 @@ export default function Profile() {
               formatCreatedDate={formatCreatedDate}
             />
 
+            <div className="mt-4">
+              <ProfilePhoto user={user} />
+            </div>
+
             <div className="mt-6">
               <ThemeToggle />
             </div>
@@ -246,6 +251,10 @@ export default function Profile() {
                 email pentru a putea folosi programul.
               </div>
             )}
+
+            <div className="mt-6">
+              <ProfilePhoto user={user} />
+            </div>
 
             <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
               <div className="flex items-start gap-3">

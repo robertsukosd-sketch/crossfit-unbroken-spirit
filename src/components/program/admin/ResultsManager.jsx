@@ -12,6 +12,7 @@ export default function ResultsManager() {
   const [results, setResults] = useState([]);
   const [members, setMembers] = useState([]);
   const [programs, setPrograms] = useState([]);
+  const [avatars, setAvatars] = useState({});
   const [sections, setSections] = useState([]);
   const [expandedKey, setExpandedKey] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,12 +23,33 @@ export default function ResultsManager() {
     let active = true;
     (async () => {
       try {
-        const [dateRes, reqRes, progRes] = await Promise.all([
+        const [dateRes, reqRes, progRes, userRes] = await Promise.all([
           base44.entities.ProgramResult.list({ distinct: 'date' }),
           base44.entities.AccessRequest.filter({ status: 'approved' }, { limit: 500 }),
           base44.entities.TrainingProgram.list({ limit: 200 }),
+          base44.entities.User.list(),
         ]);
         if (!active) return;
+        const avatarUris = {};
+        toItems(userRes).forEach((u) => {
+          if (u.avatar_uri) avatarUris[u.id] = u.avatar_uri;
+        });
+        const signedAvatars = {};
+        await Promise.all(
+          Object.entries(avatarUris).map(async ([id, file_uri]) => {
+            try {
+              const res = await base44.integrations.Core.CreateFileSignedUrl({
+                file_uri,
+                expires_in: 3600,
+              });
+              if (res?.signed_url) signedAvatars[id] = res.signed_url;
+            } catch {
+              // photo unavailable
+            }
+          })
+        );
+        if (!active) return;
+        setAvatars(signedAvatars);
         const programList = toItems(progRes);
         setPrograms(programList);
         const programName = (id) => programList.find((p) => p.id === id)?.name || '';
@@ -182,10 +204,23 @@ export default function ResultsManager() {
               {rows.map((row) => (
                 <tr key={row.id} className="border-t border-zinc-800 align-top">
                   <td className="px-3 py-3">
-                    <p className="font-bold text-white">{row.name}</p>
-                    {row.program && (
-                      <p className="mt-0.5 text-xs font-medium text-gray-400">{row.program}</p>
-                    )}
+                    <div className="flex items-center gap-2.5">
+                      {avatars[row.id] && (
+                        <img
+                          src={avatars[row.id]}
+                          alt=""
+                          className="h-9 w-9 flex-shrink-0 rounded-full border border-zinc-700 object-cover"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <p className="font-bold text-white">{row.name}</p>
+                        {row.program && (
+                          <p className="mt-0.5 text-xs font-medium text-gray-400">
+                            {row.program}
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </td>
                   <td className="px-3 py-3">
                     {sections.length === 0 ? (
