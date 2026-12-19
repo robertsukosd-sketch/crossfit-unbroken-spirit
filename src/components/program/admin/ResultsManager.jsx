@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 import { todayISO } from '@/lib/programUtils';
@@ -40,6 +41,7 @@ export default function ResultsManager() {
   const [programs, setPrograms] = useState([]);
   const [avatars, setAvatars] = useState({});
   const [days, setDays] = useState([]);
+  const [expandedMember, setExpandedMember] = useState(null);
   const [expandedKey, setExpandedKey] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadingDay, setLoadingDay] = useState(false);
@@ -108,6 +110,7 @@ export default function ResultsManager() {
     (async () => {
       setLoadingDay(true);
       setError('');
+      setExpandedMember(null);
       setExpandedKey(null);
       try {
         const [resPage, dayPage] = await Promise.all([
@@ -156,6 +159,11 @@ export default function ResultsManager() {
 
   const hasDayContent = days.length > 0 || results.length > 0;
 
+  const toggleMember = (id) => {
+    setExpandedKey(null);
+    setExpandedMember((prev) => (prev === id ? null : id));
+  };
+
   return (
     <div className="space-y-5">
       <div>
@@ -190,24 +198,19 @@ export default function ResultsManager() {
       )}
 
       {!loading && !loadingDay && hasDayContent && (
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-          <table className="w-full min-w-[560px] border-collapse text-sm">
+        <div className="overflow-hidden rounded-2xl border border-zinc-800">
+          <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-zinc-900/80 text-left">
-                <th className="w-56 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
-                  Member
-                </th>
                 <th className="px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-sky-300">
-                  Results
+                  Member
                 </th>
               </tr>
             </thead>
             <tbody>
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={2} className="px-3 py-4 text-sm text-gray-400">
-                    No members for this day.
-                  </td>
+                  <td className="px-3 py-4 text-sm text-gray-400">No members for this day.</td>
                 </tr>
               )}
               {rows.map((row) => {
@@ -218,94 +221,111 @@ export default function ResultsManager() {
                 const sections = buildMemberSections(rowDay, memberResults);
                 const resultFor = (sectionIndex) =>
                   memberResults.find((r) => r.section_index === sectionIndex)?.result || '';
+                const memberOpen = expandedMember === row.id;
                 return (
-                  <tr key={row.id} className="border-t border-zinc-800 align-top">
-                    <td className="px-3 py-3">
-                      <div className="flex items-center gap-2.5">
-                        {avatars[row.id] && (
-                          <img
-                            src={avatars[row.id]}
-                            alt=""
-                            className="h-9 w-9 flex-shrink-0 rounded-full border border-zinc-700 object-cover"
-                          />
-                        )}
-                        <div className="min-w-0">
-                          <p className="font-bold text-white">{row.name}</p>
-                          {row.program && (
-                            <p className="mt-0.5 text-xs font-medium text-gray-400">
-                              {row.program}
-                            </p>
+                  <React.Fragment key={row.id}>
+                    <tr className="border-t border-zinc-800">
+                      <td className="p-0">
+                        <button
+                          type="button"
+                          onClick={() => toggleMember(row.id)}
+                          aria-expanded={memberOpen}
+                          className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-zinc-900/40"
+                        >
+                          {avatars[row.id] && (
+                            <img
+                              src={avatars[row.id]}
+                              alt=""
+                              className="h-8 w-8 flex-shrink-0 rounded-full border border-zinc-700 object-cover"
+                            />
                           )}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3">
-                      {sections.length === 0 ? (
-                        <span className="text-gray-500">—</span>
-                      ) : (
-                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                          {sections.map((section) => {
-                            const value = resultFor(section.index);
-                            const cellKey = `${row.id}-${section.index}`;
-                            const expanded = expandedKey === cellKey;
-                            return (
-                              <button
-                                key={section.index}
-                                type="button"
-                                onClick={() => setExpandedKey(expanded ? null : cellKey)}
-                                aria-expanded={expanded}
-                                className={`rounded-lg border px-2.5 py-2 text-left transition ${
-                                  expanded
-                                    ? 'col-span-full border-sky-400 bg-sky-500/10'
-                                    : 'border-zinc-800 bg-black/40 hover:border-zinc-600'
-                                }`}
-                              >
-                                <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
-                                  {section.title}
-                                </p>
-                                {section.deleted && (
-                                  <span className="mt-1 inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-300">
-                                    Deleted section
-                                  </span>
-                                )}
-                                <p
-                                  className={`mt-0.5 whitespace-pre-line text-sm ${
-                                    value ? 'text-gray-200' : 'text-gray-600'
-                                  }`}
-                                >
-                                  {value || '—'}
-                                </p>
-                                {expanded && (
-                                  <div className="mt-2 border-t border-zinc-700/80 pt-2">
-                                    <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                                      Section program
+                          <p className="line-clamp-2 min-w-0 flex-1 text-sm font-bold leading-tight text-white">
+                            {row.name}
+                          </p>
+                          <ChevronDown
+                            className={`h-4 w-4 flex-shrink-0 text-sky-400 transition-transform ${
+                              memberOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      </td>
+                    </tr>
+                    {memberOpen && (
+                      <tr className="border-t border-zinc-800/70">
+                        <td className="px-3 pb-3 pt-1">
+                          {row.program && (
+                            <p className="mb-2 text-xs font-medium text-gray-400">{row.program}</p>
+                          )}
+                          {sections.length === 0 ? (
+                            <span className="text-xs text-gray-500">
+                              No sections for this day.
+                            </span>
+                          ) : (
+                            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                              {sections.map((section) => {
+                                const value = resultFor(section.index);
+                                const cellKey = `${row.id}-${section.index}`;
+                                const expanded = expandedKey === cellKey;
+                                return (
+                                  <button
+                                    key={section.index}
+                                    type="button"
+                                    onClick={() => setExpandedKey(expanded ? null : cellKey)}
+                                    aria-expanded={expanded}
+                                    className={`rounded-lg border px-2.5 py-2 text-left transition ${
+                                      expanded
+                                        ? 'col-span-full border-sky-400 bg-sky-500/10'
+                                        : 'border-zinc-800 bg-black/40 hover:border-zinc-600'
+                                    }`}
+                                  >
+                                    <p className="text-[10px] font-bold uppercase tracking-wide text-sky-300">
+                                      {section.title}
                                     </p>
-                                    {section.deleted ? (
-                                      <p className="mt-1 text-xs text-gray-500">
-                                        The section was removed from the program. The member's result was kept.
-                                      </p>
-                                    ) : section.dayGone ? (
-                                      <p className="mt-1 text-xs text-gray-500">
-                                        The schedule for this day was removed from the program. The member's result was kept.
-                                      </p>
-                                    ) : section.content ? (
-                                      <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
-                                        {section.content}
-                                      </p>
-                                    ) : (
-                                      <p className="mt-1 text-xs text-gray-500">
-                                        The section has no content in the program.
-                                      </p>
+                                    {section.deleted && (
+                                      <span className="mt-1 inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-300">
+                                        Deleted section
+                                      </span>
                                     )}
-                                  </div>
-                                )}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </td>
-                  </tr>
+                                    <p
+                                      className={`mt-0.5 whitespace-pre-line text-sm ${
+                                        value ? 'text-gray-200' : 'text-gray-600'
+                                      }`}
+                                    >
+                                      {value || '—'}
+                                    </p>
+                                    {expanded && (
+                                      <div className="mt-2 border-t border-zinc-700/80 pt-2">
+                                        <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                                          Section program
+                                        </p>
+                                        {section.deleted ? (
+                                          <p className="mt-1 text-xs text-gray-500">
+                                            The section was removed from the program. The member's result was kept.
+                                          </p>
+                                        ) : section.dayGone ? (
+                                          <p className="mt-1 text-xs text-gray-500">
+                                            The schedule for this day was removed from the program. The member's result was kept.
+                                          </p>
+                                        ) : section.content ? (
+                                          <p className="mt-1 whitespace-pre-line text-xs leading-5 text-gray-300">
+                                            {section.content}
+                                          </p>
+                                        ) : (
+                                          <p className="mt-1 text-xs text-gray-500">
+                                            The section has no content in the program.
+                                          </p>
+                                        )}
+                                      </div>
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    )}
+                  </React.Fragment>
                 );
               })}
             </tbody>
