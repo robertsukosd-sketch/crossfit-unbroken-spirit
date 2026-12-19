@@ -2,7 +2,7 @@ export const MAX_GROUPS = [
   {
     id: 'lifts',
     tab: 'Weight',
-    title: 'Greutăți (1RM)',
+    title: 'Lifts (1RM)',
     unit: 'kg',
     items: [
       { key: 'back_squat', label: 'Back Squat' },
@@ -21,7 +21,7 @@ export const MAX_GROUPS = [
   {
     id: 'times',
     tab: 'Speed',
-    title: 'Viteze (best time)',
+    title: 'Speed (best time)',
     unit: 'time',
     items: [
       { key: 'row_2k', label: '2k Row' },
@@ -32,7 +32,7 @@ export const MAX_GROUPS = [
   {
     id: 'reps',
     tab: 'Reps',
-    title: 'Repetări (max unbroken)',
+    title: 'Reps (max unbroken)',
     unit: 'reps',
     items: [
       { key: 'ttb', label: 'Toes To Bar' },
@@ -82,7 +82,7 @@ export function parseGroupInput(text, group) {
       continue;
     }
     if (seen.has(found.key)) {
-      errors.push(`${found.label}: apare de două ori`);
+      errors.push(`${found.label}: appears twice`);
       continue;
     }
     const rest = line
@@ -105,20 +105,20 @@ export function parseGroupInput(text, group) {
 
 export function parseMax(input, unit) {
   const raw = String(input ?? '').trim().replace(',', '.');
-  if (!raw) return { error: 'Introdu o valoare.' };
+  if (!raw) return { error: 'Enter a value.' };
 
   if (unit === 'time') {
     const match = raw.match(/^(\d{1,2}):([0-5]\d)$/);
-    if (!match) return { error: 'Format: mm:ss (ex. 7:12)' };
+    if (!match) return { error: 'Format: mm:ss (e.g. 7:12)' };
     return { value: Number(match[1]) * 60 + Number(match[2]) };
   }
 
   const num = Number(raw);
-  if (!Number.isFinite(num) || num <= 0) return { error: 'Introdu un număr valid.' };
+  if (!Number.isFinite(num) || num <= 0) return { error: 'Enter a valid number.' };
   if (unit === 'reps') {
-    if (!Number.isInteger(num)) return { error: 'Introdu un număr întreg.' };
+    if (!Number.isInteger(num)) return { error: 'Enter a whole number.' };
     return { value: num };
   }
-  if (num > 1000) return { error: 'Valoare prea mare.' };
+  if (num > 1000) return { error: 'Value is too high.' };
   return { value: Math.round(num * 100) / 100 };
 }

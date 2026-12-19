@@ -1,5 +1,5 @@
 import { format, parseISO, isValid } from 'date-fns';
-import { ro } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 
 export function todayISO() {
   const d = new Date();
@@ -12,7 +12,7 @@ export function formatProgramDate(value) {
   if (!value) return '';
   const parsed = parseISO(value);
   if (!isValid(parsed)) return value;
-  const text = format(parsed, 'EEEE, d MMMM yyyy', { locale: ro });
+  const text = format(parsed, 'EEEE, d MMMM yyyy', { locale: enUS });
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -20,7 +20,7 @@ export function formatShortDate(value) {
   if (!value) return '';
   const parsed = parseISO(value);
   if (!isValid(parsed)) return value;
-  return format(parsed, 'd MMM', { locale: ro });
+  return format(parsed, 'd MMM', { locale: enUS });
 }
 
 export function dateFromFilename(name) {

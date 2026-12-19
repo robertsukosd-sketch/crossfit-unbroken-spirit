@@ -22,7 +22,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
   const save = async () => {
     const raw = value.trim();
     if (!raw) {
-      setError('Introdu o valoare.');
+      setError('Enter a value.');
       return;
     }
     const parsed = parseMax(raw, unit);
@@ -48,7 +48,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
       if (onSaved) await onSaved();
       setEditing(false);
     } catch (e) {
-      setError(e.message || 'Nu am putut salva.');
+      setError(e.message || 'Could not save.');
     }
     setSaving(false);
   };
@@ -86,7 +86,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
               className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
             >
               <Check className="h-3.5 w-3.5" />
-              {saving ? 'Se salvează...' : 'Salvează'}
+              {saving ? 'Saving...' : 'Save'}
             </button>
             <button
               type="button"
@@ -95,7 +95,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
                 setError('');
               }}
               disabled={saving}
-              aria-label="Renunță"
+              aria-label="Cancel"
               className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-zinc-500"
             >
               <X className="h-3.5 w-3.5" />
@@ -109,7 +109,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
             <button
               type="button"
               onClick={startEdit}
-              aria-label={`Editează ${item.label}`}
+              aria-label={`Edit ${item.label}`}
               className="rounded-full border border-zinc-700 p-1.5 text-gray-300 hover:border-blue-500 hover:text-sky-300"
             >
               <Pencil className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export default function MaxRow({ item, unit, existing, user, onSaved }) {
       ) : (
         modifiedAt && (
           <p className="mt-1 text-right text-[11px] text-gray-500">
-            Modificat: {moment(modifiedAt).format('DD.MM.YYYY HH:mm')}
+            Updated: {moment(modifiedAt).format('DD.MM.YYYY HH:mm')}
           </p>
         )
       )}

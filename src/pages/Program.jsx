@@ -4,7 +4,7 @@ import { addDays, format, parseISO, startOfWeek } from 'date-fns';
 import { LogOut, Lock, Clock, ShieldAlert, Settings, Ticket, UserRound, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import Logo from '@/components/landing/Logo';
+import MemberTopBar from '@/components/program/MemberTopBar';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
@@ -37,7 +37,7 @@ export default function Program() {
   );
 
   useEffect(() => {
-    document.title = 'Programul meu | CrossFit Unbroken Spirit';
+    document.title = 'My program | CrossFit Unbroken Spirit';
     const meta = document.createElement('meta');
     meta.name = 'robots';
     meta.content = 'noindex, nofollow';
@@ -82,7 +82,7 @@ export default function Program() {
           try {
             await base44.functions.invoke('redeemProgramInvite', { token: inviteToken });
           } catch (err) {
-            notice = err?.response?.data?.error || 'Linkul de invitație nu este valid.';
+            notice = err?.response?.data?.error || 'This invite link is not valid.';
           }
           window.history.replaceState(null, '', window.location.pathname);
         }
@@ -94,7 +94,7 @@ export default function Program() {
           setState({
             loading: false,
             access: null,
-            notice: err?.response?.data?.error || 'Nu am putut încărca programul.',
+            notice: err?.response?.data?.error || 'Could not load your program.',
           });
         }
       }
@@ -161,39 +161,40 @@ export default function Program() {
     <main className="min-h-screen">
       <div className="pointer-events-none absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
       <div className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-4 sm:pt-8 lg:px-6 lg:py-12">
-        <div className="flex flex-wrap items-center justify-end gap-4">
-          <div className="flex items-center gap-3">
-            {isAuthenticated && (
-              <Link
-                to="/profil"
-                className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
-              >
-                <UserRound className="h-3.5 w-3.5" />
-                Profil
-              </Link>
-            )}
-            {isAdmin && (
-              <Link
-                to={ADMIN_PATH}
-                className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
-              >
-                <Settings className="h-3.5 w-3.5" />
-                Administrare
-              </Link>
-            )}
-            {isAuthenticated && (
-              <button
-                type="button"
-                onClick={() => base44.auth.logout(window.location.href)}
-                className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300 lg:inline-flex"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                Deconectare
-              </button>
-            )}
-            <Logo size={32} />
-          </div>
-        </div>
+        <MemberTopBar
+          right={
+            <>
+              {isAuthenticated && (
+                <Link
+                  to="/profil"
+                  className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
+                >
+                  <UserRound className="h-3.5 w-3.5" />
+                  Profile
+                </Link>
+              )}
+              {isAdmin && (
+                <Link
+                  to={ADMIN_PATH}
+                  className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300 lg:inline-flex"
+                >
+                  <Settings className="h-3.5 w-3.5" />
+                  Admin
+                </Link>
+              )}
+              {isAuthenticated && (
+                <button
+                  type="button"
+                  onClick={() => base44.auth.logout(window.location.href)}
+                  className="hidden items-center gap-1.5 rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-bold text-gray-200 hover:border-red-500/50 hover:text-red-300 lg:inline-flex"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Log out
+                </button>
+              )}
+            </>
+          }
+        />
 
         {mustChangePassword && (
           <div className="mx-auto mt-10 max-w-md">
@@ -201,14 +202,14 @@ export default function Program() {
               <div className="flex items-start gap-3">
                 <KeyRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-amber-300" />
                 <div>
-                  <h1 className="text-xl font-black sm:text-2xl">Setează o parolă nouă</h1>
+                  <h1 className="text-xl font-black sm:text-2xl">Set a new password</h1>
                   <p className="mt-1 text-sm text-gray-300">
-                    Contul tău a fost creat de administrator. Pentru a continua, schimbă parola
-                    temporară primită pe email.
+                    Your account was created by an administrator. To continue, change the temporary
+                    password you received by email.
                   </p>
                 </div>
               </div>
-              <ChangePasswordForm submitLabel="Salvează parola nouă" />
+              <ChangePasswordForm submitLabel="Save new password" />
             </div>
           </div>
         )}
@@ -224,7 +225,7 @@ export default function Program() {
         {!isLoadingAuth && !state.loading && !isAuthenticated && (
           <StatusScreen
             icon={Lock}
-            title="Programul de antrenament"
+            title="Training program"
             action={
               <button
                 type="button"
@@ -232,53 +233,53 @@ export default function Program() {
                 className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-500"
               >
                 <Ticket className="h-4 w-4" />
-                Autentificare / Creează cont
+                Log in / Create account
               </button>
             }
           >
             {inviteToken ? (
               <p>
-                Ai primit o invitație. Autentifică-te sau creează-ți cont pentru a continua, apoi un
-                administrator va aproba accesul.
+                You received an invitation. Log in or create your account to continue, then an
+                administrator will approve your access.
               </p>
             ) : (
               <p>
-                Secțiune privată pentru membrii CrossFit Unbroken Spirit. Accesul se face pe bază de
-                link de invitație primit de la antrenor.
+                Private section for CrossFit Unbroken Spirit members. Access is granted through an
+                invite link received from your coach.
               </p>
             )}
           </StatusScreen>
         )}
 
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'pending' && (
-          <StatusScreen icon={Clock} title="Cererea ta este în așteptare">
+          <StatusScreen icon={Clock} title="Your request is pending">
             <p>
-              Un administrator va aproba contul tău în curând. Vei avea acces la program imediat după
-              aprobare.
+              An administrator will approve your account soon. You will have access to the program
+              right after approval.
             </p>
           </StatusScreen>
         )}
 
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'rejected' && (
-          <StatusScreen icon={ShieldAlert} title="Accesul nu a fost aprobat">
-            <p>Contactează-ne la sală pentru mai multe detalii.</p>
+          <StatusScreen icon={ShieldAlert} title="Access was not approved">
+            <p>Contact us at the gym for more details.</p>
           </StatusScreen>
         )}
 
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'none' && (
-          <StatusScreen icon={Ticket} title="Ai nevoie de o invitație">
+          <StatusScreen icon={Ticket} title="You need an invitation">
             <p>
               {state.notice ||
-                'Accesul la program se face pe bază de link de invitație primit de la antrenor.'}
+                'Access to the program is granted through an invite link received from your coach.'}
             </p>
           </StatusScreen>
         )}
 
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && isExpired && (
-          <StatusScreen icon={ShieldAlert} title="Programul tău a expirat">
+          <StatusScreen icon={ShieldAlert} title="Your program has expired">
             <p>
-              Accesul la program a fost valabil până la data de {formatMembershipDate(validUntil)}.
-              Contactează-ne la sală pentru a reînnoi abonamentul.
+              Program access was valid until {formatMembershipDate(validUntil)}. Contact us at the
+              gym to renew your membership.
             </p>
           </StatusScreen>
         )}
@@ -286,7 +287,7 @@ export default function Program() {
         {!isLoadingAuth && !state.loading && isAuthenticated && status === 'approved' && !isExpired && (
           <>
             <div className="mt-8">
-              <h1 className="text-3xl font-black sm:text-4xl">Programul meu</h1>
+              <h1 className="text-3xl font-black sm:text-4xl">My program</h1>
               {state.access?.program?.name && (
                 <p className="mt-2 text-sm font-semibold text-sky-300">
                   {state.access.program.name}
@@ -295,8 +296,8 @@ export default function Program() {
             </div>
 
             {!state.access?.program ? (
-              <StatusScreen icon={Clock} title="Nu ai încă un program alocat">
-                <p>Administratorul trebuie să îți aloce un program.</p>
+              <StatusScreen icon={Clock} title="No program assigned yet">
+                <p>An administrator needs to assign you a program.</p>
               </StatusScreen>
             ) : (
               <>
@@ -308,8 +309,8 @@ export default function Program() {
                     minDate={minAllowedDate || undefined}
                     maxDate={maxAllowedDate}
                     monthPicker
-                    title="Calendar program"
-                    hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu program publicat."
+                    title="Program calendar"
+                    hint="Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with a published program."
                   />
                 </div>
 
@@ -318,7 +319,7 @@ export default function Program() {
                     <ProgramDayCard day={selectedDay} maxes={maxes} />
                   ) : (
                     <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 text-center text-sm text-gray-400">
-                      Nu există program publicat pentru această zi. Alege o zi marcată cu punct albastru.
+                      No program published for this day. Pick a day marked with a blue dot.
                     </div>
                   )}
                 </div>

@@ -10,7 +10,7 @@ const MOBILE_INPUT =
 
 export default function ChangePasswordForm({
   onChanged,
-  submitLabel = 'Schimbă parola',
+  submitLabel = 'Change password',
   variant = 'desktop',
 }) {
   const { checkAppState } = useAuth();
@@ -32,19 +32,19 @@ export default function ChangePasswordForm({
     setError('');
     setSuccess('');
     if (!currentPassword) {
-      setError('Introdu parola actuală.');
+      setError('Enter your current password.');
       return;
     }
     if (newPassword.length < 8) {
-      setError('Parola nouă trebuie să aibă cel puțin 8 caractere.');
+      setError('The new password must be at least 8 characters.');
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError('Parolele noi nu coincid.');
+      setError('The new passwords do not match.');
       return;
     }
     if (newPassword === currentPassword) {
-      setError('Parola nouă trebuie să fie diferită de parola actuală.');
+      setError('The new password must be different from the current one.');
       return;
     }
     setBusy(true);
@@ -53,11 +53,11 @@ export default function ChangePasswordForm({
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-      setSuccess('Parola a fost schimbată.');
+      setSuccess('Password changed.');
       if (checkAppState) await checkAppState();
       if (onChanged) await onChanged();
     } catch (err) {
-      setError(err?.response?.data?.error || err?.message || 'Nu am putut schimba parola.');
+      setError(err?.response?.data?.error || err?.message || 'Could not change the password.');
     }
     setBusy(false);
   };
@@ -65,36 +65,36 @@ export default function ChangePasswordForm({
   return (
     <form onSubmit={submit} className={isMobile ? 'mt-5 space-y-4' : 'mt-4 space-y-3'}>
       <div>
-        <label className={labelClass}>Parola actuală</label>
+        <label className={labelClass}>Current password</label>
         <input
           type="password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
           autoComplete="current-password"
-          placeholder="Parola cu care te autentifici acum"
+          placeholder="The password you log in with now"
           className={inputClass}
         />
       </div>
       <div className={isMobile ? 'space-y-4' : 'grid gap-3 sm:grid-cols-2'}>
         <div>
-          <label className={labelClass}>Parola nouă</label>
+          <label className={labelClass}>New password</label>
           <input
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             autoComplete="new-password"
-            placeholder="Minim 8 caractere"
+            placeholder="At least 8 characters"
             className={inputClass}
           />
         </div>
         <div>
-          <label className={labelClass}>Confirmă parola nouă</label>
+          <label className={labelClass}>Confirm new password</label>
           <input
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             autoComplete="new-password"
-            placeholder="Repetă parola nouă"
+            placeholder="Repeat new password"
             className={inputClass}
           />
         </div>
@@ -111,7 +111,7 @@ export default function ChangePasswordForm({
         }
       >
         <KeyRound className={isMobile ? 'h-5 w-5' : 'h-4 w-4'} />
-        {busy ? 'Se salvează...' : submitLabel}
+        {busy ? 'Saving...' : submitLabel}
       </button>
     </form>
   );

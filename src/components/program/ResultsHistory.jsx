@@ -24,7 +24,7 @@ export default function ResultsHistory() {
         );
         if (active) setRecords(res.items || []);
       } catch (e) {
-        if (active) setError(e.message || 'Nu am putut încărca istoricul.');
+        if (active) setError(e.message || 'Could not load your history.');
       }
       if (active) setLoading(false);
     })();
@@ -61,15 +61,15 @@ export default function ResultsHistory() {
       <div className="flex items-start gap-3">
         <History className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
         <div>
-          <h2 className="text-xl font-black sm:text-2xl">Istoricul rezultatelor</h2>
+          <h2 className="text-xl font-black sm:text-2xl">Results history</h2>
         </div>
       </div>
 
-      {loading && <p className="mt-4 text-sm text-gray-400">Se încarcă...</p>}
+      {loading && <p className="mt-4 text-sm text-gray-400">Loading...</p>}
       {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
 
       {!loading && !error && dates.length === 0 && (
-        <p className="mt-4 text-sm text-gray-400">Nu ai încă rezultate salvate.</p>
+        <p className="mt-4 text-sm text-gray-400">No saved results yet.</p>
       )}
 
       {!loading && !error && dates.length > 0 && (
@@ -82,8 +82,8 @@ export default function ResultsHistory() {
               minDate={dates[0]}
               maxDate={dates[dates.length - 1]}
               monthPicker
-              title="Calendar rezultate"
-              hint="Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu rezultate."
+              title="Results calendar"
+              hint="Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with results."
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function ResultsHistory() {
                       className="rounded-lg border border-zinc-800 bg-black/40 px-3 py-2"
                     >
                       <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-                        {item.section_title || `Secțiunea ${Number(item.section_index) + 1}`}
+                        {item.section_title || `Section ${Number(item.section_index) + 1}`}
                       </p>
                       <p className="mt-0.5 whitespace-pre-line text-sm text-gray-200">
                         {item.result}
@@ -111,7 +111,7 @@ export default function ResultsHistory() {
               </>
             ) : (
               <p className="text-sm text-gray-400">
-                Nu ai rezultate salvate pentru această zi. Alege o zi marcată cu punct albastru.
+                No saved results for this day. Pick a day marked with a blue dot.
               </p>
             )}
           </div>

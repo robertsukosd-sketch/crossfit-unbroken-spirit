@@ -123,7 +123,7 @@ export default function AvatarCropDialog({ file, open, onCancel, onConfirm }) {
       <DialogContent className="w-auto max-w-[calc(100vw-2rem)] border-zinc-800 bg-zinc-900 p-4 text-white">
         <DialogHeader>
           <DialogTitle className="text-sm font-black text-white">
-            Alege zona pozei de profil
+            Choose your profile photo area
           </DialogTitle>
         </DialogHeader>
         {img ? (
@@ -153,7 +153,7 @@ export default function AvatarCropDialog({ file, open, onCancel, onConfirm }) {
               </div>
             </div>
             <p className="text-center text-xs text-gray-400">
-              Trage poza pentru a alege zona din cerc și folosește zoom-ul dacă poza e prea mare sau prea mică.
+              Drag the photo to choose the area inside the circle and use zoom if the photo is too large or too small.
             </p>
             <div className="flex w-full items-center gap-2">
               <span className="text-xs font-bold text-gray-400">Zoom</span>
@@ -174,19 +174,19 @@ export default function AvatarCropDialog({ file, open, onCancel, onConfirm }) {
                 onClick={onCancel}
                 className="flex-1 rounded-full border border-zinc-700 px-4 py-2 text-xs font-bold text-gray-200 hover:border-zinc-500"
               >
-                Anulează
+                Cancel
               </button>
               <button
                 type="button"
                 onClick={confirm}
                 className="flex-1 rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500"
               >
-                Salvează poza
+                Save photo
               </button>
             </div>
           </div>
         ) : (
-          <p className="py-8 text-center text-sm text-gray-400">Se încarcă poza...</p>
+          <p className="py-8 text-center text-sm text-gray-400">Loading photo...</p>
         )}
       </DialogContent>
     </Dialog>

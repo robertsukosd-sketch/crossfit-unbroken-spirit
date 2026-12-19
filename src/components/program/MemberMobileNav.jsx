@@ -15,14 +15,14 @@ export default function MemberMobileNav() {
   const isResults = location.pathname === '/rezultate';
 
   const items = [
-    { key: 'profile', label: 'Profil', icon: UserRound, active: isProfile, to: '/profil' },
+    { key: 'profile', label: 'Profile', icon: UserRound, active: isProfile, to: '/profil' },
     { key: 'program', label: 'Program', icon: CalendarDays, active: isProgram, to: '/program' },
-    { key: 'results', label: 'Rezultate', icon: History, active: isResults, to: '/rezultate' },
+    { key: 'results', label: 'Results', icon: History, active: isResults, to: '/rezultate' },
   ];
   if (isAdmin) {
     items.push({
       key: 'admin',
-      label: 'Administrare',
+      label: 'Admin',
       icon: Settings,
       active: location.pathname === ADMIN_PATH,
       to: ADMIN_PATH,
@@ -62,7 +62,7 @@ export default function MemberMobileNav() {
           className="flex flex-1 flex-col items-center gap-0.5 px-1 pb-2 pt-2.5 text-center text-[10px] font-bold leading-tight text-red-300 transition hover:text-red-200"
         >
           <LogOut className="h-5 w-5" />
-          Deconectare
+          Log out
           <span className="h-0.5 w-6 rounded-full bg-transparent" />
         </button>
       </div>

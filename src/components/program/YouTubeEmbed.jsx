@@ -23,11 +23,11 @@ export default function YouTubeEmbed({ url, label }) {
             type="button"
             onClick={() => setPlaying(true)}
             className="group absolute inset-0 h-full w-full"
-            aria-label={`Redă ${label || 'videoclipul'}`}
+            aria-label={`Play ${label || 'video'}`}
           >
             <img
               src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-              alt={label || 'Miniatură video'}
+              alt={label || 'Video thumbnail'}
               className="h-full w-full object-cover opacity-80 transition group-hover:opacity-100"
               loading="lazy"
             />
@@ -45,7 +45,7 @@ export default function YouTubeEmbed({ url, label }) {
         rel="noopener noreferrer"
         className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-gray-300 transition hover:text-sky-300"
       >
-        <span className="truncate">{label || 'Vezi pe YouTube'}</span>
+        <span className="truncate">{label || 'Watch on YouTube'}</span>
         <ExternalLink className="h-3.5 w-3.5 flex-shrink-0" />
       </a>
     </div>

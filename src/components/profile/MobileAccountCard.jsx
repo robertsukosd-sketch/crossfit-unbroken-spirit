@@ -25,7 +25,7 @@ export default function MobileAccountCard({
         <div className="flex items-center justify-between gap-3 px-5 py-3.5">
           <span className="flex items-center gap-2 text-sm text-gray-400">
             <CalendarDays className="h-4 w-4 flex-shrink-0 text-sky-400" />
-            Cont creat pe
+            Account created
           </span>
           <span className="text-right text-sm font-bold text-white">
             {formatCreatedDate(user.created_date)}
@@ -34,7 +34,7 @@ export default function MobileAccountCard({
         <div className="flex items-center justify-between gap-3 px-5 py-3.5">
           <span className="flex items-center gap-2 text-sm text-gray-400">
             <ShieldCheck className="h-4 w-4 flex-shrink-0 text-sky-400" />
-            Mod creare cont
+            Account created via
           </span>
           <span
             className={`rounded-full px-2.5 py-1 text-xs font-bold ${
@@ -43,7 +43,7 @@ export default function MobileAccountCard({
                 : 'bg-zinc-800 text-gray-300'
             }`}
           >
-            {user.created_by_admin ? 'Creat de administrator' : 'Creat personal'}
+            {user.created_by_admin ? 'Created by an administrator' : 'Self-created'}
           </span>
         </div>
         {programStart && (
@@ -51,14 +51,14 @@ export default function MobileAccountCard({
             <div className="flex items-center justify-between gap-3 px-5 py-3.5">
               <span className="flex items-center gap-2 text-sm text-gray-400">
                 <CalendarDays className="h-4 w-4 flex-shrink-0 text-sky-400" />
-                Început program
+                Program start
               </span>
               <span className="text-right text-sm font-bold text-white">{programStart}</span>
             </div>
             <div className="flex items-center justify-between gap-3 px-5 py-3.5">
               <span className="flex items-center gap-2 text-sm text-gray-400">
                 <CalendarClock className="h-4 w-4 flex-shrink-0 text-sky-400" />
-                Valabil până la
+                Valid until
               </span>
               <span className="text-right text-sm font-bold text-white">{validUntil}</span>
             </div>

@@ -23,7 +23,7 @@ export default function MaxesSection({ user, onSaved }) {
       try {
         await load();
       } catch (e) {
-        if (active) setError(e.message || 'Nu am putut încărca maximalele.');
+        if (active) setError(e.message || 'Could not load your maxes.');
       }
       if (active) setLoading(false);
     })();
@@ -47,9 +47,9 @@ export default function MaxesSection({ user, onSaved }) {
       >
         <Trophy className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
         <div className="min-w-0 flex-1">
-          <h2 className="text-xl font-black sm:text-2xl">Maximalele mele</h2>
+          <h2 className="text-xl font-black sm:text-2xl">My maxes</h2>
           <p className="mt-1 text-sm text-gray-400">
-            1RM, timpi și repetări maxime. Apasă pe creion pentru a edita o valoare.
+            1RM, best times and max reps. Tap the pencil to edit a value.
           </p>
         </div>
         <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
@@ -57,7 +57,7 @@ export default function MaxesSection({ user, onSaved }) {
         </span>
       </button>
 
-      {open && loading && <p className="mt-4 text-sm text-gray-400">Se încarcă...</p>}
+      {open && loading && <p className="mt-4 text-sm text-gray-400">Loading...</p>}
       {open && error && <p className="mt-4 text-sm text-red-400">{error}</p>}
 
       {open && !loading && !error && (

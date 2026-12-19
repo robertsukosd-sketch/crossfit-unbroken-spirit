@@ -45,7 +45,7 @@ export default function ProgramDayCard({ day, maxes, onResultSaved }) {
                   type="button"
                   onClick={() => toggleSection(index)}
                   aria-expanded={!isCollapsed}
-                  aria-label={isCollapsed ? 'Arată secțiunea' : 'Ascunde secțiunea'}
+                  aria-label={isCollapsed ? 'Show section' : 'Hide section'}
                   className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300 transition hover:border-blue-500 hover:text-sky-300"
                 >
                   {isCollapsed ? (
@@ -84,7 +84,7 @@ export default function ProgramDayCard({ day, maxes, onResultSaved }) {
           );
         })}
         {sections.length === 0 && (
-          <p className="text-sm text-gray-400">Ziua nu are încă secțiuni publicate.</p>
+          <p className="text-sm text-gray-400">No sections published for this day yet.</p>
         )}
       </div>
     </article>

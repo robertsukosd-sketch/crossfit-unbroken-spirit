@@ -44,7 +44,7 @@ export default function AvatarEditor({ user, size = 64 }) {
     event.target.value = '';
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setError('Alege o imagine.');
+      setError('Choose an image.');
       return;
     }
     setError('');
@@ -62,7 +62,7 @@ export default function AvatarEditor({ user, size = 64 }) {
       await base44.auth.updateMe({ avatar_uri: file_uri });
       setUri(file_uri);
     } catch (e) {
-      setError(e?.message || 'Nu am putut salva poza.');
+      setError(e?.message || 'Could not save the photo.');
     }
     setBusy(false);
   };
@@ -74,7 +74,7 @@ export default function AvatarEditor({ user, size = 64 }) {
       await base44.auth.updateMe({ avatar_uri: '' });
       setUri('');
     } catch (e) {
-      setError(e?.message || 'Nu am putut șterge poza.');
+      setError(e?.message || 'Could not delete the photo.');
     }
     setBusy(false);
   };
@@ -86,7 +86,7 @@ export default function AvatarEditor({ user, size = 64 }) {
         style={{ fontSize: Math.round(size * 0.32) }}
       >
         {signed ? (
-          <img src={signed} alt="Poza de profil" className="h-full w-full object-cover" />
+          <img src={signed} alt="Profile photo" className="h-full w-full object-cover" />
         ) : (
           <span className="font-black text-white">{initials}</span>
         )}
@@ -95,8 +95,8 @@ export default function AvatarEditor({ user, size = 64 }) {
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={busy}
-        aria-label={uri ? 'Schimbă poza de profil' : 'Alege poza de profil'}
-        title={uri ? 'Schimbă poza de profil' : 'Alege poza de profil'}
+        aria-label={uri ? 'Change profile photo' : 'Choose profile photo'}
+        title={uri ? 'Change profile photo' : 'Choose profile photo'}
         className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-zinc-600 bg-zinc-900 text-sky-300 shadow-md transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-50"
       >
         <Camera className="h-3.5 w-3.5" />
@@ -105,8 +105,8 @@ export default function AvatarEditor({ user, size = 64 }) {
         <button
           type="button"
           onClick={removePhoto}
-          aria-label="Șterge poza de profil"
-          title="Șterge poza de profil"
+          aria-label="Remove profile photo"
+          title="Remove profile photo"
           className="absolute -left-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-zinc-600 bg-zinc-900 text-red-300 shadow-md transition hover:border-red-500/50"
         >
           <X className="h-3 w-3" />

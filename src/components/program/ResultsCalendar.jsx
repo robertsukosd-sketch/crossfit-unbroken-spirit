@@ -8,12 +8,12 @@ import {
   parseISO,
   startOfWeek,
 } from 'date-fns';
-import { ro } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale';
 import { todayISO } from '@/lib/programUtils';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 
-const WEEKDAYS = ['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du'];
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const toISO = (date) => format(date, 'yyyy-MM-dd');
 
 /**
@@ -28,8 +28,8 @@ export default function ResultsCalendar({
   minDate,
   maxDate,
   monthPicker = false,
-  title = 'Calendar rezultate',
-  hint = 'Glisează orizontal sau folosește săgețile pentru a naviga între săptămâni. Punctul albastru marchează zilele cu rezultate.',
+  title = 'Results calendar',
+  hint = 'Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with results.',
 }) {
   const today = useMemo(() => parseISO(todayISO()), []);
   const [monthOpen, setMonthOpen] = useState(false);
@@ -125,10 +125,10 @@ export default function ResultsCalendar({
         )}
         <span className="min-w-0 flex-1 text-center text-[11px] font-bold leading-tight text-gray-300 sm:text-xs">
           {activeWeek
-            ? `${format(activeWeek.start, 'd MMM', { locale: ro })} – ${format(
+            ? `${format(activeWeek.start, 'd MMM', { locale: enUS })} – ${format(
                 activeWeek.end,
                 'd MMM yyyy',
-                { locale: ro }
+                { locale: enUS }
               )}`
             : ''}
         </span>
@@ -137,7 +137,7 @@ export default function ResultsCalendar({
             type="button"
             onClick={() => goToWeek(weekIndex - 1)}
             disabled={weekIndex <= 0}
-            aria-label="Săptămâna anterioară"
+            aria-label="Previous week"
             className="rounded-full border border-zinc-700 p-1 text-gray-100 transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-30 disabled:hover:border-zinc-700 disabled:hover:text-gray-100"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -146,7 +146,7 @@ export default function ResultsCalendar({
             type="button"
             onClick={() => goToWeek(weekIndex + 1)}
             disabled={weekIndex >= weeks.length - 1}
-            aria-label="Săptămâna următoare"
+            aria-label="Next week"
             className="rounded-full border border-zinc-700 p-1 text-gray-100 transition hover:border-sky-400 hover:text-sky-200 disabled:opacity-30 disabled:hover:border-zinc-700 disabled:hover:text-gray-100"
           >
             <ChevronRight className="h-4 w-4" />
@@ -194,7 +194,7 @@ export default function ResultsCalendar({
                       {format(date, 'd')}
                     </span>
                     <span className="block text-[10px] opacity-70">
-                      {format(date, 'MMM', { locale: ro })}
+                      {format(date, 'MMM', { locale: enUS })}
                     </span>
                     {hasDay && (
                       <span
@@ -220,13 +220,13 @@ export default function ResultsCalendar({
           <DialogContent className="w-auto max-w-[calc(100vw-2rem)] border-zinc-800 bg-zinc-900 p-4 text-white">
             <DialogHeader>
               <DialogTitle className="text-sm font-black text-white">
-                Alege o zi din calendar
+                Pick a day from the calendar
               </DialogTitle>
             </DialogHeader>
             <div className="flex justify-center">
               <Calendar
                 mode="single"
-                locale={ro}
+                locale={enUS}
                 weekStartsOn={1}
                 selected={selectedDate ? parseISO(selectedDate) : undefined}
                 defaultMonth={selectedDate ? parseISO(selectedDate) : today}
