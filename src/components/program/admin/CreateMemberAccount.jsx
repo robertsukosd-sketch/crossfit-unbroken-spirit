@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UserPlus, Wand2, ChevronDown, ChevronUp } from 'lucide-react';
+import { UserPlus, Wand2, ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const inputClass =
@@ -66,12 +66,15 @@ export default function CreateMemberAccount({ programs, onCreated }) {
         className="flex w-full items-start gap-3 text-left"
       >
         <UserPlus className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
-        <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <h3 className="text-lg font-black">Create member account</h3>
-          <p className="mt-1 text-sm text-gray-400">
-            Create an account with an email and a temporary password. The member will have to
-            change the password at first login.
-          </p>
+          <span
+            title="Create an account with an email and a temporary password. The member will have to change the password at first login."
+            aria-label="Create an account with an email and a temporary password. The member will have to change the password at first login."
+            className="inline-flex flex-shrink-0 text-gray-400"
+          >
+            <Info className="h-4 w-4" />
+          </span>
         </div>
         <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-700 text-gray-300">
           {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
