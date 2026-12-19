@@ -22,8 +22,12 @@ export default function DaySections({ day, onSaveSection, onDeleteSection }) {
     if (!user?.id) return;
     let active = true;
     (async () => {
-      const records = await fetchMemberMaxRecords(user.id);
-      if (active) setMaxes(maxValues(records));
+      try {
+        const records = await fetchMemberMaxRecords(user.id);
+        if (active) setMaxes(maxValues(records));
+      } catch {
+        // suggestions stay hidden when maxes cannot be loaded
+      }
     })();
     return () => {
       active = false;

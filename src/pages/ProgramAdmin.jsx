@@ -13,7 +13,7 @@ import { useAuth } from '@/lib/AuthContext';
 
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
-  { id: 'results', label: 'Rezultate membri', icon: ClipboardList },
+  { id: 'results', label: 'Rezultate', icon: ClipboardList },
   { id: 'access', label: 'Membri', icon: Users },
   { id: 'invites', label: 'Invitații', icon: Ticket },
   { id: 'programs', label: 'Programe', icon: Layers },

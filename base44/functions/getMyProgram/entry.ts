@@ -43,6 +43,9 @@ export default async function (req) {
     const program = await base44.asServiceRole.entities.TrainingProgram.get(access.program_id).catch(
       (e) => (e.status === 404 ? null : Promise.reject(e))
     );
+    if (!program) {
+      return Response.json({ status: 'approved', program: null, days: [] });
+    }
     const daysPage = await base44.asServiceRole.entities.ProgramDay.filter(
       { program_id: access.program_id },
       { sort: 'date', limit: 400 }
@@ -62,10 +65,18 @@ export default async function (req) {
     const explicitEnd = String(access.next_payment_date || '').slice(0, 10);
     const validUntil = explicitEnd || addOneMonth(memberSince);
 
+    // Only days inside the member's membership window leave the server.
+    const visibleDays = (daysPage.items || []).filter((day) => {
+      const date = String(day.date || '').slice(0, 10);
+      if (memberSince && date < memberSince) return false;
+      if (validUntil && date > validUntil) return false;
+      return true;
+    });
+
     return Response.json({
       status: 'approved',
       program,
-      days: daysPage.items || [],
+      days: visibleDays,
       member_since: memberSince || null,
       valid_until: validUntil || null,
     });

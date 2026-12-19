@@ -19,14 +19,20 @@ const DELETED_SECTION_BASE = 10000;
  * added, removed or reordered inside a program day. Results of a removed
  * section are kept and marked as belonging to a deleted section.
  */
-async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections) {
+async function syncResultsAfterSectionsChange(dayId, prevSections, nextSections, inPlaceIndex = null) {
   const page = await base44.entities.ProgramResult.filter({ day_id: dayId }, { limit: 500 });
   const items = page.items || [];
   if (!items.length) return;
 
   const used = new Set();
   const mapping = new Map();
+  // A section edited in place keeps its position, even when title or content changed.
+  if (inPlaceIndex !== null && inPlaceIndex >= 0 && inPlaceIndex < nextSections.length) {
+    used.add(inPlaceIndex);
+    mapping.set(inPlaceIndex, inPlaceIndex);
+  }
   prevSections.forEach((prev, index) => {
+    if (mapping.has(index)) return;
     const p = normSection(prev);
     let target = nextSections.findIndex(
       (s, j) => !used.has(j) && normSection(s).title === p.title && normSection(s).content === p.content
@@ -160,7 +166,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
         i === index ? sectionData : section
       );
       await base44.entities.ProgramDay.update(day.id, { sections });
-      await syncResultsAfterSectionsChange(day.id, prevSections, sections);
+      await syncResultsAfterSectionsChange(day.id, prevSections, sections, index);
       await loadDays(programId);
       return true;
     } catch (e) {

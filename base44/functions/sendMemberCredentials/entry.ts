@@ -33,13 +33,16 @@ export default async function (req) {
 
     // Prefer the site the admin is using (e.g. the custom domain) so the emailed
     // link matches it; fall back to the platform app URL.
+    const ALLOWED_HOSTS = ['unbrokenspirit.ro', 'base44.app', 'base44.com'];
     let requestOrigin = '';
     const rawOrigin = req.headers.get('Origin') || req.headers.get('Referer') || '';
     try {
       const parsed = new URL(rawOrigin);
-      if (parsed.protocol === 'https:' && !parsed.hostname.includes('localhost')) {
-        requestOrigin = parsed.origin;
-      }
+      const host = parsed.hostname.toLowerCase();
+      const trusted = ALLOWED_HOSTS.some(
+        (allowed) => host === allowed || host.endsWith(`.${allowed}`)
+      );
+      if (parsed.protocol === 'https:' && trusted) requestOrigin = parsed.origin;
     } catch {
       requestOrigin = '';
     }

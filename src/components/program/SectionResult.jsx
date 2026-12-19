@@ -16,11 +16,15 @@ export default function SectionResult({ day, section, index, onSaved }) {
     if (!user?.id || !day?.id) return;
     let active = true;
     (async () => {
-      const page = await base44.entities.ProgramResult.filter(
-        { created_by_id: user.id, day_id: day.id, section_index: index },
-        { limit: 1 }
-      );
-      if (active) setRecord(page.items?.[0] || null);
+      try {
+        const page = await base44.entities.ProgramResult.filter(
+          { created_by_id: user.id, day_id: day.id, section_index: index },
+          { limit: 1 }
+        );
+        if (active) setRecord(page.items?.[0] || null);
+      } catch {
+        if (active) setRecord(null);
+      }
     })();
     return () => {
       active = false;

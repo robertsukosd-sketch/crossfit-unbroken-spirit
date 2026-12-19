@@ -6,6 +6,15 @@ function inviteUrl(token) {
   return `${window.location.origin}/program?invite=${token}`;
 }
 
+function newInviteToken() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '').slice(0, 40);
+  }
+  const bytes = new Uint8Array(20);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export default function InvitesManager({ invites, onChanged }) {
   const [label, setLabel] = useState('');
   const [copiedId, setCopiedId] = useState(null);
@@ -16,7 +25,7 @@ export default function InvitesManager({ invites, onChanged }) {
     setBusy(true);
     setError('');
     try {
-      const token = (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '').slice(0, 40);
+      const token = newInviteToken();
       await base44.entities.InviteLink.create({
         token,
         label: label.trim() || 'Membru',

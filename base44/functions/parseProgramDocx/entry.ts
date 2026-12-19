@@ -162,10 +162,17 @@ export default async function (req) {
       return Response.json({ error: 'Could not download uploaded file' }, { status: 400 });
     }
     const buffer = await fileRes.arrayBuffer();
+    if (buffer.byteLength > 8 * 1024 * 1024) {
+      return Response.json({ error: 'Fișierul este prea mare (maxim 8 MB).' }, { status: 400 });
+    }
 
     let zip;
     try {
-      zip = unzipSync(new Uint8Array(buffer));
+      // Read only the document body, and only when it is not an oversized entry.
+      zip = unzipSync(new Uint8Array(buffer), {
+        filter: (file) =>
+          file.name === 'word/document.xml' && file.originalSize <= 3 * 1024 * 1024,
+      });
     } catch {
       return Response.json({ error: 'Fișierul nu este un document Word (.docx) valid' }, { status: 400 });
     }
