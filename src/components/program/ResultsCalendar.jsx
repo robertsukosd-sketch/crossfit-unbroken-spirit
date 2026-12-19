@@ -106,33 +106,33 @@ export default function ResultsCalendar({
 
   return (
     <div className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-center gap-2">
         {monthPicker ? (
           <button
             type="button"
             onClick={() => setMonthOpen(true)}
-            className="flex items-center gap-2 text-sm font-black text-white transition hover:text-sky-300"
+            className="flex flex-shrink-0 items-center gap-2 text-sm font-black text-white transition hover:text-sky-300"
           >
             <CalendarDays className="h-4 w-4 text-sky-300" />
             {title}
             <ChevronDown className="h-4 w-4 text-gray-400" />
           </button>
         ) : (
-          <h3 className="flex items-center gap-2 text-sm font-black text-white">
+          <h3 className="flex flex-shrink-0 items-center gap-2 text-sm font-black text-white">
             <CalendarDays className="h-4 w-4 text-sky-300" />
             {title}
           </h3>
         )}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-gray-300">
-            {activeWeek
-              ? `${format(activeWeek.start, 'd MMM', { locale: ro })} – ${format(
-                  activeWeek.end,
-                  'd MMM yyyy',
-                  { locale: ro }
-                )}`
-              : ''}
-          </span>
+        <span className="min-w-0 flex-1 text-center text-[11px] font-bold leading-tight text-gray-300 sm:text-xs">
+          {activeWeek
+            ? `${format(activeWeek.start, 'd MMM', { locale: ro })} – ${format(
+                activeWeek.end,
+                'd MMM yyyy',
+                { locale: ro }
+              )}`
+            : ''}
+        </span>
+        <div className="flex flex-shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => goToWeek(weekIndex - 1)}
