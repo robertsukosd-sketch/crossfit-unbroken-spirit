@@ -56,6 +56,53 @@ export function formatMax(value, unit) {
   return `${Number(value)} reps`;
 }
 
+export function formatMaxInput(value, unit) {
+  if (unit === 'time') {
+    const total = Math.round(Number(value));
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+  }
+  return String(Number(value));
+}
+
+export function parseGroupInput(text, group) {
+  const labels = [...group.items].sort((a, b) => b.label.length - a.label.length);
+  const lines = String(text || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const entries = [];
+  const errors = [];
+  const seen = new Set();
+
+  for (const line of lines) {
+    const lower = line.toLowerCase();
+    const found = labels.find((item) => lower.startsWith(item.label.toLowerCase()));
+    if (!found) {
+      errors.push(line);
+      continue;
+    }
+    if (seen.has(found.key)) {
+      errors.push(`${found.label}: apare de două ori`);
+      continue;
+    }
+    const rest = line
+      .slice(found.label.length)
+      .trim()
+      .replace(/^[:\-–=]\s*/, '')
+      .replace(/\s*(kg|reps?)$/i, '')
+      .trim();
+    const parsed = parseMax(rest, group.unit);
+    if (parsed.error) {
+      errors.push(`${found.label}: ${parsed.error}`);
+      continue;
+    }
+    seen.add(found.key);
+    entries.push({ key: found.key, value: parsed.value });
+  }
+
+  return { entries, errors };
+}
+
 export function parseMax(input, unit) {
   const raw = String(input ?? '').trim().replace(',', '.');
   if (!raw) return { error: 'Introdu o valoare.' };
