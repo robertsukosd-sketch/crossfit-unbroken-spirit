@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pencil, Check, X, Ban, Trash2 } from 'lucide-react';
+import { Pencil, Check, X, Ban, Trash2, Send } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
 
@@ -9,6 +9,8 @@ const sliceDate = (value) => String(value || '').slice(0, 10);
 /** Admin table of approved members with editable membership dates. */
 export default function MembersTable({ requests, programs, onChanged }) {
   const [usersMap, setUsersMap] = useState({});
+  const [approvalsMap, setApprovalsMap] = useState({});
+  const [sendingId, setSendingId] = useState('');
   const [currentUserId, setCurrentUserId] = useState('');
   const [editingId, setEditingId] = useState('');
   const [draft, setDraft] = useState({ approved_date: '', next_payment_date: '' });
@@ -36,10 +38,38 @@ export default function MembersTable({ requests, programs, onChanged }) {
         if (active) setCurrentUserId(u?.id || '');
       })
       .catch(() => {});
+    base44.entities.AccountApproval.list({ sort: '-created_date', limit: 500 })
+      .then((res) => {
+        const map = {};
+        toItems(res).forEach((a) => {
+          const key = (a.email || '').trim().toLowerCase();
+          if (key && (!map[key] || (a.created_date || '') > (map[key].created_date || ''))) {
+            map[key] = a;
+          }
+        });
+        if (active) setApprovalsMap(map);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
   }, []);
+
+  const sendCredentials = async (request, approval) => {
+    setSendingId(request.id);
+    setError('');
+    try {
+      await base44.functions.invoke('sendMemberCredentials', { email: approval.email });
+      const key = (approval.email || '').trim().toLowerCase();
+      setApprovalsMap((prev) => ({
+        ...prev,
+        [key]: { ...approval, credentials_sent: true, credentials_sent_date: new Date().toISOString() },
+      }));
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Could not send the access details.');
+    }
+    setSendingId('');
+  };
 
   const toggleAdmin = async (request, memberUser) => {
     const nextRole = memberUser.role === 'admin' ? 'user' : 'admin';
@@ -107,7 +137,18 @@ export default function MembersTable({ requests, programs, onChanged }) {
   const revoke = async (request) => {
     const label = request.user_name || request.user_email;
     if (!window.confirm(`Revoke access for ${label}?`)) return;
-    await update(request.id, { status: 'rejected', program_id: '' });
+    const ok = await update(request.id, { status: 'rejected', program_id: '' });
+    if (!ok) return;
+    const key = (request.user_email || '').trim().toLowerCase();
+    const approval = approvalsMap[key];
+    if (approval) {
+      try {
+        await base44.entities.AccountApproval.update(approval.id, { status: 'rejected' });
+        setApprovalsMap((prev) => ({ ...prev, [key]: { ...approval, status: 'rejected' } }));
+      } catch (e) {
+        setError(e.message || 'Could not revoke access.');
+      }
+    }
   };
 
   const deleteMember = async (request, memberUser) => {
@@ -172,6 +213,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
             {rows.map((request) => {
               const editing = editingId === request.id;
               const memberUser = usersMap[(request.user_email || '').trim().toLowerCase()];
+              const approval = approvalsMap[(request.user_email || '').trim().toLowerCase()];
+              const canSendCredentials = Boolean(approval?.temporary_password);
               const created = memberUser?.created_date;
               const validity = addCalendarMonth(request.approved_date);
               return (
@@ -276,6 +319,22 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         </>
                       ) : (
                         <>
+                          {canSendCredentials && (
+                            <button
+                              type="button"
+                              onClick={() => sendCredentials(request, approval)}
+                              disabled={busyId === request.id || sendingId === request.id}
+                              aria-label="Email access details"
+                              title={
+                                approval.credentials_sent
+                                  ? 'Resend access details'
+                                  : 'Email access details'
+                              }
+                              className="rounded-full border border-emerald-500/40 p-2 text-emerald-300 hover:bg-emerald-500/10 disabled:opacity-50"
+                            >
+                              <Send className="h-3.5 w-3.5" />
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => startEdit(request)}
