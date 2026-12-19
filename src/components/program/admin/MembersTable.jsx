@@ -239,8 +239,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
     <div>
       {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[840px] border-collapse text-xs">
-          <thead>
+        <table className="block w-full border-collapse text-xs sm:table sm:min-w-[840px]">
+          <thead className="hidden sm:table-header-group">
             <tr className="bg-zinc-900/80 text-left">
               {[
                 'Member',
@@ -261,7 +261,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block sm:table-row-group">
             {rows.map((request) => {
               const editing = editingId === request.id;
               const memberUser = usersMap[(request.user_email || '').trim().toLowerCase()];
@@ -270,26 +270,41 @@ export default function MembersTable({ requests, programs, onChanged }) {
               const created = memberUser?.created_date;
               const validity = membershipEnd(request);
               return (
-                <tr key={request.id} className="border-t border-zinc-800 align-middle">
-                  <td className="max-w-[150px] px-1.5 py-2.5 font-bold text-white">
-                    <span className="block truncate" title={request.user_name || request.user_email || ''}>
+                <tr
+                  key={request.id}
+                  className="grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-zinc-800 px-3 py-3 align-middle first:border-t-0 sm:table-row sm:gap-0 sm:px-0 sm:py-0 sm:first:border-t"
+                >
+                  <td className="col-span-2 px-0 py-0 font-bold text-white sm:table-cell sm:max-w-[150px] sm:px-1.5 sm:py-2.5">
+                    <span
+                      className="block text-sm sm:truncate"
+                      title={request.user_name || request.user_email || ''}
+                    >
                       {request.user_name || request.user_email || '—'}
                     </span>
                   </td>
-                  <td className="px-1.5 py-2.5 text-gray-300">
-                    <span className="block max-w-[170px] truncate" title={request.user_email || ''}>
+                  <td className="col-span-2 px-0 py-0 text-gray-300 sm:table-cell sm:px-1.5 sm:py-2.5">
+                    <span
+                      className="block break-all sm:max-w-[170px] sm:truncate"
+                      title={request.user_email || ''}
+                    >
                       {request.user_email || '—'}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-300">
+                  <td className="px-0 py-0 text-gray-300 sm:table-cell sm:whitespace-nowrap sm:px-1.5 sm:py-2.5">
+                    <span className="block text-[10px] font-bold uppercase tracking-wide text-sky-300 sm:hidden">
+                      Created
+                    </span>
                     {formatMembershipDate(created)}
                   </td>
-                  <td className="px-1.5 py-2.5">
+                  <td className="px-0 py-0 sm:table-cell sm:px-1.5 sm:py-2.5">
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-sky-300 sm:hidden">
+                      Program
+                    </span>
                     <select
                       value={request.program_id || ''}
                       onChange={(e) => update(request.id, { program_id: e.target.value })}
                       disabled={busyId === request.id}
-                      className="max-w-[130px] rounded-lg border border-zinc-700 bg-black px-1.5 py-1 text-xs text-white focus:border-blue-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-700 bg-black px-1.5 py-1 text-xs text-white focus:border-blue-500 focus:outline-none sm:w-auto sm:max-w-[130px]"
                     >
                       <option value="">No program</option>
                       {programs
@@ -301,7 +316,10 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         ))}
                     </select>
                   </td>
-                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
+                  <td className="px-0 py-0 text-gray-200 sm:table-cell sm:whitespace-nowrap sm:px-1.5 sm:py-2.5">
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-sky-300 sm:hidden">
+                      Start
+                    </span>
                     {editing ? (
                       <input
                         type="date"
@@ -309,13 +327,16 @@ export default function MembersTable({ requests, programs, onChanged }) {
                         onChange={(e) =>
                           setDraft((prev) => ({ ...prev, approved_date: e.target.value }))
                         }
-                        className="rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none sm:w-auto"
                       />
                     ) : (
                       formatMembershipDate(request.approved_date)
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-1.5 py-2.5 text-gray-200">
+                  <td className="px-0 py-0 text-gray-200 sm:table-cell sm:whitespace-nowrap sm:px-1.5 sm:py-2.5">
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-sky-300 sm:hidden">
+                      Next payment
+                    </span>
                     {editing ? (
                       <input
                         type="date"
@@ -324,13 +345,16 @@ export default function MembersTable({ requests, programs, onChanged }) {
                           setDraft((prev) => ({ ...prev, next_payment_date: e.target.value }))
                         }
                         aria-label="Next payment"
-                        className="rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-700 bg-black px-2 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none sm:w-auto"
                       />
                     ) : (
                       formatMembershipDate(validity)
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-1.5 py-2.5">
+                  <td className="px-0 py-0 sm:table-cell sm:whitespace-nowrap sm:px-1.5 sm:py-2.5">
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-sky-300 sm:hidden">
+                      Admin
+                    </span>
                     {memberUser ? (
                       <button
                         type="button"
@@ -353,8 +377,8 @@ export default function MembersTable({ requests, programs, onChanged }) {
                       <span className="text-xs text-gray-500">—</span>
                     )}
                   </td>
-                  <td className="px-1.5 py-2.5">
-                    <div className="flex items-center justify-end gap-1">
+                  <td className="col-span-2 px-0 py-0 sm:table-cell sm:px-1.5 sm:py-2.5">
+                    <div className="flex flex-wrap items-center justify-end gap-1">
                       {editing ? (
                         <>
                           <TableActionButton
