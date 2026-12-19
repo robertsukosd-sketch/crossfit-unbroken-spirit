@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
 import MaxesSection from '@/components/program/MaxesSection';
+import ResultsHistory from '@/components/program/ResultsHistory';
 import { formatShortDate, todayISO } from '@/lib/programUtils';
 
 const ADMIN_PATH = '/program-admin-x7k2-9pqr';
@@ -26,6 +27,7 @@ export default function Program() {
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
   const [selectedId, setSelectedId] = useState(null);
   const [maxes, setMaxes] = useState({});
+  const [resultsVersion, setResultsVersion] = useState(0);
   const inviteToken = useMemo(
     () => new URLSearchParams(window.location.search).get('invite'),
     []
@@ -253,12 +255,18 @@ export default function Program() {
                 </div>
 
                 <div className="mt-4">
-                  <ProgramDayCard day={selectedDay} maxes={maxes} />
+                  <ProgramDayCard
+                    day={selectedDay}
+                    maxes={maxes}
+                    onResultSaved={() => setResultsVersion((v) => v + 1)}
+                  />
                 </div>
               </>
             )}
 
             <MaxesSection user={user} onSaved={loadMaxes} />
+
+            <ResultsHistory key={resultsVersion} />
           </>
         )}
       </div>

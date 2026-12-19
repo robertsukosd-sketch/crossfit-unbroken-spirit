@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, Trophy } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, CalendarDays, Users, Ticket, Layers, Trophy, ClipboardList } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import Logo from '@/components/landing/Logo';
@@ -9,10 +9,12 @@ import InvitesManager from '@/components/program/admin/InvitesManager';
 import AccessManager from '@/components/program/admin/AccessManager';
 import ScheduleManager from '@/components/program/admin/ScheduleManager';
 import MaxesSection from '@/components/program/MaxesSection';
+import ResultsManager from '@/components/program/admin/ResultsManager';
 
 const TABS = [
   { id: 'schedule', label: 'Programare', icon: CalendarDays },
   { id: 'maxes', label: 'Maximale', icon: Trophy },
+  { id: 'results', label: 'Rezultate', icon: ClipboardList },
   { id: 'access', label: 'Membri', icon: Users },
   { id: 'invites', label: 'Invitații', icon: Ticket },
   { id: 'programs', label: 'Programe', icon: Layers },
@@ -125,11 +127,12 @@ export default function ProgramAdmin() {
             <ProgramsManager programs={programs} onChanged={loadPrograms} />
           )}
           {!loading && tab === 'maxes' && user && <MaxesSection user={user} />}
+          {!loading && tab === 'results' && <ResultsManager />}
         </div>
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-zinc-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-lg grid-cols-5">
+        <div className="mx-auto grid max-w-lg grid-cols-6">
           {TABS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;

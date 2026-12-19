@@ -4,7 +4,7 @@ import SectionResult from './SectionResult';
 import { formatProgramDate } from '@/lib/programUtils';
 import { annotatePercentages } from '@/lib/maxSuggestions';
 
-export default function ProgramDayCard({ day, maxes }) {
+export default function ProgramDayCard({ day, maxes, onResultSaved }) {
   const sections = day?.sections || [];
 
   return (
@@ -46,7 +46,7 @@ export default function ProgramDayCard({ day, maxes }) {
                 ))}
               </div>
             )}
-            <SectionResult day={day} section={section} index={index} />
+            <SectionResult day={day} section={section} index={index} onSaved={onResultSaved} />
           </section>
         ))}
         {sections.length === 0 && (

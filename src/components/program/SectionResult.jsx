@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 
 /** "Adaugă rezultat" for one section of a program day, with a single editable field. */
-export default function SectionResult({ day, section, index }) {
+export default function SectionResult({ day, section, index, onSaved }) {
   const { user } = useAuth();
   const [record, setRecord] = useState(null);
   const [editing, setEditing] = useState(false);
@@ -60,6 +60,7 @@ export default function SectionResult({ day, section, index }) {
         });
         setRecord(created);
       }
+      if (onSaved) onSaved();
       setEditing(false);
     } catch (e) {
       setError(e.message || 'Nu am putut salva rezultatul.');
