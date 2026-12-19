@@ -1,23 +1,15 @@
 import React from 'react';
 import { CalendarDays, ShieldCheck } from 'lucide-react';
+import AvatarEditor from './AvatarEditor';
 
 /** Native-app style account card for the mobile / tablet profile page. */
 export default function MobileAccountCard({ user, displayName, formatCreatedDate }) {
   const name = displayName || user.full_name || user.email || '';
-  const initials =
-    name
-      .split(/[\s.@_-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join('') || '?';
 
   return (
     <section className="mt-5 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/70">
       <div className="flex items-center gap-4 px-5 py-5">
-        <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-xl font-black text-white">
-          {initials}
-        </div>
+        <AvatarEditor user={user} size={64} />
         <div className="min-w-0">
           <p className="truncate text-lg font-black text-white">{name}</p>
           <p className="truncate text-sm text-gray-400">{user.email}</p>

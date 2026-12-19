@@ -6,7 +6,6 @@ import {
   LogOut,
   Lock,
   Settings,
-  UserRound,
   CalendarDays,
   ShieldCheck,
   KeyRound,
@@ -20,7 +19,7 @@ import ChangePasswordForm from '@/components/program/ChangePasswordForm';
 import MaxesSection from '@/components/program/MaxesSection';
 import MobileAccountCard from '@/components/profile/MobileAccountCard';
 import ThemeToggle from '@/components/profile/ThemeToggle';
-import ProfilePhoto from '@/components/profile/ProfilePhoto';
+import AvatarEditor from '@/components/profile/AvatarEditor';
 import ThemeShell from '@/components/program/ThemeShell';
 import { ADMIN_PATH } from '@/lib/adminPaths';
 
@@ -204,10 +203,6 @@ export default function Profile() {
               formatCreatedDate={formatCreatedDate}
             />
 
-            <div className="mt-4">
-              <ProfilePhoto user={user} />
-            </div>
-
             <div className="mt-6">
               <ThemeToggle />
             </div>
@@ -252,13 +247,9 @@ export default function Profile() {
               </div>
             )}
 
-            <div className="mt-6">
-              <ProfilePhoto user={user} />
-            </div>
-
             <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <UserRound className="mt-0.5 h-6 w-6 flex-shrink-0 text-sky-400" />
+              <div className="flex items-center gap-3">
+                <AvatarEditor user={user} size={56} />
                 <h2 className="text-xl font-black sm:text-2xl">Datele contului</h2>
               </div>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
