@@ -8,6 +8,7 @@ import MemberTopBar from '@/components/program/MemberTopBar';
 import ProgramDayCard from '@/components/program/ProgramDayCard';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 import ChangePasswordForm from '@/components/program/ChangePasswordForm';
+import VerifyEmailForm from '@/components/program/VerifyEmailForm';
 import { todayISO } from '@/lib/programUtils';
 import { addCalendarMonth, formatMembershipDate } from '@/lib/membership';
 import { fetchMemberMaxRecords, maxValues } from '@/lib/memberMax';
@@ -31,6 +32,7 @@ export default function Program() {
   const [state, setState] = useState({ loading: true, access: null, notice: '' });
   const [selectedDate, setSelectedDate] = useState(null);
   const [maxes, setMaxes] = useState({});
+  const [showActivate, setShowActivate] = useState(false);
   const inviteToken = useMemo(
     () => new URLSearchParams(window.location.search).get('invite'),
     []
@@ -227,14 +229,27 @@ export default function Program() {
             icon={Lock}
             title="Training program"
             action={
-              <button
-                type="button"
-                onClick={() => base44.auth.redirectToLogin(window.location.href)}
-                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-500"
-              >
-                <Ticket className="h-4 w-4" />
-                Log in / Create account
-              </button>
+              <div className="flex w-full flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => base44.auth.redirectToLogin(window.location.href)}
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-500"
+                >
+                  <Ticket className="h-4 w-4" />
+                  Log in / Create account
+                </button>
+                {showActivate ? (
+                  <VerifyEmailForm />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowActivate(true)}
+                    className="text-xs font-bold text-sky-400 underline hover:text-sky-300"
+                  >
+                    Account created by an administrator? Activate your account
+                  </button>
+                )}
+              </div>
             }
           >
             {inviteToken ? (

@@ -17,10 +17,10 @@ export default async function (req) {
     const programId = typeof body.program_id === 'string' ? body.program_id.trim() : '';
 
     if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
-      return Response.json({ error: 'Adresa de email nu este validă.' }, { status: 400 });
+      return Response.json({ error: 'The email address is not valid.' }, { status: 400 });
     }
     if (password.length < 8) {
-      return Response.json({ error: 'Parola trebuie să aibă cel puțin 8 caractere.' }, { status: 400 });
+      return Response.json({ error: 'The password must be at least 8 characters.' }, { status: 400 });
     }
 
     const findUserByEmail = async () => {
@@ -30,7 +30,7 @@ export default async function (req) {
 
     const existingUser = await findUserByEmail();
     if (existingUser) {
-      return Response.json({ error: 'Există deja un cont cu această adresă de email.' }, { status: 409 });
+      return Response.json({ error: 'An account with this email address already exists.' }, { status: 409 });
     }
 
     try {
@@ -40,17 +40,18 @@ export default async function (req) {
         e?.response?.data?.message ||
         e?.response?.data?.error ||
         e?.message ||
-        'Nu am putut crea contul.';
+        'Could not create the account.';
       return Response.json({ error: msg }, { status: 400 });
     }
 
     const newUser = await findUserByEmail();
     if (!newUser) {
-      return Response.json({ error: 'Contul nu a putut fi creat.' }, { status: 500 });
+      return Response.json({ error: 'The account could not be created.' }, { status: 500 });
     }
 
     await base44.asServiceRole.entities.User.update(newUser.id, {
       full_name: fullName || email,
+      role: 'user',
       must_change_password: true,
       created_by_admin: true,
     });
@@ -89,7 +90,7 @@ export default async function (req) {
       user_email: email,
       user_name: fullName || email,
       status: 'approved',
-      invite_label: 'Cont creat de administrator',
+      invite_label: 'Account created by an administrator',
       approved_date: today,
       next_payment_date: nextPayment,
       ...(programId ? { program_id: programId } : {}),
@@ -111,6 +112,6 @@ export default async function (req) {
 
     return Response.json({ ok: true, user_id: newUser.id, email });
   } catch (error) {
-    return Response.json({ error: error.message || 'Nu am putut crea contul.' }, { status: 500 });
+    return Response.json({ error: error.message || 'Could not create the account.' }, { status: 500 });
   }
 }
