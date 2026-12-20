@@ -32,7 +32,13 @@ export default function WeekImportPanel({ programId, days, onImported }) {
   const [fileName, setFileName] = useState('');
   const [done, setDone] = useState('');
 
-  const currentMonday = useMemo(() => startOfWeek(new Date(), { weekStartsOn: 1 }), []);
+  const currentMonday = useMemo(() => {
+    const today = new Date();
+    const monday = startOfWeek(today, { weekStartsOn: 1 });
+    const weekday = today.getDay();
+    // On Saturday or Sunday the current week is over, so start from next week.
+    return weekday === 0 || weekday === 6 ? addDays(monday, 7) : monday;
+  }, []);
   const weekOptions = useMemo(
     () => [
       { id: 'current', label: weekLabel(currentMonday) },
