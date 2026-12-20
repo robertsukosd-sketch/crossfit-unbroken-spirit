@@ -27,6 +27,7 @@ export default function ResultsCalendar({
   onSelect,
   minDate,
   maxDate,
+  futureWeeks = 0,
   monthPicker = false,
   title = 'Calendar',
   hint = 'Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with results.',
@@ -51,7 +52,9 @@ export default function ResultsCalendar({
     };
     // The selected day's week is always reachable, even when it has no program yet.
     const offsets = [...(dates || []), selectedDate].filter(Boolean).map(offsetOf).filter((n) => n !== null);
-    const maxOffset = maxDate ? Math.max(offsetOf(maxDate), 0) : Math.max(0, ...offsets);
+    const maxOffset = maxDate
+      ? Math.max(offsetOf(maxDate), 0)
+      : Math.max(0, futureWeeks, ...offsets);
     const rawMinOffset = effectiveMinDate ? offsetOf(effectiveMinDate) : Math.min(0, ...offsets);
     const minOffset = Math.min(rawMinOffset, maxOffset);
     const list = [];
@@ -60,7 +63,7 @@ export default function ResultsCalendar({
       list.push({ offset, start, end: addDays(start, 6) });
     }
     return list;
-  }, [dates, selectedDate, currentWeekStart, effectiveMinDate, maxDate]);
+  }, [dates, selectedDate, currentWeekStart, effectiveMinDate, maxDate, futureWeeks]);
 
   const currentIndex = Math.max(0, weeks.findIndex((w) => w.offset === 0));
   const selectedWeekIndex = useMemo(() => {

@@ -189,6 +189,7 @@ export default function ScheduleManager({ programs, defaultProgramId = '' }) {
         dates={days.map((day) => day.date)}
         selectedDate={selectedDate}
         onSelect={setSelectedDate}
+        futureWeeks={12}
         monthPicker
         title="Days calendar"
         hint="Pick a day from the calendar or move between weeks. The blue dot marks days with a published program."
