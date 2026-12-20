@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pencil, Check, X, Ban, Trash2, Send, Link2, Euro, Shield, ShieldCheck } from 'lucide-react';
+import { Pencil, Check, X, Ban, Trash2, Send, Link2, Euro, Shield, ShieldCheck, KeyRound } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { addCalendarMonth, formatMembershipDate, membershipEnd } from '@/lib/membership';
 import { SITE_URL } from '@/components/config';
@@ -28,6 +28,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
   const [draft, setDraft] = useState({ approved_date: '', next_payment_date: '' });
   const [busyId, setBusyId] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -114,6 +115,22 @@ export default function MembersTable({ requests, programs, onChanged }) {
       setError(e?.response?.data?.error || e.message || 'Could not send the access details.');
     }
     setSendingId('');
+  };
+
+  const sendPasswordReset = async (request) => {
+    const email = (request.user_email || '').trim().toLowerCase();
+    if (!email) return;
+    if (!window.confirm(`Send a password reset email to ${email}?`)) return;
+    setBusyId(request.id);
+    setError('');
+    setNotice('');
+    try {
+      await base44.functions.invoke('sendMemberPasswordReset', { email });
+      setNotice(`Password reset email sent to ${email}.`);
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || 'Could not send the reset email.');
+    }
+    setBusyId('');
   };
 
   const toggleAdmin = async (request, memberUser) => {
@@ -239,6 +256,7 @@ export default function MembersTable({ requests, programs, onChanged }) {
   return (
     <div>
       {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
+      {notice && <p className="mb-2 text-sm text-emerald-300">{notice}</p>}
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
         <table className="block w-full border-collapse text-xs sm:table sm:min-w-[840px]">
           <thead className="hidden sm:table-header-group">
@@ -422,6 +440,13 @@ export default function MembersTable({ requests, programs, onChanged }) {
                               <Send className="h-3.5 w-3.5" />
                             </TableActionButton>
                           )}
+                          <TableActionButton
+                            label="Send password reset email"
+                            onClick={() => sendPasswordReset(request)}
+                            disabled={busyId === request.id}
+                          >
+                            <KeyRound className="h-3.5 w-3.5" />
+                          </TableActionButton>
                           <TableActionButton
                             label="Edit dates"
                             onClick={() => startEdit(request)}
