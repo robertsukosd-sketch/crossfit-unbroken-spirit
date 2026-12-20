@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, MapPin, Users, Phone, Check } from 'lucide-react';
-import { GYM_ADDRESS, SITE_URL } from '@/components/config';
+import { GYM_ADDRESS } from '@/components/config';
 
-const PAGE_URL = `${SITE_URL}/antrenament-de-grup-bucuresti`;
+const PAGE_URL = 'https://www.unbrokenspirit.ro/antrenament-de-grup-bucuresti';
 const TITLE = 'Antrenament de grup București | CrossFit Unbroken Spirit';
 const DESCRIPTION = 'Antrenament de grup în București la CrossFit Unbroken Spirit: clase de 60 de minute, grupe mici, antrenori certificați. Prima clasă gratuită, Splaiul Unirii 257-259.';
 
@@ -74,7 +74,7 @@ function usePageSeo() {
           provider: {
             '@type': 'SportsActivityLocation',
             name: 'CrossFit Unbroken Spirit',
-            url: SITE_URL,
+            url: 'https://www.unbrokenspirit.ro',
             telephone: '+40748838767',
             address: {
               '@type': 'PostalAddress',
@@ -109,7 +109,7 @@ function usePageSeo() {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Acasă', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 1, name: 'Acasă', item: 'https://www.unbrokenspirit.ro/' },
             { '@type': 'ListItem', position: 2, name: 'Antrenament de grup', item: PAGE_URL },
           ],
         },

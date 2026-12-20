@@ -1,12 +1,8 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../LanguageProvider';
 
-const LEGACY_SITE_URL = 'https://www.unbrokenspirit.ro';
-const SITE_URL =
-  typeof window !== 'undefined' && window.location && window.location.origin
-    ? window.location.origin
-    : 'https://unbroken.base44.app';
-const OG_IMAGE = `${SITE_URL}/media/b2dc11465_CrossFit_US-058.jpg`;
+const OG_IMAGE = 'https://www.unbrokenspirit.ro/media/b2dc11465_CrossFit_US-058.jpg';
+const SITE_URL = 'https://www.unbrokenspirit.ro';
 
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
@@ -397,7 +393,7 @@ function injectSchema(id, schema) {
     el.id = id;
     document.head.appendChild(el);
   }
-  el.textContent = JSON.stringify(schema).split(LEGACY_SITE_URL).join(SITE_URL);
+  el.textContent = JSON.stringify(schema);
 }
 
 function removeSchema(id) {

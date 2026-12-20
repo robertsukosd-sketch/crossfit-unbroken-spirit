@@ -3,7 +3,7 @@
 
   <!-- Homepage -->
   <url>
-    <loc>https://unbroken.base44.app/</loc>
+    <loc>https://www.unbrokenspirit.ro/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -11,7 +11,7 @@
 
   <!-- Antrenament de grup -->
   <url>
-    <loc>https://unbroken.base44.app/antrenament-de-grup-bucuresti</loc>
+    <loc>https://www.unbrokenspirit.ro/antrenament-de-grup-bucuresti</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -19,13 +19,13 @@
 
   <!-- Main pages -->
   <url>
-    <loc>https://unbroken.base44.app/about</loc>
+    <loc>https://www.unbrokenspirit.ro/about</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://unbroken.base44.app/contact</loc>
+    <loc>https://www.unbrokenspirit.ro/contact</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -33,7 +33,7 @@
 
   <!-- Articles listing -->
   <url>
-    <loc>https://unbroken.base44.app/articole</loc>
+    <loc>https://www.unbrokenspirit.ro/articole</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -41,31 +41,31 @@
 
   <!-- Articles -->
   <url>
-    <loc>https://unbroken.base44.app/articole/fitness-si-sanatate-normal-nu-e-de-ajuns</loc>
+    <loc>https://www.unbrokenspirit.ro/articole/fitness-si-sanatate-normal-nu-e-de-ajuns</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://unbroken.base44.app/articole/ce-este-crossfit-bazele-principiile-glassman</loc>
+    <loc>https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman</loc>
     <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://unbroken.base44.app/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness</loc>
+    <loc>https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness</loc>
     <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://unbroken.base44.app/articole/cardio-sau-intervale-aerob-anaerob-tabata</loc>
+    <loc>https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata</loc>
     <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://unbroken.base44.app/articole/gimnastica-haltere-aruncari-crossfit</loc>
+    <loc>https://www.unbrokenspirit.ro/articole/gimnastica-haltere-aruncari-crossfit</loc>
     <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

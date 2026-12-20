@@ -5,7 +5,6 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getArticleBySlug } from '@/content/loadArticles';
 import LanguageProvider, { useLanguage } from '@/components/LanguageProvider';
-import { SITE_URL } from '@/components/config';
 
 const CATEGORY_LABELS = {
   ro: { training: 'Antrenament', nutrition: 'Nutriție', mindset: 'Mindset', events: 'Evenimente', community: 'Comunitate', other: 'Altele' },
@@ -95,7 +94,7 @@ function ArticleDetailContent() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Articole', item: `${SITE_URL}/articole` },
+        { '@type': 'ListItem', position: 1, name: 'Articole', item: 'https://www.unbrokenspirit.ro/articole' },
         { '@type': 'ListItem', position: 2, name: article.title, item: pageUrl },
       ],
     };

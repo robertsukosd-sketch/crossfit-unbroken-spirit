@@ -59,7 +59,7 @@
 
 **Pentru Greg Glassman, boala, sănătatea și fitness-ul nu sunt trei lucruri diferite, ci trei puncte pe aceeași scară. Tensiunea, grăsimea corporală, densitatea oaselor sau colesterolul trec toate, în aceeași ordine, de la boală la normal și, mai departe, la fitness. De aceea, un antrenament bun nu se oprește la „normal”: te duce dincolo de el.**
 
-Cu acest articol încheiem seria despre bazele CrossFitului, construită pe textele lui Glassman. Primele patru au fost despre [principiile de bază](/articole/ce-este-crossfit-bazele-principiile-glassman), despre [ce înseamnă, de fapt, să fii în formă](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness), despre [antrenamentul pe intervale](/articole/cardio-sau-intervale-aerob-anaerob-tabata) și despre [gimnastică, haltere și aruncări](/articole/gimnastica-haltere-aruncari-crossfit).
+Cu acest articol încheiem seria despre bazele CrossFitului, construită pe textele lui Glassman. Primele patru au fost despre [principiile de bază](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman), despre [ce înseamnă, de fapt, să fii în formă](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness), despre [antrenamentul pe intervale](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata) și despre [gimnastică, haltere și aruncări](https://www.unbrokenspirit.ro/articole/gimnastica-haltere-aruncari-crossfit).
 
 Aici legăm totul: sănătatea, alimentația, felul în care combini antrenamentele și motivul pentru care același program e bun și pentru bunici, și pentru campioni.
 
@@ -141,7 +141,7 @@ Glassman s-a uitat la studiile respective și a observat două lucruri:
 - **Cine erau sportivii studiați:** de fiecare dată, sportivi de anduranță.
 - **Ce mâncau, probabil:** bănuiește el, o dietă la modă pe atunci, cu mulți carbohidrați, puține grăsimi și puține proteine.
 
-Concluzia lui: **când fitness-ul pare să nu protejeze, verifici programul de antrenament și, mai ales, alimentația.** Ce face prea mult efort de anduranță cu forța, viteza și masa musculară am explicat în [articolul despre antrenamentul pe intervale](/articole/cardio-sau-intervale-aerob-anaerob-tabata).
+Concluzia lui: **când fitness-ul pare să nu protejeze, verifici programul de antrenament și, mai ales, alimentația.** Ce face prea mult efort de anduranță cu forța, viteza și masa musculară am explicat în [articolul despre antrenamentul pe intervale](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata).
 
 ---
 
@@ -162,7 +162,7 @@ Ordinea reflectă trei lucruri: cât depinde fiecare nivel de cel de dedesubt, c
 
 Cel mai important, după Glassman: **nu noi ordonăm nivelurile, le ordonează natura.** Dacă ai o lipsă la un nivel, toate cele de deasupra au de suferit. De aceea piramida e utilă mai ales când cauți cauza unei probleme. De exemplu, dacă progresul la haltere stagnează, merită să te uiți și la controlul corpului, și la condiția metabolică, și la alimentație.
 
-Am prezentat piramida și în [primul articol al seriei](/articole/ce-este-crossfit-bazele-principiile-glassman). La bază stă, de fiecare dată, același lucru: alimentația.
+Am prezentat piramida și în [primul articol al seriei](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman). La bază stă, de fiecare dată, același lucru: alimentația.
 
 ---
 
@@ -211,7 +211,7 @@ Glassman și-a rezumat toată metoda în câteva rânduri, cunoscute ca „fitne
 - **Bazele gimnasticii**, pe care le stăpânești: tracțiuni, *dips*, urcări pe frânghie, flotări, abdomene, *press to handstand*, piruete, salturi, sfoara și pozițiile izometrice, ca *L-sit*-ul.
 - **Condiția metabolică**: pedalezi, alergi, înoți, vâslești și altele, greu și repede.
 
-Pe fiecare dintre ele le-am explicat în articolele anterioare: [intervalele](/articole/cardio-sau-intervale-aerob-anaerob-tabata) și [gimnastica, halterele și aruncările](/articole/gimnastica-haltere-aruncari-crossfit).
+Pe fiecare dintre ele le-am explicat în articolele anterioare: [intervalele](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata) și [gimnastica, halterele și aruncările](https://www.unbrokenspirit.ro/articole/gimnastica-haltere-aruncari-crossfit).
 
 ### Cum le combini
 
@@ -220,7 +220,7 @@ Pe fiecare dintre ele le-am explicat în articolele anterioare: [intervalele](/a
 - **Antrenamentele sunt scurte și intense.**
 - **Înveți și joci des sporturi noi.**
 
-Cinci-șase zile pe săptămână se potrivesc cu ritmul preferat de Glassman, trei zile de antrenament și una de pauză, care înseamnă în medie puțin peste cinci zile pe săptămână. Exemple concrete de antrenamente care combină cele trei unelte găsești în [articolul despre gimnastică, haltere și aruncări](/articole/gimnastica-haltere-aruncari-crossfit#antrenament).
+Cinci-șase zile pe săptămână se potrivesc cu ritmul preferat de Glassman, trei zile de antrenament și una de pauză, care înseamnă în medie puțin peste cinci zile pe săptămână. Exemple concrete de antrenamente care combină cele trei unelte găsești în [articolul despre gimnastică, haltere și aruncări](https://www.unbrokenspirit.ro/articole/gimnastica-haltere-aruncari-crossfit#antrenament).
 
 ---
 
@@ -269,7 +269,7 @@ Răspunsul lui Glassman: **nevoile unui sportiv olimpic și ale bunicilor noștr
 
 Glassman a folosit **aceleași antrenamente pentru vârstnici cu boli de inimă și pentru luptători de MMA aflați cu o lună înaintea unui meci televizat.** Diferența nu era programul, ci doza: **se ajustează încărcătura și intensitatea, nu programul.**
 
-Genuflexiunea e exemplul cel mai clar. Bunicul se așază și se ridică de pe scaun, fără greutate. Sportivul coboară cu bara pe spate. E aceeași mișcare, cu altă încărcătură. Am pornit de la aceeași idee și în [primul articol al seriei](/articole/ce-este-crossfit-bazele-principiile-glassman).
+Genuflexiunea e exemplul cel mai clar. Bunicul se așază și se ridică de pe scaun, fără greutate. Sportivul coboară cu bara pe spate. E aceeași mișcare, cu altă încărcătură. Am pornit de la aceeași idee și în [primul articol al seriei](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman).
 
 **Important:** dacă ai o afecțiune, cum ar fi o boală de inimă, vorbește întâi cu medicul și spune-i antrenorului înainte de primul antrenament.
 
@@ -291,10 +291,10 @@ Pentru fitness-ul general, programul rămâne același. Glassman dă exemple foa
 
 ![Cinci părți, o singură idee: seria despre bazele CrossFitului](/media/7a8335e5f_p5-fig-08-seria.png)
 
-1. **[Bazele CrossFitului](/articole/ce-este-crossfit-bazele-principiile-glassman)**: mișcări funcționale, variate constant, făcute intens.
-2. **[Cine e în formă?](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness)**: zece calități fizice, trei sisteme energetice și prima definiție măsurabilă a fitness-ului.
-3. **[Cardio, altfel](/articole/cardio-sau-intervale-aerob-anaerob-tabata)**: intervalele îți întăresc inima fără să pierzi forță, viteză și putere.
-4. **[Trei unelte pentru forță și control](/articole/gimnastica-haltere-aruncari-crossfit)**: gimnastică, haltere și aruncări.
+1. **[Bazele CrossFitului](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman)**: mișcări funcționale, variate constant, făcute intens.
+2. **[Cine e în formă?](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness)**: zece calități fizice, trei sisteme energetice și prima definiție măsurabilă a fitness-ului.
+3. **[Cardio, altfel](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata)**: intervalele îți întăresc inima fără să pierzi forță, viteză și putere.
+4. **[Trei unelte pentru forță și control](https://www.unbrokenspirit.ro/articole/gimnastica-haltere-aruncari-crossfit)**: gimnastică, haltere și aruncări.
 5. **„Normal” nu e de ajuns**: fitness-ul înseamnă sănătate peste normal, pentru oricine.
 
 Ideea care le leagă o spune chiar Glassman: **specialitatea noastră e să nu ne specializăm.**
@@ -364,10 +364,10 @@ La **CrossFit Unbroken Spirit**, antrenamentele combină gimnastica, halterele �
 
 **Prima ședință e gratuită**, fără costuri și fără obligații. Dacă „normal” nu-ți e de ajuns, începe cu un antrenament. Programul se ajustează pentru nivelul tău, de la bunici la campioni, iar un antrenor îți explică fiecare mișcare de la zero.
 
-Te programezi din [formularul de pe site](/), iar parcarea e gratuită.
+Te programezi din [formularul de pe site](https://www.unbrokenspirit.ro), iar parcarea e gratuită.
 
 📍 Splaiul Unirii 257–259, Sector 3, București
-🌐 [www.unbrokenspirit.ro](/) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
+🌐 [www.unbrokenspirit.ro](https://www.unbrokenspirit.ro) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
 
 ---
 
@@ -377,4 +377,4 @@ Articol construit pe baza eseului **„What Is Fitness?”** de Greg Glassman, a
 
 Greg Glassman nu mai deține CrossFit Inc., însă scrierile lui au schimbat lumea fitness-ului. Ideile din acest articol îi aparțin; formulările și ilustrațiile sunt ale noastre. Valorile medicale sunt exemplele lui Glassman și nu înlocuiesc sfatul medicului.
 
-*Ultimul articol din seria despre bazele CrossFitului. Anterioarele: [Ce este CrossFit](/articole/ce-este-crossfit-bazele-principiile-glassman), [Ce înseamnă să fii în formă](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness), [Cardio sau intervale?](/articole/cardio-sau-intervale-aerob-anaerob-tabata) și [Gimnastică, haltere și aruncări](/articole/gimnastica-haltere-aruncari-crossfit).*
+*Ultimul articol din seria despre bazele CrossFitului. Anterioarele: [Ce este CrossFit](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman), [Ce înseamnă să fii în formă](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness), [Cardio sau intervale?](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata) și [Gimnastică, haltere și aruncări](https://www.unbrokenspirit.ro/articole/gimnastica-haltere-aruncari-crossfit).*
