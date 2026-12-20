@@ -142,20 +142,14 @@ export default function Program() {
   );
 
   useEffect(() => {
-    if (!sortedDays.length) {
-      setSelectedDate((prev) => prev || todayISO());
-      return;
-    }
     setSelectedDate((prev) => {
-      if (prev && sortedDays.some((day) => day.date === prev)) return prev;
+      if (prev) return prev;
       const today = todayISO();
-      const chosen =
-        sortedDays.find((day) => day.date === today) ||
-        sortedDays.find((day) => day.date > today) ||
-        sortedDays[sortedDays.length - 1];
-      return chosen.date;
+      if (minAllowedDate && today < minAllowedDate) return minAllowedDate;
+      if (maxAllowedDate && today > maxAllowedDate) return maxAllowedDate;
+      return today;
     });
-  }, [sortedDays]);
+  }, [minAllowedDate, maxAllowedDate]);
 
   const selectedDay = sortedDays.find((day) => day.date === selectedDate) || null;
   const status = state.access?.status;

@@ -2,14 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { History } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import { formatProgramDate } from '@/lib/programUtils';
+import { formatProgramDate, todayISO } from '@/lib/programUtils';
 import ResultsCalendar from '@/components/program/ResultsCalendar';
 
 /** Member's full history of saved section results, browsed with the same calendar as the program. */
 export default function ResultsHistory() {
   const { user } = useAuth();
   const [records, setRecords] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(() => todayISO());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -38,12 +38,6 @@ export default function ResultsHistory() {
       [...new Set(records.map((record) => record.date).filter(Boolean))].sort(),
     [records]
   );
-
-  useEffect(() => {
-    if (!selectedDate && dates.length > 0) {
-      setSelectedDate(dates[dates.length - 1]);
-    }
-  }, [dates, selectedDate]);
 
   const selectedItems = useMemo(
     () =>
@@ -79,8 +73,6 @@ export default function ResultsHistory() {
               dates={dates}
               selectedDate={selectedDate}
               onSelect={setSelectedDate}
-              minDate={dates[0]}
-              maxDate={dates[dates.length - 1]}
               monthPicker
               title="Calendar"
               hint="Swipe horizontally or use the arrows to move between weeks. The blue dot marks days with results."
