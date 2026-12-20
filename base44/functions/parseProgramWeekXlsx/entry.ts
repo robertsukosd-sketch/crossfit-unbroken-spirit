@@ -219,63 +219,41 @@ function findDateHeader(cells) {
   return null;
 }
 
-/** Reads a weekly sheet where each column is a day and section rows are shared. */
+/** Reads a weekly sheet where each column is a day and each cell holds its own section header or content. */
 function buildWeekDays(sheetName, cells) {
   const header = findDateHeader(cells);
   if (!header) return [];
   const cols = Object.keys(header.dates).map(Number).sort((a, b) => a - b);
-  const rowNums = [...cells.keys()].sort((a, b) => a - b);
-
-  const perCol = new Map(cols.map((col) => [col, []]));
-  const currentSection = new Map(cols.map((col) => [col, null]));
-  let currentTitle = '';
-
-  for (const num of rowNums) {
-    if (num <= header.row) continue;
-    const row = cells.get(num) || {};
-    const values = cols.map((col) =>
-      String(row[col] || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim()
-    );
-    const filled = values.filter((value) => value);
-    if (!filled.length) continue;
-    const normalized = filled.map((value) => normText(value));
-    const isHeader =
-      normalized.every((value) => value === normalized[0]) && /^sectiune\b/.test(normalized[0]);
-    if (isHeader) {
-      const raw = filled[0];
-      currentTitle = raw.replace(SECTION_PREFIX, '').trim() || raw;
-      for (const col of cols) currentSection.set(col, null);
-      continue;
-    }
-    if (!currentTitle) continue;
-    cols.forEach((col, index) => {
-      const content = values[index];
-      if (!content) return;
-      const list = perCol.get(col);
-      let section = currentSection.get(col);
-      if (section) {
-        section.content = `${section.content}\n${content}`.trim().slice(0, MAX_CONTENT_CHARS);
-      } else {
-        if (list.length >= MAX_SECTIONS) return;
-        section = { title: currentTitle, content: content.slice(0, MAX_CONTENT_CHARS) };
-        list.push(section);
-        currentSection.set(col, section);
-      }
-    });
-  }
+  const rowNums = [...cells.keys()].sort((a, b) => a - b).filter((num) => num > header.row);
 
   const days = [];
   for (const col of cols) {
-    const list = perCol.get(col);
-    if (!list.length) continue;
-    const sections = list
+    const sections = [];
+    let current = null;
+    for (const num of rowNums) {
+      const row = cells.get(num) || {};
+      const text = String(row[col] || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+      if (!text) continue;
+      if (/^sectiune\b/.test(normText(text))) {
+        const title = text.replace(SECTION_PREFIX, '').trim() || text;
+        current = { title, content: '' };
+        sections.push(current);
+      } else if (current) {
+        current.content = `${current.content}\n${text}`.trim().slice(0, MAX_CONTENT_CHARS);
+      } else {
+        current = { title: '', content: text.slice(0, MAX_CONTENT_CHARS) };
+        sections.push(current);
+      }
+    }
+    const parsed = sections
       .map((section) => {
         const { content, youtube_links } = extractLinks(section.content.split('\n'));
         return { title: section.title, content, youtube_links };
       })
-      .filter((section) => section.title || section.content || section.youtube_links.length);
-    if (!sections.length) continue;
-    days.push({ sheet: sheetName, date: header.dates[col], weekday: null, sections, empty: false });
+      .filter((section) => section.content || section.youtube_links.length)
+      .slice(0, MAX_SECTIONS);
+    if (!parsed.length) continue;
+    days.push({ sheet: sheetName, date: header.dates[col], weekday: null, sections: parsed, empty: false });
   }
   return days;
 }
