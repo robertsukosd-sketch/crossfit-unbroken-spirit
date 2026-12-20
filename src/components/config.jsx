@@ -1,8 +1,5 @@
-const FALLBACK_SITE_URL = 'https://unbroken.base44.app';
-export const SITE_URL =
-  typeof window !== 'undefined' && window.location && window.location.origin
-    ? window.location.origin
-    : FALLBACK_SITE_URL;
+// Member area links always point to the published app address.
+export const SITE_URL = 'https://unbroken.base44.app';
 export const CONTACT_EMAIL = 'train@unbrokenspirit.ro';
 export const PHONE_1 = '+40 748 838 767';
 export const PHONE_2 = '+40 740 269 769';
