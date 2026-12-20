@@ -145,11 +145,10 @@ export default function Program() {
     setSelectedDate((prev) => {
       if (prev) return prev;
       const today = todayISO();
-      if (minAllowedDate && today < minAllowedDate) return minAllowedDate;
       if (maxAllowedDate && today > maxAllowedDate) return maxAllowedDate;
       return today;
     });
-  }, [minAllowedDate, maxAllowedDate]);
+  }, [maxAllowedDate]);
 
   const selectedDay = sortedDays.find((day) => day.date === selectedDate) || null;
   const status = state.access?.status;

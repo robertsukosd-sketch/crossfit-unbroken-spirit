@@ -35,6 +35,9 @@ export default function ResultsCalendar({
   const [monthOpen, setMonthOpen] = useState(false);
   const currentWeekStart = useMemo(() => startOfWeek(today, { weekStartsOn: 1 }), [today]);
   const dateSet = useMemo(() => new Set((dates || []).filter(Boolean)), [dates]);
+  const todayKey = toISO(today);
+  // The current week is always reachable: a future start date never hides today.
+  const effectiveMinDate = minDate && minDate > todayKey ? undefined : minDate;
 
   const weeks = useMemo(() => {
     const offsetOf = (value) => {
@@ -49,7 +52,7 @@ export default function ResultsCalendar({
     // The selected day's week is always reachable, even when it has no program yet.
     const offsets = [...(dates || []), selectedDate].filter(Boolean).map(offsetOf).filter((n) => n !== null);
     const maxOffset = maxDate ? Math.max(offsetOf(maxDate), 0) : Math.max(0, ...offsets);
-    const rawMinOffset = minDate ? offsetOf(minDate) : Math.min(0, ...offsets);
+    const rawMinOffset = effectiveMinDate ? offsetOf(effectiveMinDate) : Math.min(0, ...offsets);
     const minOffset = Math.min(rawMinOffset, maxOffset);
     const list = [];
     for (let offset = minOffset; offset <= maxOffset; offset += 1) {
@@ -57,7 +60,7 @@ export default function ResultsCalendar({
       list.push({ offset, start, end: addDays(start, 6) });
     }
     return list;
-  }, [dates, selectedDate, currentWeekStart, minDate, maxDate]);
+  }, [dates, selectedDate, currentWeekStart, effectiveMinDate, maxDate]);
 
   const currentIndex = Math.max(0, weeks.findIndex((w) => w.offset === 0));
   const selectedWeekIndex = useMemo(() => {
@@ -172,7 +175,7 @@ export default function ResultsCalendar({
             {Array.from({ length: 7 }, (_, dayIndex) => addDays(week.start, dayIndex)).map(
               (date, dayIndex) => {
                 const key = toISO(date);
-                const isBeforeStart = Boolean(minDate && key < minDate);
+                const isBeforeStart = Boolean(effectiveMinDate && key < effectiveMinDate);
                 const hasDay = dateSet.has(key) && !isBeforeStart;
                 const selected = key === selectedDate;
                 const isToday = isSameDay(date, today);
@@ -236,7 +239,7 @@ export default function ResultsCalendar({
                 weekStartsOn={1}
                 selected={selectedDate ? parseISO(selectedDate) : undefined}
                 defaultMonth={selectedDate ? parseISO(selectedDate) : today}
-                fromDate={minDate ? parseISO(minDate) : undefined}
+                fromDate={effectiveMinDate ? parseISO(effectiveMinDate) : undefined}
                 toDate={maxDate ? parseISO(maxDate) : undefined}
                 onSelect={(date) => {
                   if (!date) return;
