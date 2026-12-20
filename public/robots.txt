@@ -1,5 +1,5 @@
 # robots.txt — CrossFit Unbroken Spirit
-# https://www.unbrokenspirit.ro
+# https://unbroken.base44.app
 
 # Allow all crawlers full access to public content
 User-agent: *
@@ -41,4 +41,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Sitemap location
-Sitemap: https://www.unbrokenspirit.ro/sitemap.xml
+Sitemap: https://unbroken.base44.app/sitemap.xml

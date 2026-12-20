@@ -57,7 +57,7 @@
 
 Sună evident. În 2002 însă, nimeni nu formulase asta. Iar lipsa unei definiții avea consecințe reale.
 
-Acesta e al doilea articol din seria în care parcurgem textele fondatoare ale CrossFitului. Primul a fost despre [principiile de bază](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman); acesta e despre întrebarea care le precede pe toate.
+Acesta e al doilea articol din seria în care parcurgem textele fondatoare ale CrossFitului. Primul a fost despre [principiile de bază](/articole/ce-este-crossfit-bazele-principiile-glassman); acesta e despre întrebarea care le precede pe toate.
 
 ---
 
@@ -325,7 +325,7 @@ La **CrossFit Unbroken Spirit**, fiecare antrenament are un rezultat scris — g
 **Prima ședință e gratuită** — fără costuri, fără obligații. Nu ai nevoie de experiență: orice antrenament se ajustează pentru nivelul tău, iar un antrenor îți explică fiecare mișcare de la zero.
 
 📍 Splaiul Unirii 257–259, Sector 3, București
-🌐 [www.unbrokenspirit.ro](https://www.unbrokenspirit.ro) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
+🌐 [www.unbrokenspirit.ro](/) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
 
 ---
 
@@ -335,4 +335,4 @@ Articol construit pe baza eseului **„What Is Fitness?"** de Greg Glassman, ap�
 
 Greg Glassman nu mai deține CrossFit Inc., însă scrierile lui au schimbat lumea fitness-ului. Ideile din acest articol îi aparțin; formulările și ilustrațiile sunt ale noastre.
 
-*Al doilea articol din seria dedicată textelor fondatoare ale CrossFitului. Primul: [Ce este CrossFit](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman).*
+*Al doilea articol din seria dedicată textelor fondatoare ale CrossFitului. Primul: [Ce este CrossFit](/articole/ce-este-crossfit-bazele-principiile-glassman).*

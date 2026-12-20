@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
 const toItems = (res) => (Array.isArray(res) ? res : res?.items || []);
-const APP_URL = 'https://www.unbrokenspirit.ro';
+const FALLBACK_APP_URL = 'https://unbroken.base44.app';
 const newInviteToken = () =>
   (crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '')).slice(0, 40);
 
@@ -33,9 +33,26 @@ export default async function (req) {
       );
     }
 
-    // Emails always point to the gym's own domain, regardless of where the admin
-    // opened the app from.
-    const origin = APP_URL;
+    // Use the site the admin is using (the base44.app link or the custom domain),
+    // falling back to the platform app URL.
+    const ALLOWED_HOSTS = ['unbrokenspirit.ro', 'base44.app', 'base44.com'];
+    let requestOrigin = '';
+    const rawOrigin = req.headers.get('Origin') || req.headers.get('Referer') || '';
+    try {
+      const parsed = new URL(rawOrigin);
+      const host = parsed.hostname.toLowerCase();
+      const trusted = ALLOWED_HOSTS.some(
+        (allowed) => host === allowed || host.endsWith(`.${allowed}`)
+      );
+      if (parsed.protocol === 'https:' && trusted) requestOrigin = parsed.origin;
+    } catch {
+      requestOrigin = '';
+    }
+
+    const origin = (requestOrigin || req.headers.get('X-Base44-App-Url') || FALLBACK_APP_URL).replace(
+      /\/$/,
+      ''
+    );
     const svc = base44.asServiceRole;
     const memberRequests = toItems(
       await svc.entities.AccessRequest.filter(

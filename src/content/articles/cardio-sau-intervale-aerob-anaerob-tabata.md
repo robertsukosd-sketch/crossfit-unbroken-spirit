@@ -54,7 +54,7 @@
 
 E una dintre cele mai practice idei din textele lui Greg Glassman și, pentru mulți, cea mai surprinzătoare. Alergarea lungă are cea mai bună reputație dintre toate formele de „cardio”. Glassman arată că reputația nu se susține.
 
-Acesta e al treilea articol din seria despre bazele CrossFitului. Primul a fost despre [principiile de bază](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman), al doilea despre [ce înseamnă, de fapt, să fii în formă](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness).
+Acesta e al treilea articol din seria despre bazele CrossFitului. Primul a fost despre [principiile de bază](/articole/ce-este-crossfit-bazele-principiile-glassman), al doilea despre [ce înseamnă, de fapt, să fii în formă](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness).
 
 ---
 
@@ -93,7 +93,7 @@ Bicicleta, alergarea, înotul, vâslitul, patinajul viteză și schiul fond se n
 
 Problema nu e unealta, ci felul în care o folosești. Aceeași bicicletă poate fi o plimbare de o oră sau opt sprinturi care te pun în genunchi — iar efectele lor în corp sunt aproape opuse.
 
-Ca să înțelegi de ce, trebuie să vezi mai întâi cum lucrează cele trei sisteme energetice ale corpului, pe care le-am prezentat în [partea a doua](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness).
+Ca să înțelegi de ce, trebuie să vezi mai întâi cum lucrează cele trei sisteme energetice ale corpului, pe care le-am prezentat în [partea a doua](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness).
 
 ---
 
@@ -294,7 +294,7 @@ La **CrossFit Unbroken Spirit**, antrenamentele sunt construite exact pe aceste 
 **Prima ședință e gratuită** — fără costuri, fără obligații. Nu ai nevoie de experiență: orice antrenament se ajustează pentru nivelul tău, iar un antrenor îți explică fiecare mișcare de la zero.
 
 📍 Splaiul Unirii 257–259, Sector 3, București
-🌐 [www.unbrokenspirit.ro](https://www.unbrokenspirit.ro) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
+🌐 [www.unbrokenspirit.ro](/) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
 
 ---
 
@@ -304,4 +304,4 @@ Articol construit pe baza eseului **„What Is Fitness?”** de Greg Glassman, a
 
 Greg Glassman nu mai deține CrossFit Inc., însă scrierile lui au schimbat lumea fitness-ului. Ideile din acest articol îi aparțin; formulările și ilustrațiile sunt ale noastre.
 
-*Al treilea articol din seria despre bazele CrossFitului. Anterioarele: [Ce este CrossFit](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman) și [Ce înseamnă să fii în formă](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness).*
+*Al treilea articol din seria despre bazele CrossFitului. Anterioarele: [Ce este CrossFit](/articole/ce-este-crossfit-bazele-principiile-glassman) și [Ce înseamnă să fii în formă](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness).*

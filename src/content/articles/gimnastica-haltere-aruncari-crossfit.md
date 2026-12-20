@@ -32,7 +32,7 @@
 
 Greg Glassman a descris toate trei în „What Is Fitness?”, textul din 2002 pe care se sprijină și această serie. Nu a dat doar principii. A dat obiective concrete, cu numere, pași și ordinea în care merită învățate mișcările.
 
-Acesta e al patrulea articol din seria despre bazele CrossFitului. Primele trei au fost despre [principiile de bază](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman), despre [ce înseamnă, de fapt, să fii în formă](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness) și despre [antrenamentul pe intervale](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata).
+Acesta e al patrulea articol din seria despre bazele CrossFitului. Primele trei au fost despre [principiile de bază](/articole/ce-este-crossfit-bazele-principiile-glassman), despre [ce înseamnă, de fapt, să fii în formă](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness) și despre [antrenamentul pe intervale](/articole/cardio-sau-intervale-aerob-anaerob-tabata).
 
 ---
 
@@ -79,7 +79,7 @@ Glassman descrie fitness-ul CrossFit printr-o formulă simplă: oameni care sunt
 
 Apoi face o afirmație care sună provocator: dacă ajungi la nivelul unui începător la alergarea pe 800 de metri, la gimnastică și la haltere, vei fi mai în formă decât orice alergător, gimnast sau halterofil de nivel mondial.
 
-Noi o citim mai temperat, dar ideea rămâne aceeași. **Un nivel decent la toate trei îți dă o pregătire mai amplă decât cea a unui specialist foarte bun într-una singură.** Specialistul e excelent într-o direcție, dar are goluri mari în rest. Cine le lucrează pe toate trei nu are goluri mari nicăieri. E exact definiția fitness-ului din [partea a doua](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness): să te descurci bine la orice sarcină, nu excepțional la una singură.
+Noi o citim mai temperat, dar ideea rămâne aceeași. **Un nivel decent la toate trei îți dă o pregătire mai amplă decât cea a unui specialist foarte bun într-una singură.** Specialistul e excelent într-o direcție, dar are goluri mari în rest. Cine le lucrează pe toate trei nu are goluri mari nicăieri. E exact definiția fitness-ului din [partea a doua](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness): să te descurci bine la orice sarcină, nu excepțional la una singură.
 
 ### Unde stă fiecare unealtă
 
@@ -384,7 +384,7 @@ La **CrossFit Unbroken Spirit**, antrenamentele combină gimnastica, halterele �
 **Prima ședință e gratuită**, fără costuri și fără obligații. Nu ai nevoie de experiență: orice antrenament se ajustează pentru nivelul tău, iar un antrenor îți explică fiecare mișcare de la zero.
 
 📍 Splaiul Unirii 257–259, Sector 3, București
-🌐 [www.unbrokenspirit.ro](https://www.unbrokenspirit.ro) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
+🌐 [www.unbrokenspirit.ro](/) · [@crossfit.unbroken.spirit](https://instagram.com/crossfit.unbroken.spirit)
 
 ---
 
@@ -394,4 +394,4 @@ Articol construit pe baza eseului **„What Is Fitness?”** de Greg Glassman, a
 
 Greg Glassman nu mai deține CrossFit Inc., însă scrierile lui au schimbat lumea fitness-ului. Ideile din acest articol îi aparțin; formulările și ilustrațiile sunt ale noastre.
 
-*Al patrulea articol din seria despre bazele CrossFitului. Anterioarele: [Ce este CrossFit](https://www.unbrokenspirit.ro/articole/ce-este-crossfit-bazele-principiile-glassman), [Ce înseamnă să fii în formă](https://www.unbrokenspirit.ro/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness) și [Cardio sau intervale?](https://www.unbrokenspirit.ro/articole/cardio-sau-intervale-aerob-anaerob-tabata).*
+*Al patrulea articol din seria despre bazele CrossFitului. Anterioarele: [Ce este CrossFit](/articole/ce-este-crossfit-bazele-principiile-glassman), [Ce înseamnă să fii în formă](/articole/ce-inseamna-sa-fii-in-forma-definitia-fitness) și [Cardio sau intervale?](/articole/cardio-sau-intervale-aerob-anaerob-tabata).*
