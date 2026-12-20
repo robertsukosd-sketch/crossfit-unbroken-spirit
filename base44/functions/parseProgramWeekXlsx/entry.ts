@@ -3,8 +3,9 @@ import { unzipSync, strFromU8 } from 'npm:fflate@0.8.2';
 import { MAX_CONTENT_CHARS, decodeXml, extractLinks, isoFromParts } from '../../shared/programXlsx.ts';
 
 const MAX_SECTIONS = 80;
-const MAX_SHEETS = 16;
+const MAX_SHEETS = 120;
 const SKIP_SHEET = /^(instructiuni|informatii|info|ajutor)$/;
+const SECTION_PREFIX = /^sec[tț]iune\s*[-–—:]\s*/i;
 
 function attr(tag, name) {
   const match = tag.match(new RegExp(`${name}="([^"]*)"`));
@@ -58,8 +59,8 @@ function parseSharedStrings(xml) {
   return items;
 }
 
-/** Reads only columns A and B of every row into a row-number -> {0,1} map. */
-function parseSheetCells(xml, shared) {
+/** Reads columns A..(maxCols) of every row into a row-number -> {col: text} map. */
+function parseSheetCells(xml, shared, maxCols = 1) {
   const rows = new Map();
   const rowRegex = /<row\b([^>]*)>([\s\S]*?)<\/row>/g;
   let rm;
@@ -78,7 +79,7 @@ function parseSheetCells(xml, shared) {
       const colMatch = ref.match(/^([A-Z]+)\d+$/);
       if (colMatch) col = colLettersToIndex(colMatch[1]);
       autoCol = col;
-      if (col > 1) continue;
+      if (col > maxCols) continue;
       const body = cm[2] || '';
       const type = attr(cellAttrs, 't');
       let text = '';
@@ -195,6 +196,90 @@ function buildDay(sheetName, cells) {
   return { sheet: sheetName, date, weekday, sections: result, empty: false };
 }
 
+function todayIso() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date());
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+/** Weekly calendar layout: the first rows hold one date per day column. */
+function findDateHeader(cells) {
+  const rowNums = [...cells.keys()].sort((a, b) => a - b).filter((n) => n <= 4);
+  for (const num of rowNums) {
+    const row = cells.get(num) || {};
+    const dates = {};
+    for (const key of Object.keys(row)) {
+      const iso = dateFromText(row[key]);
+      if (iso) dates[Number(key)] = iso;
+    }
+    if (Object.keys(dates).length >= 2) return { row: num, dates };
+  }
+  return null;
+}
+
+/** Reads a weekly sheet where each column is a day and section rows are shared. */
+function buildWeekDays(sheetName, cells) {
+  const header = findDateHeader(cells);
+  if (!header) return [];
+  const cols = Object.keys(header.dates).map(Number).sort((a, b) => a - b);
+  const rowNums = [...cells.keys()].sort((a, b) => a - b);
+
+  const perCol = new Map(cols.map((col) => [col, []]));
+  const currentSection = new Map(cols.map((col) => [col, null]));
+  let currentTitle = '';
+
+  for (const num of rowNums) {
+    if (num <= header.row) continue;
+    const row = cells.get(num) || {};
+    const values = cols.map((col) =>
+      String(row[col] || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim()
+    );
+    const filled = values.filter((value) => value);
+    if (!filled.length) continue;
+    const normalized = filled.map((value) => normText(value));
+    const isHeader =
+      normalized.every((value) => value === normalized[0]) && /^sectiune\b/.test(normalized[0]);
+    if (isHeader) {
+      const raw = filled[0];
+      currentTitle = raw.replace(SECTION_PREFIX, '').trim() || raw;
+      for (const col of cols) currentSection.set(col, null);
+      continue;
+    }
+    if (!currentTitle) continue;
+    cols.forEach((col, index) => {
+      const content = values[index];
+      if (!content) return;
+      const list = perCol.get(col);
+      let section = currentSection.get(col);
+      if (section) {
+        section.content = `${section.content}\n${content}`.trim().slice(0, MAX_CONTENT_CHARS);
+      } else {
+        if (list.length >= MAX_SECTIONS) return;
+        section = { title: currentTitle, content: content.slice(0, MAX_CONTENT_CHARS) };
+        list.push(section);
+        currentSection.set(col, section);
+      }
+    });
+  }
+
+  const days = [];
+  for (const col of cols) {
+    const list = perCol.get(col);
+    if (!list.length) continue;
+    const sections = list
+      .map((section) => {
+        const { content, youtube_links } = extractLinks(section.content.split('\n'));
+        return { title: section.title, content, youtube_links };
+      })
+      .filter((section) => section.title || section.content || section.youtube_links.length);
+    if (!sections.length) continue;
+    days.push({ sheet: sheetName, date: header.dates[col], weekday: null, sections, empty: false });
+  }
+  return days;
+}
+
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -246,6 +331,51 @@ export default async function (req) {
     const sheets = parseWorkbook(strFromU8(workbookFile)).slice(0, MAX_SHEETS);
     const rels = parseRels(zip['xl/_rels/workbook.xml.rels'] ? strFromU8(zip['xl/_rels/workbook.xml.rels']) : '');
     const shared = zip['xl/sharedStrings.xml'] ? parseSharedStrings(strFromU8(zip['xl/sharedStrings.xml'])) : [];
+
+    const readSheet = (sheet, maxCols) => {
+      const target = rels[sheet.rid] || '';
+      const path = target.startsWith('/') ? target.slice(1) : target.startsWith('xl/') ? target : `xl/${target}`;
+      const file = zip[path];
+      if (!file) return null;
+      return parseSheetCells(strFromU8(file), shared, maxCols);
+    };
+
+    // Yearly weekly file: one sheet per week, one column per day (dates in the first rows).
+    let matrixDetected = false;
+    for (const sheet of sheets.slice(0, 5)) {
+      if (SKIP_SHEET.test(normText(sheet.name))) continue;
+      const cells = readSheet(sheet, 6);
+      if (cells && findDateHeader(cells)) {
+        matrixDetected = true;
+        break;
+      }
+    }
+    if (matrixDetected) {
+      const today = todayIso();
+      const matrixDays = [];
+      const matrixWarnings = [];
+      let skippedPast = 0;
+      for (const sheet of sheets) {
+        if (SKIP_SHEET.test(normText(sheet.name))) continue;
+        const cells = readSheet(sheet, 6);
+        if (!cells) {
+          matrixWarnings.push(`Foaia „${sheet.name}” nu a putut fi citită.`);
+          continue;
+        }
+        for (const day of buildWeekDays(sheet.name, cells)) {
+          if (day.date < today) {
+            skippedPast += 1;
+            continue;
+          }
+          matrixDays.push(day);
+        }
+      }
+      matrixDays.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      if (skippedPast) {
+        matrixWarnings.push(`${skippedPast} past days from the file were skipped.`);
+      }
+      return Response.json({ days: matrixDays, warnings: matrixWarnings, explicitDates: true });
+    }
 
     const days = [];
     const warnings = [];

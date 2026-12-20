@@ -65,7 +65,11 @@ export default function WeekImportPanel({ programId, days, onImported }) {
       const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
       const res = await base44.functions.invoke('parseProgramWeekXlsx', { file_uri });
       const data = res.data || {};
-      setResult({ days: data.days || [], warnings: data.warnings || [] });
+      setResult({
+        days: data.days || [],
+        warnings: data.warnings || [],
+        explicitDates: !!data.explicitDates,
+      });
       setFileName(file.name);
     } catch (e) {
       setError(errorText(e, 'Could not read the Excel file.'));
@@ -126,26 +130,34 @@ export default function WeekImportPanel({ programId, days, onImported }) {
         Import week from Excel
       </p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {weekOptions.map((option) => {
-          const active = weekChoice === option.id;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => setWeekChoice(option.id)}
-              aria-pressed={active}
-              className={`rounded-full border px-3 py-2 text-xs font-bold transition ${
-                active
-                  ? 'border-blue-500 bg-blue-600 text-white'
-                  : 'border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
-              }`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
+      {!result?.explicitDates && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {weekOptions.map((option) => {
+            const active = weekChoice === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setWeekChoice(option.id)}
+                aria-pressed={active}
+                className={`rounded-full border px-3 py-2 text-xs font-bold transition ${
+                  active
+                    ? 'border-blue-500 bg-blue-600 text-white'
+                    : 'border-zinc-700 text-gray-300 hover:border-blue-500 hover:text-sky-300'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {result?.explicitDates && (
+        <p className="mt-3 text-xs text-gray-400">
+          Dates are read from the file. Only upcoming days are imported; past days are skipped.
+        </p>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-gray-200 hover:border-blue-500 hover:text-sky-300">
