@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
-import { Plus, Trash2, Power, Pencil, Star, Layers, ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Plus, Trash2, Power, Pencil, Star, Layers, ChevronDown, ChevronUp, UserPlus, UserCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import TableActionButton from './TableActionButton';
+
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const addMonth = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(d, lastDay))).toISOString().slice(0, 10);
+};
 
 export default function ProgramsManager({ programs, onChanged, defaultProgramId = '', onSetDefault }) {
   const [name, setName] = useState('');
@@ -13,6 +20,63 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
   const [editName, setEditName] = useState('');
   const [editDescription, setEditDescription] = useState('');
   const [savingEdit, setSavingEdit] = useState(false);
+  const [me, setMe] = useState(null);
+  const [myRequest, setMyRequest] = useState(null);
+  const [assigningId, setAssigningId] = useState('');
+  const [notice, setNotice] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const user = await base44.auth.me().catch(() => null);
+      if (!active || !user) return;
+      setMe(user);
+      const res = await base44.entities.AccessRequest.filter(
+        { user_id: user.id },
+        { sort: '-created_date', limit: 1 }
+      );
+      const items = Array.isArray(res) ? res : res?.items || [];
+      if (active) setMyRequest(items[0] || null);
+    })().catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const assignToMe = async (program) => {
+    if (!me?.id) return;
+    setError('');
+    setNotice('');
+    setAssigningId(program.id);
+    try {
+      const today = todayISO();
+      if (myRequest) {
+        const data = { status: 'approved', program_id: program.id };
+        if (!myRequest.approved_date) data.approved_date = today;
+        if (!myRequest.next_payment_date) {
+          data.next_payment_date = addMonth(data.approved_date || today);
+        }
+        const updated = await base44.entities.AccessRequest.update(myRequest.id, data);
+        setMyRequest(updated && updated.id ? updated : { ...myRequest, ...data });
+      } else {
+        const created = await base44.entities.AccessRequest.create({
+          user_id: me.id,
+          user_email: me.email || '',
+          user_name: me.full_name || me.email || '',
+          status: 'approved',
+          program_id: program.id,
+          approved_date: today,
+          next_payment_date: addMonth(today),
+        });
+        setMyRequest(created);
+      }
+      setNotice(`You are now following "${program.name}". Open the member page to see it and log your results.`);
+      if (onChanged) await onChanged();
+    } catch (e) {
+      setError(e.message || 'Could not assign the program to you.');
+    }
+    setAssigningId('');
+  };
 
   const startEdit = (program) => {
     setError('');
@@ -140,6 +204,7 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
         </>
         )}
         {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+        {notice && <p className="mt-3 text-sm text-sky-300">{notice}</p>}
       </section>
 
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">
@@ -259,6 +324,26 @@ export default function ProgramsManager({ programs, onChanged, defaultProgramId 
                           <Star className="h-3.5 w-3.5" />
                         </TableActionButton>
                       )}
+                      <TableActionButton
+                        label={
+                          myRequest?.status === 'approved' && myRequest?.program_id === program.id
+                            ? 'Assigned to you'
+                            : 'Assign to me'
+                        }
+                        tone="success"
+                        onClick={() => assignToMe(program)}
+                        disabled={
+                          assigningId === program.id ||
+                          (myRequest?.status === 'approved' && myRequest?.program_id === program.id)
+                        }
+                        labelOnTouch={false}
+                      >
+                        {myRequest?.status === 'approved' && myRequest?.program_id === program.id ? (
+                          <UserCheck className="h-3.5 w-3.5" />
+                        ) : (
+                          <UserPlus className="h-3.5 w-3.5" />
+                        )}
+                      </TableActionButton>
                       <TableActionButton
                         label="Edit"
                         onClick={() => startEdit(program)}
